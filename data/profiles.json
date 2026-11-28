@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T01:39:17.005Z",
+  "generated_at": "2026-11-28T23:55:52.322Z",
   "owner": "temesotejam",
   "repository_count": 119,
   "profiles": {
@@ -306,7 +306,7 @@
     "temesotejam/github-tavern": {
       "url": "https://github.com/temesotejam/github-tavern",
       "default_branch": "main",
-      "pushed_at": "2026-11-27T21:40:41Z",
+      "pushed_at": "2026-11-28T20:19:31Z",
       "available_paths": [
         ".github",
         ".github/agents",
@@ -335,89 +335,101 @@
       ],
       "recent_commits": [
         {
+          "sha": "5dc48abe",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
+          "sha": "643f3c33",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
           "sha": "52723588",
           "message": "chore: refresh verified public pages"
-        },
-        {
-          "sha": "80883e23",
-          "message": "chore: refresh tavern summaries"
-        },
-        {
-          "sha": "b7b34476",
-          "message": "chore: refresh tavern summaries"
         }
       ],
       "archived": false,
-      "fingerprint": "cbd7dc119960fd67140f2b2ac7c73269b85713379dcbd42fb4ba296678b9417d",
-      "analyzed_at": "2026-11-28T01:34:24.117Z",
+      "fingerprint": "4837bcdea37f164da4011246bd37bc21395e6ee7e93e0d3dc159302cfec6eb09",
+      "analyzed_at": "2026-11-28T23:52:14.474Z",
       "profile": {
-        "purpose": "所有者の公開GitHubリポジトリを検索・分類し、詳細や説明を閲覧する静的な個人向けポータル。",
-        "architecture": "index.htmlとCSSをGitHub Pagesで配信し、app.jsがGitHub APIから取得したリポジトリを検索・表示する構成。data/のJSONを説明や公開ページ情報のキャッシュとして使い、scripts/とGitHub Actionsでデータを更新する設計がREADMEに記載されている。",
+        "purpose": "個人所有の公開GitHubリポジトリを検索・分類・カード形式で閲覧し、Copilot生成要約またはREADME由来の説明を提示する静的ポータル。",
+        "architecture": "Vanilla JavaScriptで構成されたブラウザUI、GitHub API・rawコンテンツ・静的JSONを取得するクライアント群、GitHub Actionsによる要約・公開ページ更新処理、GitHub Pagesでの静的配信からなる。",
         "technologies": [
           "JavaScript",
-          "HTML",
-          "CSS",
-          "GitHub API",
+          "Node.js ES Modules",
+          "Fetch API",
+          "GitHub REST API",
           "GitHub Actions",
           "GitHub Pages",
-          "GitHub Copilot CLI"
+          "HTML",
+          "CSS",
+          "JSON",
+          "MutationObserver"
         ],
         "algorithms": [
-          "リポジトリ名・説明・言語・Topics・要約などの文字列を規則語と照合してカテゴリ分類（app.js）",
-          "README Markdownから装飾やノイズを除去し、短い説明文を抽出（card-enricher.js）",
-          "README取得をキューイングし、同時実行数を6件に制限（card-enricher.js）",
-          "日本語の説明文を口語表現に変換する置換処理（spoken-overview-client.js）"
+          "リポジトリ名・説明・言語・トピック・要約を結合した部分一致検索",
+          "キーワードによる技術カテゴリ分類と「その他」へのフォールバック",
+          "README取得時のmain/master・大文字小文字違いを含む探索",
+          "Markdownの記号・画像・リンク・見出し・バッジを除去して短いプレビューを生成",
+          "最大同時6件のキュー方式README取得",
+          "リポジトリ名単位のメモリキャッシュ",
+          "公開ページURLのHTTPSまたはHTTPプロトコル検証",
+          "MutationObserverによる動的カード・詳細表示への追従"
         ],
         "hardware": [],
         "interfaces": [
-          "公開GitHub APIからのリポジトリ取得",
-          "GitHub Pagesの静的Web UI",
-          "data/summaries.jsonおよびdata/public-pages.jsonを使うクライアント側データ連携",
-          "GitHub Actionsによる要約更新（README記載）"
+          "https://api.github.com",
+          "https://raw.githubusercontent.com",
+          "./data/summaries.json",
+          "./data/public-pages.json",
+          "repoカードと詳細ダイアログのDOM",
+          "GitHub Actionsのworkflow_dispatch",
+          "GitHub Pages"
         ],
         "reusable_components": [
           {
-            "name": "READMEプレビュー抽出",
-            "purpose": "一般的なブランチ名・READMEファイル名を順に試し、Markdownを整形してカード用の短い説明を生成する。",
+            "name": "cleanMarkdown / shortPreview",
+            "purpose": "Markdownから装飾・画像・リンク・不要な先頭文を除去し、カード表示向けの短い自然文プレビューを生成する。",
             "evidence": [
               "card-enricher.js"
             ]
           },
           {
-            "name": "カードREADME取得キュー",
-            "purpose": "未解析カードを重複登録せずに処理し、同時取得を6件に制限する。",
+            "name": "カード向け並列README取得キュー",
+            "purpose": "DOMに追加されたカードを監視し、READMEを最大6件並列で取得してキャッシュ付きの説明へ置換する。",
             "evidence": [
               "card-enricher.js"
             ]
           },
           {
-            "name": "リポジトリのキーワード分類",
-            "purpose": "リポジトリ情報と要約に含まれる語を照合し、技術カテゴリを決める。",
-            "evidence": [
-              "app.js"
-            ]
-          },
-          {
-            "name": "公開ページURLの検証と表示制御",
-            "purpose": "URLを解析してHTTP/HTTPSのみを許可し、対象リポジトリに対応するリンクを表示する。",
+            "name": "公開ページリンク制御",
+            "purpose": "リポジトリ名に対応する検証済みURLだけを表示し、無効な場合はリンクを隠してhrefを除去する。",
             "evidence": [
               "public-pages-client.js"
             ]
           },
           {
-            "name": "日本語説明の口語変換",
-            "purpose": "説明文の表現を置換する純粋変換関数を提供し、ブラウザーがない環境でもテスト可能な形で公開する。",
+            "name": "URL・レスポンス検証付き外部データ読込",
+            "purpose": "URLプロトコル検証、HTTPステータス確認、失敗時の空データへのフォールバックを提供する。",
+            "evidence": [
+              "public-pages-client.js",
+              "keeper-closing-client.js"
+            ]
+          },
+          {
+            "name": "動的テキストのMutationObserver正規化",
+            "purpose": "詳細説明が更新されるタイミングを監視し、技術文を読み上げ向けの口語表現へ純粋変換する。",
             "evidence": [
               "spoken-overview-client.js"
             ]
           }
         ],
         "constraints": [
-          "READMEでは対象を所有者の公開リポジトリに限定し、書き込み操作を行わないとしている。",
-          "README自動要約はCopilot CLIとGitHub Actionsに依存する。記載上、定期実行では1回最大8件。",
-          "READMEプレビューはmain/masterとREADME.md等の限られた名前を試す。",
-          "提示されたapp.js抜粋は一部のみであり、全体の動作やエラー処理は確認できない。",
-          "実際のGitHub Actions設定、生成データの内容、デプロイ状態は提示情報だけでは検証できない。"
+          "提供されたソース抜粋はapp.js、クライアント群とREADMEnot記載分に限定され、更新スクリプト本体と一部ワークフロー内容は確認できない。",
+          "要約差分更新、公開ページ検証、GitHub Actions実行権限の実装詳細はスクリプト本文なしでは未確認。",
+          "公開リポジトリのGitHub API・rawコンテンツが利用できない環境ではREADMEプレビューや一覧表示が失敗する可能性がある。",
+          "キーワード分類は固定RULESに依存するため、分類精度や未知カテゴリの網羅性は検証できない。",
+          "テストファイルは提示されたファイルツリーに含まれず、単体テストの有無は不明。",
+          "ブラウザ互換性、アクセシビリティ、モバイル表示、APIレート制限への実運用挙動はソース抜粋だけでは確認できない。"
         ],
         "maturity": "ツール",
         "confidence": "medium",
@@ -425,19 +437,20 @@
           "README.md",
           "app.js",
           "card-enricher.js",
+          "keeper-closing-client.js",
           "public-pages-client.js",
           "spoken-overview-client.js",
           ".github/workflows/copilot-summaries.yml",
-          "scripts/update-summaries.mjs",
-          "data/summaries.json",
-          "data/public-pages.json"
+          ".github/workflows/public-pages.yml",
+          ".github/workflows/js-syntax-check.yml",
+          "scripts/update-summaries.mjs"
         ]
       }
     },
     "temesotejam/2026_10_24": {
       "url": "https://github.com/temesotejam/2026_10_24",
       "default_branch": "main",
-      "pushed_at": "2026-11-27T21:11:36Z",
+      "pushed_at": "2026-11-28T19:57:13Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -454,87 +467,94 @@
       ],
       "recent_commits": [
         {
+          "sha": "621d98b1",
+          "message": "Update automatic news feed"
+        },
+        {
+          "sha": "c39210ad",
+          "message": "Update automatic news feed"
+        },
+        {
           "sha": "7484ccb7",
-          "message": "Update automatic news feed"
-        },
-        {
-          "sha": "0413d599",
-          "message": "Update automatic news feed"
-        },
-        {
-          "sha": "2c49a24d",
           "message": "Update automatic news feed"
         }
       ],
       "archived": false,
-      "fingerprint": "39d83d316b210263f2af4bd50e5290be713da5cfd884be5d61d975b28d2ea5bd",
-      "analyzed_at": "2026-11-28T01:34:33.570Z",
+      "fingerprint": "8e7f38360c4b5b681a828f5bfcb20a8b24ca32aded39d2e95c125de88145ac69",
+      "analyzed_at": "2026-11-28T23:52:24.042Z",
       "profile": {
-        "purpose": "ニュースや入力した現実の話題を迷宮探索ゲームのテーマに取り込む、一人用ブラウザーゲーム。",
-        "architecture": "ブラウザー側の app.js がゲーム状態と描画・ニュース選択を扱い、data/news.json から自動収集ニュースを読み込む構成。READMEではGitHub Actionsによる定期更新とGitHub Pagesでの公開が説明されている。収集処理の詳細な実装は提示情報だけでは確認できない。",
+        "purpose": "ニュース見出しを迷宮のテーマや敵に反映する、一人用の探索ゲーム。",
+        "architecture": "ブラウザー上のJavaScriptゲームがCanvasで表示され、data/news.jsonからニュースを取得する構成。READMEではGitHub ActionsによるRSS収集とGitHub Pagesでの公開が説明されている。",
         "technologies": [
           "JavaScript",
           "HTML Canvas",
-          "JSON",
+          "ブラウザーDOM",
+          "Fetch API",
+          "localStorage",
           "GitHub Actions",
-          "GitHub Pages"
+          "RSS"
         ],
         "algorithms": [
-          "ランダム生成を含むターン制ダンジョン探索（READMEに記載。生成アルゴリズムの詳細は未確認）",
-          "ニュース見出しのキーワード除外とカテゴリ分類"
+          "ニュース項目をカテゴリ・見出し・出典で絞り込み、安全なHTTP(S) URLのみ採用する処理",
+          "日付からニュース項目を選ぶ日次選択と、ランダム選択"
         ],
         "hardware": [],
         "interfaces": [
-          "キーボード（矢印キー/WASD）・画面上の方向ボタン",
-          "Canvasによるゲーム表示",
-          "data/news.json の取得",
-          "localStorageによる調査対象の保存",
-          "RSSニュースの見出し・配信元・日時・出典リンクの表示",
+          "キーボード（矢印キー/WASD）と画面上の方向ボタン",
+          "data/news.json形式のニュースデータ",
+          "ニュースの出典リンク",
           "GitHub Pages"
         ],
         "reusable_components": [
           {
             "name": "safeHttpUrl",
-            "purpose": "URLを解析し、HTTP/HTTPS以外を除外して安全なリンク候補を返す。",
+            "purpose": "URLを解析し、HTTP/HTTPS以外を除外する。",
+            "evidence": [
+              "app.js"
+            ]
+          },
+          {
+            "name": "savedSeed",
+            "purpose": "localStorageから保存済みニュースを読み込み、出典URLを検証する。",
             "evidence": [
               "app.js"
             ]
           },
           {
             "name": "loadAutomaticNews",
-            "purpose": "ニュースJSONを取得し、見出し・配信元・カテゴリ・要約などを整形し、キーワードと配信元による除外を行う。",
+            "purpose": "ニュースJSONを取得し、カテゴリや見出し、出典を検査してゲーム用データに整形する。",
+            "evidence": [
+              "app.js",
+              "data/news.json"
+            ]
+          },
+          {
+            "name": "renderAutomaticNews",
+            "purpose": "ニュース一覧をDOM要素として描画し、選択時にゲームを開始する。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "esc",
-            "purpose": "HTMLに挿入する文字列の特殊文字をエスケープする。",
-            "evidence": [
-              "app.js"
-            ]
-          },
-          {
-            "name": "categoryThemes",
-            "purpose": "地域・環境・交通・科学のカテゴリを、迷宮の色や出現する現象タイプに対応付ける。",
+            "name": "HTMLエスケープ関数 esc",
+            "purpose": "文字列中のHTML特殊文字をエスケープする。",
             "evidence": [
               "app.js"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋は app.js の一部のみで、ゲーム生成やRSS取得処理の詳細は未確認。",
-          "ニュースのキーワード除外は見出しを対象とする実装が確認できるが、誤検出・見逃しの評価は不明。",
-          "記事本文を確認済みとは扱わない旨がREADMEに記載されており、ニュース内容の事実確認機能は確認できない。"
+          "提示されたapp.js抜粋は一部のみで、ゲーム全体の実装や各関数の呼び出し関係は確認できない。",
+          "ニュース見出し等をゲームに利用するが、記事本文の確認済みとは扱わないとREADMEに記載されている。",
+          "RSS取得・保存の詳細や失敗時の実装は、提示されたソース抜粋から独立には確認できない。"
         ],
         "maturity": "試作",
         "confidence": "medium",
         "evidence": [
           "README.md",
           "app.js",
-          ".github/workflows/news.yml",
-          ".github/workflows/pages.yml",
           "data/news.json",
+          ".github/workflows/news.yml",
           "scripts/fetch-news.mjs",
           "index.html"
         ]
@@ -11994,7 +12014,7 @@
     "temesotejam/layer-workbench": {
       "url": "https://github.com/temesotejam/layer-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-11-28T00:44:43Z",
+      "pushed_at": "2026-11-28T22:49:40Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -12199,105 +12219,102 @@
       ],
       "recent_commits": [
         {
-          "sha": "2e87056b",
-          "message": "Merge pull request #296 from temesotejam/feat/isolated-arc-fitting-mode"
+          "sha": "cb0ba82c",
+          "message": "Support nullable filament minimum travel with native motion controls (#316)"
         },
         {
-          "sha": "3e8c6229",
-          "message": "Support restricted arc-fitting mode: V250_PARITY_LEDGER.md"
+          "sha": "8941fac0",
+          "message": "Merge pull request #315 from temesotejam/feat/v250-filament-wipe-percent"
         },
         {
-          "sha": "0ad8417d",
-          "message": "Support restricted arc-fitting mode: test-upstream-v250-creality.mjs"
+          "sha": "e8f431a1",
+          "message": "Handle zero pre-retract in tagged wipe motion witness"
         }
       ],
       "archived": false,
-      "fingerprint": "f197ccf554a7560a102a8f5dd4c2da01a90dd8b650a2d779826dc6dc326eb6d0",
-      "analyzed_at": "2026-11-28T01:33:57.444Z",
+      "fingerprint": "9d9ea2c29757fdfe5253cfdfe01cf7148fa9035c259305a8939a82317aa78dd4",
+      "analyzed_at": "2026-11-28T23:51:48.324Z",
       "profile": {
-        "purpose": "ブラウザー上の3Dプリント準備環境を開発し、OrcaSlicerの設定・プロジェクト・スライス挙動との互換性を検証する個人用ワークスペースです。現状の公開UIはモデル表示・スライス機能が未接続のシェルで、別途WebAssemblyエンジン候補が検証されています。",
-        "architecture": "app.jsがThree.jsベースのブラウザーUIを構成し、カメラ調整、配置探索、変換履歴などをscripts内のモジュールに委譲します。Python・JavaScriptの監査／テスト用スクリプト群は3MFやG-codeの解析と、ネイティブ版・WASM版の互換性検証を担います。エンジン候補のビルド適応は使い捨ての上流チェックアウトを対象にしています。",
+        "purpose": "ブラウザー上の3Dプリント準備環境を試作し、上流スライサーとの互換性を調査するプロジェクト。",
+        "architecture": "Three.jsを使うブラウザーUIと、上流OrcaSlicerのWebAssembly候補を構築・検証する仕組みを分離。3MF解析、配置監査、G-code比較などの診断スクリプト群が互換性検証を支える。WebAssembly候補のビルド・スモークテスト成功はREADMEに記載されているが、公開UIからのエンジン利用は未接続。",
         "technologies": [
           "JavaScript",
           "Python",
           "Three.js",
-          "WebAssembly、Emscripten（エンジン候補）",
-          "OrcaSlicer v2.5.0（上流エンジン候補）"
+          "WebAssembly",
+          "Emscripten"
         ],
         "algorithms": [
-          "3MFのオブジェクト階層・コンポーネント変換をたどる配置監査",
-          "インスタンス単位編集に向けた3MFリソース共有の検出とcopy-on-write事前監査",
-          "ビューポート用の空間探索・複数モデル配置",
-          "視点方向と投影方式に応じたカメラフィット"
+          "3MFのビルド項目・コンポーネント階層の変換合成とメッシュ配置監査",
+          "インスタンス単位編集に必要なコピーオンライト判定",
+          "投影外形に基づくビューポート空間探索・配置（回転候補を含む）",
+          "カメラ投影・フィット距離の算出"
         ],
         "hardware": [],
         "interfaces": [
-          "ブラウザーUIとThree.jsビューポート",
-          "STL、3MF、OBJのモデルファイル選択（READMEでは現状、パース・描画未接続と説明）",
-          "3MF監査スクリプトのCLI入出力",
-          "G-codeプレビュー／比較用スクリプト群"
+          "ブラウザーUIでのSTL・3MF・OBJファイル選択",
+          "3MFのZIP/XML構造を扱う監査スクリプトとJSONレポート",
+          "WebAssemblyエンジン候補のビルド・診断用スクリプト"
         ],
         "reusable_components": [
           {
-            "name": "3MFインスタンス所有権監査",
-            "purpose": "ビルド項目からオブジェクト訪問回数を数え、共有・反復利用されたリソースを特定します。個別インスタンス編集前のcopy-on-write判断に再利用できます。書き換え自体は行いません。",
+            "name": "audit_edit_ownership(path)",
+            "purpose": "3MFのビルド項目からオブジェクト訪問数を数え、複数インスタンスに共有されるリソースを検出して、個別編集時のコピーオンライト要否を診断する。",
             "evidence": [
               "scripts/audit_native_3mf_edit_ownership.py"
             ]
           },
           {
-            "name": "3MF配置・変換監査",
-            "purpose": "オブジェクト階層を展開し、Coreのビルド／コンポーネント変換を合成してメッシュ配置とワールド境界を算出します。対象は限定されたネイティブCLI形式で、一般的な3MF互換性を保証しません。",
+            "name": "inspect_placements(path)",
+            "purpose": "3MFの単位、ビルド変換、コンポーネント変換を検証・合成し、各メッシュのワールド配置とmm単位の境界を算出する。複数モデル単位など未対応条件では失敗させる。",
             "evidence": [
-              "scripts/audit_native_3mf_instance_placement.py",
-              "scripts/audit_3mf_scene.py"
+              "scripts/audit_native_3mf_instance_placement.py"
             ]
           },
           {
-            "name": "ビューポート配置探索",
-            "purpose": "モデルの空間探索、複数モデル配置、90度回転候補を扱う関数群です。別の3Dビューワーへの移植には座標系・モデル境界の適合が必要です。",
+            "name": "parse_transform(raw) と parse_model_unit(raw)",
+            "purpose": "3MF変換ベクトルを有限値・要素数制約付きで解析し、モデル単位とmm換算係数を得る。",
             "evidence": [
-              "scripts/prepare-find-space.mjs",
-              "app.js"
+              "scripts/audit_3mf_scene.py",
+              "scripts/audit_native_3mf_instance_placement.py"
             ]
           },
           {
-            "name": "カメラフィットと変換履歴",
-            "purpose": "ビュー方向・投影方式に合わせたカメラ調整と、ビューワー変換の履歴管理をUIから利用します。",
+            "name": "viewer空間探索・一括配置関数群",
+            "purpose": "投影外形を使った空間探索と複数モデル配置を提供し、四分の一回転候補を含む関数もアプリから利用されている。",
             "evidence": [
-              "scripts/prepare-camera-fit.mjs",
-              "scripts/prepare-viewer-transform-history.mjs",
-              "app.js"
+              "app.js",
+              "scripts/prepare-find-space.mjs"
             ]
           },
           {
-            "name": "上流WASMビルド適応",
-            "purpose": "OrcaWasmパッチャーのv2.5.0ソースレイアウトへの適応を行い、想定外のパッチ対象やソース構成では失敗するようにしています。上流エンジン改変を別プロジェクトへ再利用する場合は、バージョン固有のアンカーと機能欠落を再監査する必要があります。",
+            "name": "カメラフィット関数群",
+            "purpose": "表示方向、投影方式、画面比率に応じたカメラのフィット計算をアプリに提供する。",
             "evidence": [
-              "scripts/adapt-orcawasm-v2.5.0.py"
+              "app.js",
+              "scripts/prepare-camera-fit.mjs"
             ]
           }
         ],
         "constraints": [
-          "READMEによれば、公開UIはモデル形状の読込・描画、プロファイル読込、WASM呼出し、スライスをまだ実装していません。",
-          "READMEはWASMエンジン候補のビルド・API適合・Nodeスモーク検証を述べていますが、完全なデスクトップ機能同等性やブラウザー公開準備完了を示すものではありません。",
-          "マルチスレッド候補はSharedArrayBufferとクロスオリジン分離を必要とし、GitHub Pagesでの実運用可否は未検証です。",
-          "3MF監査コードは制限付きのCoreモデル／ネイティブCLI形式を対象とし、Orca固有メタデータや完全なプロジェクト往復互換性を保証しません。",
-          "提示された抜粋では、監査スクリプト群全体のテスト結果や実ブラウザーでの動作は確認できません。"
+          "READMEによると公開UIは現状プレゼンテーション用の殻で、モデル形状の読込・描画、プロファイル読込、WASM呼び出し、スライスは未接続。",
+          "完全な3MF意味論ラウンドトリップとネイティブ対WASMのG-code同等性は未確認。",
+          "WebAssembly候補のビルド・テスト成功は全機能の互換性やブラウザー公開準備完了を意味しない。",
+          "マルチスレッド候補に必要なSharedArrayBufferとクロスオリジン分離、およびGitHub Pages上での実運用は未検証。",
+          "提示されたソース抜粋は一部に限られるため、各スクリプトの網羅的な対応範囲は確認できない。"
         ],
-        "maturity": "実験",
-        "confidence": "high",
+        "maturity": "試作",
+        "confidence": "medium",
         "evidence": [
           "README.md",
           "app.js",
-          "scripts/adapt-orcawasm-v2.5.0.py",
           "scripts/audit_3mf_scene.py",
           "scripts/audit_native_3mf_edit_ownership.py",
           "scripts/audit_native_3mf_instance_placement.py",
           "scripts/prepare-find-space.mjs",
           "scripts/prepare-camera-fit.mjs",
           "scripts/prepare-viewer-transform-history.mjs",
-          "docs/ENGINE_AUDIT.md"
+          "scripts/adapt-orcawasm-v2.5.0.py"
         ]
       }
     },
@@ -12524,7 +12541,7 @@
     "temesotejam/pcb-workbench": {
       "url": "https://github.com/temesotejam/pcb-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-11-28T00:42:24Z",
+      "pushed_at": "2026-11-28T23:46:31Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -12560,12 +12577,18 @@
         "projects/native-rc-manual",
         "projects/native-rc-manual/native.json",
         "projects/native-rc-manual/project.json",
+        "projects/native-rc-mixed",
+        "projects/native-rc-mixed/native.json",
+        "projects/native-rc-mixed/project.json",
         "projects/native-rc",
         "projects/native-rc/native.json",
         "projects/native-rc/project.json",
         "projects/native-resistors-manual",
         "projects/native-resistors-manual/native.json",
         "projects/native-resistors-manual/project.json",
+        "projects/native-resistors-mixed",
+        "projects/native-resistors-mixed/native.json",
+        "projects/native-resistors-mixed/project.json",
         "projects/native-resistors-vias",
         "projects/native-resistors-vias/native.json",
         "projects/native-resistors-vias/project.json",
@@ -12573,17 +12596,23 @@
         "projects/native-resistors/native.json",
         "projects/native-resistors/project.json",
         "scripts",
+        "scripts/autorouter-input.js",
         "scripts/build.tsx",
         "scripts/drill_audit.py",
         "scripts/easyeda_native.py",
         "scripts/fabricate.py",
         "scripts/manual-route-export.js",
+        "scripts/manufacturing_server.py",
+        "scripts/mixed-route-export.js",
         "scripts/native-design.tsx",
         "scripts/negative_drc.py",
+        "scripts/obstacle-solver.js",
         "scripts/project-adapter.js",
+        "scripts/zone_fill.py",
         "site",
         "site/app.js",
         "site/catalog.js",
+        "site/copper-clearance.js",
         "site/editor-geometry.js",
         "site/editor-graphics.js",
         "site/editor.html",
@@ -12599,109 +12628,121 @@
         "start-workbench.ps1",
         "tests",
         "tests/browser_editor.py",
+        "tests/browser_manufacturing.py",
         "tests/editor-geometry.test.mjs",
+        "tests/fixtures",
+        "tests/fixtures/obstacle-detour.json",
+        "tests/fixtures/obstacle-multi.json",
+        "tests/fixtures/obstacle-two-layer-multi.json",
+        "tests/fixtures/obstacle-two-layer.json",
         "tests/footprint-preview.test.mjs",
         "tests/manual-route.test.mjs",
+        "tests/manufacturing_http_smoke.py",
+        "tests/obstacle-solver.test.mjs",
         "tests/project-adapter.test.mjs",
         "tests/project-model.test.mjs",
         "tests/test_assembly.py",
         "tests/test_drill_audit.py",
         "tests/test_fabrication_gate.py",
+        "tests/test_fabrication_layers.py",
+        "tests/test_manufacturing_server.py",
+        "tests/test_zone_fill.py",
+        "tests/transaction-fixtures.mjs",
         "tsconfig.json"
       ],
       "recent_commits": [
         {
-          "sha": "e4050d5f",
-          "message": "Merge pull request #13 from temesotejam/independent-route-progress"
+          "sha": "da7208a7",
+          "message": "Expand verified passive identities and searchable design catalog (#29)"
         },
         {
-          "sha": "1683d992",
-          "message": "Show remaining draft connectivity and exercise editor in Chromium"
+          "sha": "1762a0fa",
+          "message": "Atomic AI edit transactions for independent browser designs (#28)"
         },
         {
-          "sha": "868d00d5",
-          "message": "Merge pull request #12 from temesotejam/independent-excellon-via-parity"
+          "sha": "287ebb9e",
+          "message": "Bound hosted request concurrency and keep editor responsive (#27)"
         }
       ],
       "archived": false,
-      "fingerprint": "c5b44e3da9e7ee779f7e74611d412c374d1590faf32fca961f2c3a8a685bf507",
-      "analyzed_at": "2026-11-28T01:34:12.303Z",
+      "fingerprint": "2ccd1e41546b52218780d344391b5225e858df7ee5c2eb8a9c9f434651beb0e0",
+      "analyzed_at": "2026-11-28T23:51:34.185Z",
       "profile": {
-        "purpose": "ブラウザーでのPCB設計、EasyEDA Proとのローカル連携、KiCadによる検証とJLCPCB向けレビュー用出力を扱う設計ワークベンチ。製造承認ではなくレビュー用途が明記されています。",
-        "architecture": "ブラウザーエディターがschema-v1のプロジェクトJSONを編集し、Node/Bunのビルド経路が登録部品とフットプリントを使ってKiCad候補を生成します。別系統のローカルエージェントはEasyEDA Pro Bridge経由でネイティブ設計を検証・更新し、レビュー用出力を作成します。静的サイトと自動テストも含みます。",
+        "purpose": "ブラウザーでのPCB設計と、KiCadを介した製造レビュー用データ生成を支援するワークベンチ。READMEではレビュー専用で、本番発注向けではないと明記されています。",
+        "architecture": "ブラウザーエディターがschema-v1のプロジェクトJSONを編集し、別のNode/Bunビルド経路が登録部品のフットプリントを解決してKiCad候補を生成します。ネイティブEasyEDAデータのハンドオフ・パッチ経路と、Pythonによる製造チェック経路もあります。ブラウザーだけでは変換エンジンを実行しません。",
         "technologies": [
           "JavaScript",
           "TypeScript",
           "Python",
-          "HTML/CSS",
           "Bun",
-          "EasyEDAの部品取得・Circuit JSON変換",
+          "ブラウザー／HTML",
+          "EasyEDA",
+          "Circuit JSON",
           "KiCad",
-          "EasyEDA Pro API Gateway / Bridge Server"
+          "GitHub Actions"
         ],
         "algorithms": [
-          "プロジェクトJSONのスキーマ、部品登録、ピン割当、配置、配線を検証する方式",
-          "SHA-256で入力ファイルの同一性を確認し、古い入力へのネイティブパッチ適用を拒否する方式",
-          "登録済みLCSC番号と取得結果の部品番号を照合し、不一致や取得失敗時に代替形状を使わない方式",
-          "手動配線のセグメント・ビアやExcellonドリル情報を照合する検証候補"
+          "プロジェクトJSONのスキーマ、参照、座標、配線・ビア・ゾーン制約の検証",
+          "SHA-256を使ったネイティブファイルの整合性確認と、古いベースデータへのパッチ拒否",
+          "LCSC部品番号を照合し、登録部品以外や不一致の取得結果を拒否するフットプリント解決",
+          "開発中の、レイヤーを考慮した配線・ビアの銅箔クリアランス警告スキャン。READMEでは限定的な助言機能で、製造認証ではないと説明"
         ],
-        "hardware": [],
+        "hardware": [
+          "特定の実装済みハードウェアは確認できません。NUCLEOはハンドオフ監査・例題として言及されています。"
+        ],
         "interfaces": [
-          "ブラウザー設計エディターとschema-v1 JSON",
-          "EasyEDA ProローカルBridge（localhostポート49620–49629）",
-          "KiCad候補出力、Gerber、ドリル、BOM、CPL",
-          "JLCPCBレビュー用ZIPとJSONマニフェスト"
+          "schema-v1プロジェクトJSONの作成・読込・編集",
+          "EasyEDAネイティブプロジェクトのハンドオフおよび限定フィールドのパッチ",
+          "KiCad候補データとGerber、ドリル、BOM、CPLのレビュー用出力",
+          "JLCPCB向けの製造レビュー資料"
         ],
         "reusable_components": [
           {
-            "name": "validateProject / applyEdit",
-            "purpose": "schema-v1プロジェクトの寸法、部品、ネット、ピン、配線を検証し、部品追加・配置・配線などの編集を適用する関数群。PCB部品を動かす際、接続ルートがあれば先に削除するよう要求します。",
+            "name": "プロジェクトモデル検証・編集",
+            "purpose": "部品、ネット、ピン割当、配線、ビア、ゾーンを検証し、編集を適用する関数群。再利用時はカタログとschema-v1形式への適合が必要です。",
             "evidence": [
-              "site/project-model.js",
-              "tests/project-model.test.mjs"
+              "site/project-model.js"
             ]
           },
           {
-            "name": "jlcpcbFootprintResolver",
-            "purpose": "登録済みLCSC部品をEasyEDAから取得し、部品番号とパッド数を確認してCircuit JSONフットプリントを返す非同期リゾルバー。結果をIDごとにキャッシュします。",
+            "name": "正確なLCSCフットプリント解決",
+            "purpose": "登録済み部品番号からEasyEDAフットプリントを取得し、部品番号とパッド数を確認します。結果をIDごとにキャッシュし、代替形状への置換を行いません。",
             "evidence": [
               "library/footprints.ts",
               "library/catalog.test.ts"
             ]
           },
           {
-            "name": "applyPatch / inspectSource",
-            "purpose": "SHA-256と既存フィールド値を照合してネイティブPCBレコードを限定更新し、古い入力や不正値を拒否します。変更後は製造出力やDRC結果を無効扱いにします。",
+            "name": "ネイティブデータの限定パッチ",
+            "purpose": "テストから、SHA-256ベースの古いデータ拒否、対象レコードと旧値の照合、編集制約、製造関連出力の無効化が確認できます。利用可能なレコード・フィールドの範囲は追加確認が必要です。",
             "evidence": [
               "library/native-patch.mjs",
               "library/native-patch.test.ts"
             ]
           },
           {
-            "name": "inspectHandoff / verifyUpperSourceLink",
-            "purpose": "ハンドオフアーカイブのマニフェストやSHA-256を検証し、対象ファイルを限定して選択し、上下プロジェクト間のソース対応を確認する処理群。",
+            "name": "ハンドオフ検査・ソースリンク検証",
+            "purpose": "テストでは、CSV解析、ネイティブ文書選択、アーカイブ内の対象パス選別、マニフェスト照合、上位ソースとのハッシュ一致検証が示されています。",
             "evidence": [
               "library/handoff-core.mjs",
               "library/handoff-core.test.ts"
             ]
           },
           {
-            "name": "手動配線・ドリル監査",
-            "purpose": "手動ルートのジオメトリ編集と、製造出力前の配線・ドリル検証を再利用できる構成です。提示情報では実装状況は開発候補を含み、任意設計への適用範囲は確認できません。",
+            "name": "登録部品カタログとソース整合性確認",
+            "purpose": "部品番号から部品情報を解決し、重複参照、誤った仕入先部品番号、物理パッド不足を拒否するテストがあります。",
             "evidence": [
-              "site/route-geometry.js",
-              "site/editor-geometry.js",
-              "scripts/drill_audit.py",
-              "scripts/manual-route-export.js"
+              "library/parts.tsx",
+              "library/catalog.test.ts"
             ]
           }
         ],
         "constraints": [
-          "部品カタログと取得可能な正確なフットプリントに依存し、取得失敗時に汎用形状へ置換しません。",
-          "ブラウザーの物理DRCは行われず、製造候補には独立したKiCad検証が必要です。",
-          "手動配線・ビア・Excellon監査は限定された設計条件の開発候補であり、任意の穴形状や任意設計への対応は確認できません。",
-          "README記載の検証結果は特定のフィクスチャに関するもので、一般設計の製造適合性を示しません。",
-          "提示されたソース抜粋は一部に限られるため、全モジュールの実装詳細や現在のCI実行結果は確認できません。"
+          "プロジェクトモデルで登録対象として示されている部品種は抵抗とコンデンサーです。",
+          "配線・製造チェックの多くは開発中またはレビュー専用として説明されています。クリアランス警告は限定スキャンで、物理DRCや接続性の保証ではありません。",
+          "KiCadでの確認結果や出力成功は特定のフィクスチャに関する記載であり、任意設計の製造適合性を示しません。",
+          "EasyEDAからのフットプリント取得にはネットワークが必要で、取得失敗時の代替形状はありません。",
+          "任意の部品対応、製造プロファイル、注文可能性は確認できません。"
         ],
         "maturity": "試作",
         "confidence": "medium",
@@ -12709,11 +12750,13 @@
           "README.md",
           "site/project-model.js",
           "library/footprints.ts",
+          "library/parts.tsx",
+          "library/catalog.test.ts",
           "library/native-patch.mjs",
+          "library/native-patch.test.ts",
           "library/handoff-core.mjs",
-          "scripts/fabricate.py",
-          "docs/JLCPCB-EXPORT.md",
-          "docs/ROADMAP.md"
+          "library/handoff-core.test.ts",
+          "scripts/fabricate.py"
         ]
       }
     },
