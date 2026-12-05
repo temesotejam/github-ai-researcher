@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T19:53:08.935Z",
+  "generated_at": "2026-12-05T01:14:06.924Z",
   "owner": "temesotejam",
   "stats": {
     "repository_count": 122,
     "node_count": 234,
-    "edge_count": 1278,
-    "related_repository_pairs": 289
+    "edge_count": 1274,
+    "related_repository_pairs": 287
   },
   "nodes": [
     {
@@ -24,12 +24,12 @@
       "repo": "temesotejam/pcb-workbench",
       "url": "https://github.com/temesotejam/pcb-workbench",
       "description": "",
-      "purpose": "ブラウザー中心のPCB設計・レビューと、KiCadを介した製造候補の検証を支援するワークベンチ。READMEではレビュー専用としており、製造承認済みとは確認できない。",
+      "purpose": "ブラウザー上でPCB設計案を編集し、EasyEDA由来のフットプリントとKiCadの検証・製造用出力につなぐ開発中のワークベンチ。READMEではレビュー専用とされており、製造承認済みとは確認できない。",
       "language": "JavaScript",
       "confidence": "medium",
       "archived": false,
-      "pushed_at": "2026-12-03T19:47:34Z",
-      "degree": 15
+      "pushed_at": "2026-12-05T00:36:19Z",
+      "degree": 16
     },
     {
       "id": "technology:javascript",
@@ -87,12 +87,12 @@
       "repo": "temesotejam/layer-workbench",
       "url": "https://github.com/temesotejam/layer-workbench",
       "description": "",
-      "purpose": "ブラウザー上の3Dプリント準備環境を試作し、上流スライサーとの互換性を検証する個人用プロジェクト。再利用価値は、ビューポート用の機能群と3MFの監査・検証ツール群にある。",
+      "purpose": "ブラウザー上で3Dプリント準備を行う個人向けワークベンチ。OrcaSlicerのスライス処理やプロジェクト互換性を活用する構想だが、公開UIは現状、モデル表示・スライスに未接続の試作段階。",
       "language": "JavaScript",
-      "confidence": "high",
+      "confidence": "medium",
       "archived": false,
-      "pushed_at": "2026-12-03T19:18:54Z",
-      "degree": 15
+      "pushed_at": "2026-12-05T00:18:40Z",
+      "degree": 11
     },
     {
       "id": "technology:three.js",
@@ -102,11 +102,81 @@
       "degree": 2
     },
     {
+      "id": "repository:github-tavern",
+      "type": "repository",
+      "label": "github-tavern",
+      "repo": "temesotejam/github-tavern",
+      "url": "https://github.com/temesotejam/github-tavern",
+      "description": "",
+      "purpose": "公開GitHubリポジトリを検索・閲覧する個人向け静的ポータル。READMEでは「酒場」の比喩を使ったUIとして説明されている。",
+      "language": "JavaScript",
+      "confidence": "medium",
+      "archived": false,
+      "pushed_at": "2026-12-04T21:00:01Z",
+      "degree": 11
+    },
+    {
+      "id": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
+      "type": "theme",
+      "label": "ゲーム・インタラクティブ",
+      "repoCount": 1,
+      "degree": 7
+    },
+    {
+      "id": "repository:2026_10_24",
+      "type": "repository",
+      "label": "2026_10_24",
+      "repo": "temesotejam/2026_10_24",
+      "url": "https://github.com/temesotejam/2026_10_24",
+      "description": "",
+      "purpose": "ニュース見出しや入力した現実の出来事を題材に、ニュースに応じて内容が変わる一人用の探索ゲーム。",
+      "language": "JavaScript",
+      "confidence": "medium",
+      "archived": false,
+      "pushed_at": "2026-12-04T20:44:45Z",
+      "degree": 23
+    },
+    {
+      "id": "technology:html",
+      "type": "technology",
+      "label": "HTML",
+      "repoCount": 1,
+      "degree": 9
+    },
+    {
+      "id": "technology:css",
+      "type": "technology",
+      "label": "CSS",
+      "repoCount": 1,
+      "degree": 5
+    },
+    {
+      "id": "technology:canvas%202d",
+      "type": "technology",
+      "label": "Canvas 2D",
+      "repoCount": 1,
+      "degree": 3
+    },
+    {
+      "id": "technology:fetch%20api",
+      "type": "technology",
+      "label": "Fetch API",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
+      "id": "technology:localstorage",
+      "type": "technology",
+      "label": "localStorage",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
       "id": "technology:github%20actions",
       "type": "technology",
       "label": "GitHub Actions",
       "repoCount": 1,
-      "degree": 24
+      "degree": 23
     },
     {
       "id": "repository:spike-rt-web-toolkit",
@@ -120,7 +190,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-12-03T09:42:54Z",
-      "degree": 33
+      "degree": 32
     },
     {
       "id": "technology:c",
@@ -141,7 +211,7 @@
       "type": "technology",
       "label": "GitHub Pages",
       "repoCount": 1,
-      "degree": 19
+      "degree": 18
     },
     {
       "id": "technology:webusb",
@@ -184,83 +254,6 @@
       "label": "C",
       "repoCount": 1,
       "degree": 15
-    },
-    {
-      "id": "repository:github-tavern",
-      "type": "repository",
-      "label": "github-tavern",
-      "repo": "temesotejam/github-tavern",
-      "url": "https://github.com/temesotejam/github-tavern",
-      "description": "",
-      "purpose": "公開GitHubリポジトリを検索・分類・閲覧する個人向けの静的ポータル。",
-      "language": "JavaScript",
-      "confidence": "medium",
-      "archived": false,
-      "pushed_at": "2026-12-03T08:20:59Z",
-      "degree": 20
-    },
-    {
-      "id": "technology:html",
-      "type": "technology",
-      "label": "HTML",
-      "repoCount": 1,
-      "degree": 9
-    },
-    {
-      "id": "technology:css",
-      "type": "technology",
-      "label": "CSS",
-      "repoCount": 1,
-      "degree": 5
-    },
-    {
-      "id": "technology:json",
-      "type": "technology",
-      "label": "JSON",
-      "repoCount": 1,
-      "degree": 4
-    },
-    {
-      "id": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "type": "theme",
-      "label": "AI・機械学習",
-      "repoCount": 1,
-      "degree": 3
-    },
-    {
-      "id": "repository:2026_10_24",
-      "type": "repository",
-      "label": "2026_10_24",
-      "repo": "temesotejam/2026_10_24",
-      "url": "https://github.com/temesotejam/2026_10_24",
-      "description": "",
-      "purpose": "ニュースや入力した出来事を題材に、迷宮を探索する一人用ブラウザーゲーム。",
-      "language": "JavaScript",
-      "confidence": "medium",
-      "archived": false,
-      "pushed_at": "2026-12-03T07:05:46Z",
-      "degree": 16
-    },
-    {
-      "id": "technology:html%20canvas",
-      "type": "technology",
-      "label": "HTML Canvas",
-      "repoCount": 1,
-      "degree": 2
-    },
-    {
-      "id": "technology:localstorage",
-      "type": "technology",
-      "label": "localStorage",
-      "repoCount": 1,
-      "degree": 2
-    },
-    {
-      "id": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
-      "type": "theme",
-      "label": "ゲーム・インタラクティブ",
-      "repoCount": 1,
-      "degree": 6
     },
     {
       "id": "repository:unitcam-programmer",
@@ -365,7 +358,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-12-01T22:13:44Z",
-      "degree": 12
+      "degree": 13
     },
     {
       "id": "theme:%E7%94%BB%E5%83%8F%E5%87%A6%E7%90%86%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3",
@@ -407,7 +400,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-11-30T05:59:55Z",
-      "degree": 33
+      "degree": 34
     },
     {
       "id": "technology:webgl",
@@ -415,6 +408,13 @@
       "label": "WebGL",
       "repoCount": 1,
       "degree": 4
+    },
+    {
+      "id": "technology:json",
+      "type": "technology",
+      "label": "JSON",
+      "repoCount": 1,
+      "degree": 3
     },
     {
       "id": "language:python",
@@ -613,13 +613,6 @@
       "degree": 10
     },
     {
-      "id": "technology:canvas%202d",
-      "type": "technology",
-      "label": "Canvas 2D",
-      "repoCount": 1,
-      "degree": 2
-    },
-    {
       "id": "repository:2026_10_24_2",
       "type": "repository",
       "label": "2026_10_24_2",
@@ -764,7 +757,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-10-24T03:46:48Z",
-      "degree": 15
+      "degree": 16
     },
     {
       "id": "repository:hydrofoil-boat-control-archive",
@@ -869,7 +862,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-10-06T03:01:53Z",
-      "degree": 14
+      "degree": 12
     },
     {
       "id": "technology:github%20pages(readme%E8%A8%98%E8%BC%89)",
@@ -1593,6 +1586,13 @@
       "degree": 7
     },
     {
+      "id": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
+      "type": "theme",
+      "label": "AI・機械学習",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
       "id": "repository:rl-cartpole-swingup-ppo",
       "type": "repository",
       "label": "rl-cartpole-swingup-ppo",
@@ -2129,7 +2129,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-05-21T23:25:06Z",
-      "degree": 9
+      "degree": 8
     },
     {
       "id": "language:dart",
@@ -2567,21 +2567,15 @@
       "type": "uses"
     },
     {
-      "id": "repository:layer-workbench|technology:python|uses",
-      "source": "repository:layer-workbench",
-      "target": "technology:python",
-      "type": "uses"
-    },
-    {
       "id": "repository:layer-workbench|technology:three.js|uses",
       "source": "repository:layer-workbench",
       "target": "technology:three.js",
       "type": "uses"
     },
     {
-      "id": "repository:layer-workbench|technology:github%20actions|uses",
+      "id": "repository:layer-workbench|technology:python|uses",
       "source": "repository:layer-workbench",
-      "target": "technology:github%20actions",
+      "target": "technology:python",
       "type": "uses"
     },
     {
@@ -2593,6 +2587,116 @@
     {
       "id": "language:javascript|repository:layer-workbench|written_in",
       "source": "repository:layer-workbench",
+      "target": "language:javascript",
+      "type": "written_in"
+    },
+    {
+      "id": "account:temesotejam|owns|repository:github-tavern",
+      "source": "account:temesotejam",
+      "target": "repository:github-tavern",
+      "type": "owns",
+      "hidden_by_default": true
+    },
+    {
+      "id": "repository:github-tavern|technology:javascript|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:javascript",
+      "type": "uses"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "source": "repository:github-tavern",
+      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "source": "repository:github-tavern",
+      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
+      "source": "repository:github-tavern",
+      "target": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
+      "type": "belongs_to"
+    },
+    {
+      "id": "language:javascript|repository:github-tavern|written_in",
+      "source": "repository:github-tavern",
+      "target": "language:javascript",
+      "type": "written_in"
+    },
+    {
+      "id": "account:temesotejam|owns|repository:2026_10_24",
+      "source": "account:temesotejam",
+      "target": "repository:2026_10_24",
+      "type": "owns",
+      "hidden_by_default": true
+    },
+    {
+      "id": "repository:2026_10_24|technology:javascript|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:javascript",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:html|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:html",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:css|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:css",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:canvas%202d|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:canvas%202d",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:fetch%20api|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:fetch%20api",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:localstorage|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:localstorage",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:github%20actions|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:github%20actions",
+      "type": "uses"
+    },
+    {
+      "id": "belongs_to|repository:2026_10_24|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "source": "repository:2026_10_24",
+      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:2026_10_24|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "source": "repository:2026_10_24",
+      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:2026_10_24|theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
+      "source": "repository:2026_10_24",
+      "target": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
+      "type": "belongs_to"
+    },
+    {
+      "id": "language:javascript|repository:2026_10_24|written_in",
+      "source": "repository:2026_10_24",
       "target": "language:javascript",
       "type": "written_in"
     },
@@ -2673,122 +2777,6 @@
       "id": "language:c|repository:spike-rt-web-toolkit|written_in",
       "source": "repository:spike-rt-web-toolkit",
       "target": "language:c",
-      "type": "written_in"
-    },
-    {
-      "id": "account:temesotejam|owns|repository:github-tavern",
-      "source": "account:temesotejam",
-      "target": "repository:github-tavern",
-      "type": "owns",
-      "hidden_by_default": true
-    },
-    {
-      "id": "repository:github-tavern|technology:javascript|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:javascript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:html|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:html",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:css|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:css",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:github%20pages|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:github%20pages",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:json|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:json",
-      "type": "uses"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "source": "repository:github-tavern",
-      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "source": "repository:github-tavern",
-      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "source": "repository:github-tavern",
-      "target": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "type": "belongs_to"
-    },
-    {
-      "id": "language:javascript|repository:github-tavern|written_in",
-      "source": "repository:github-tavern",
-      "target": "language:javascript",
-      "type": "written_in"
-    },
-    {
-      "id": "account:temesotejam|owns|repository:2026_10_24",
-      "source": "account:temesotejam",
-      "target": "repository:2026_10_24",
-      "type": "owns",
-      "hidden_by_default": true
-    },
-    {
-      "id": "repository:2026_10_24|technology:javascript|uses",
-      "source": "repository:2026_10_24",
-      "target": "technology:javascript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:2026_10_24|technology:html%20canvas|uses",
-      "source": "repository:2026_10_24",
-      "target": "technology:html%20canvas",
-      "type": "uses"
-    },
-    {
-      "id": "repository:2026_10_24|technology:localstorage|uses",
-      "source": "repository:2026_10_24",
-      "target": "technology:localstorage",
-      "type": "uses"
-    },
-    {
-      "id": "repository:2026_10_24|technology:github%20actions|uses",
-      "source": "repository:2026_10_24",
-      "target": "technology:github%20actions",
-      "type": "uses"
-    },
-    {
-      "id": "belongs_to|repository:2026_10_24|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "source": "repository:2026_10_24",
-      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:2026_10_24|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "source": "repository:2026_10_24",
-      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:2026_10_24|theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
-      "source": "repository:2026_10_24",
-      "target": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
-      "type": "belongs_to"
-    },
-    {
-      "id": "language:javascript|repository:2026_10_24|written_in",
-      "source": "repository:2026_10_24",
-      "target": "language:javascript",
       "type": "written_in"
     },
     {
@@ -3772,6 +3760,12 @@
       "type": "uses"
     },
     {
+      "id": "repository:2026_10_22|technology:fetch%20api|uses",
+      "source": "repository:2026_10_22",
+      "target": "technology:fetch%20api",
+      "type": "uses"
+    },
+    {
       "id": "belongs_to|repository:2026_10_22|theme:%E7%94%BB%E5%83%8F%E5%87%A6%E7%90%86%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3",
       "source": "repository:2026_10_22",
       "target": "theme:%E7%94%BB%E5%83%8F%E5%87%A6%E7%90%86%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3",
@@ -3959,12 +3953,6 @@
       "id": "repository:smart-annotator|technology:javascript|uses",
       "source": "repository:smart-annotator",
       "target": "technology:javascript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:smart-annotator|technology:html%20canvas|uses",
-      "source": "repository:smart-annotator",
-      "target": "technology:html%20canvas",
       "type": "uses"
     },
     {
@@ -8636,12 +8624,28 @@
       "source": "repository:layer-workbench",
       "target": "repository:mast3r-photo-to-3d",
       "type": "related_to",
-      "weight": 6.6,
+      "weight": 4.6,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
-          "GitHub Actions"
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:layer-workbench|repository:strata",
+      "source": "repository:layer-workbench",
+      "target": "repository:strata",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "Python"
         ],
         "hardware": [],
         "theme": [
@@ -8654,11 +8658,99 @@
       "source": "repository:layer-workbench",
       "target": "repository:youtube-video-fetcher",
       "type": "related_to",
-      "weight": 6.6,
+      "weight": 4.6,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:github-tavern",
+      "source": "repository:github-tavern",
+      "target": "repository:2026_10_24",
+      "type": "related_to",
+      "weight": 3.8,
+      "shared": {
+        "technology": [
+          "JavaScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:pcb-workbench",
+      "source": "repository:pcb-workbench",
+      "target": "repository:github-tavern",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "JavaScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:yokai2-sinuchi-yuqr",
+      "source": "repository:github-tavern",
+      "target": "repository:yokai2-sinuchi-yuqr",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "JavaScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:mast3r-photo-to-3d",
+      "source": "repository:github-tavern",
+      "target": "repository:mast3r-photo-to-3d",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "JavaScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:research-break-arcade",
+      "source": "repository:2026_10_24",
+      "target": "repository:research-break-arcade",
+      "type": "related_to",
+      "weight": 10.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Canvas 2D",
           "GitHub Actions"
         ],
         "hardware": [],
@@ -8668,15 +8760,55 @@
       }
     },
     {
-      "id": "related_to|repository:layer-workbench|repository:spike-rt-web-toolkit",
-      "source": "repository:layer-workbench",
-      "target": "repository:spike-rt-web-toolkit",
+      "id": "related_to|repository:2026_10_22|repository:2026_10_24",
+      "source": "repository:2026_10_24",
+      "target": "repository:2026_10_22",
       "type": "related_to",
-      "weight": 4.6,
+      "weight": 9.2,
       "shared": {
         "technology": [
-          "Python",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Fetch API"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:mediapipe-hand-demo",
+      "source": "repository:2026_10_24",
+      "target": "repository:mediapipe-hand-demo",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "HTML",
+          "CSS",
           "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:personal-browser-os",
+      "source": "repository:2026_10_24",
+      "target": "repository:personal-browser-os",
+      "type": "related_to",
+      "weight": 6.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "Canvas 2D",
+          "localStorage"
         ],
         "hardware": [],
         "theme": [
@@ -8767,154 +8899,6 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:research-break-arcade",
-      "source": "repository:github-tavern",
-      "target": "repository:research-break-arcade",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "HTML",
-          "CSS",
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:mediapipe-hand-demo",
-      "source": "repository:github-tavern",
-      "target": "repository:mediapipe-hand-demo",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "HTML",
-          "CSS",
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:mast3r-photo-to-3d",
-      "source": "repository:github-tavern",
-      "target": "repository:mast3r-photo-to-3d",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Pages",
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_22|repository:github-tavern",
-      "source": "repository:github-tavern",
-      "target": "repository:2026_10_22",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:mast3r-photo-to-3d",
-      "source": "repository:2026_10_24",
-      "target": "repository:mast3r-photo-to-3d",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:smart-annotator",
-      "source": "repository:2026_10_24",
-      "target": "repository:smart-annotator",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "HTML Canvas"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:youtube-video-fetcher",
-      "source": "repository:2026_10_24",
-      "target": "repository:youtube-video-fetcher",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:marker-angle-recorder",
-      "source": "repository:2026_10_24",
-      "target": "repository:marker-angle-recorder",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:2026_10_22|repository:yokai2-sinuchi-yuqr",
       "source": "repository:yokai2-sinuchi-yuqr",
       "target": "repository:2026_10_22",
@@ -8934,8 +8918,8 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:yokai2-sinuchi-yuqr",
-      "source": "repository:github-tavern",
+      "id": "related_to|repository:2026_10_24|repository:yokai2-sinuchi-yuqr",
+      "source": "repository:2026_10_24",
       "target": "repository:yokai2-sinuchi-yuqr",
       "type": "related_to",
       "weight": 5.2,
@@ -9045,6 +9029,25 @@
       }
     },
     {
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:wheel-terrain-sim",
+      "source": "repository:mast3r-photo-to-3d",
+      "target": "repository:wheel-terrain-sim",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:mast3r-photo-to-3d|repository:strata",
       "source": "repository:mast3r-photo-to-3d",
       "target": "repository:strata",
@@ -9063,23 +9066,6 @@
       }
     },
     {
-      "id": "related_to|repository:layer-workbench|repository:strata",
-      "source": "repository:layer-workbench",
-      "target": "repository:strata",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "Python"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:strata|repository:youtube-video-fetcher",
       "source": "repository:strata",
       "target": "repository:youtube-video-fetcher",
@@ -9089,23 +9075,6 @@
         "technology": [
           "Python",
           "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:personal-browser-os",
-      "source": "repository:2026_10_24",
-      "target": "repository:personal-browser-os",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "localStorage"
         ],
         "hardware": [],
         "theme": [
@@ -9267,8 +9236,8 @@
       }
     },
     {
-      "id": "related_to|repository:layer-workbench|repository:uno-r3-4esc-dshot300",
-      "source": "repository:layer-workbench",
+      "id": "related_to|repository:2026_10_24|repository:uno-r3-4esc-dshot300",
+      "source": "repository:2026_10_24",
       "target": "repository:uno-r3-4esc-dshot300",
       "type": "related_to",
       "weight": 4.6,
@@ -9284,8 +9253,8 @@
       }
     },
     {
-      "id": "related_to|repository:2026_10_24|repository:uno-r3-4esc-dshot300",
-      "source": "repository:2026_10_24",
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:uno-r3-4esc-dshot300",
+      "source": "repository:mast3r-photo-to-3d",
       "target": "repository:uno-r3-4esc-dshot300",
       "type": "related_to",
       "weight": 4.6,
@@ -9392,6 +9361,24 @@
       }
     },
     {
+      "id": "related_to|repository:realsense-browser-slam|repository:smart-annotator",
+      "source": "repository:smart-annotator",
+      "target": "repository:realsense-browser-slam",
+      "type": "related_to",
+      "weight": 3.8,
+      "shared": {
+        "technology": [
+          "JavaScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "画像処理・コンピュータビジョン",
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:mast3r-photo-to-3d|repository:robot-core-arena",
       "source": "repository:mast3r-photo-to-3d",
       "target": "repository:robot-core-arena",
@@ -9462,6 +9449,42 @@
       }
     },
     {
+      "id": "related_to|repository:2026_10_24|repository:youtube-video-fetcher",
+      "source": "repository:2026_10_24",
+      "target": "repository:youtube-video-fetcher",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:realsense-web-viewer|repository:youtube-video-fetcher",
+      "source": "repository:youtube-video-fetcher",
+      "target": "repository:realsense-web-viewer",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "Cloudflare Workers"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:realsense-browser-slam|repository:yokai2-sinuchi-yuqr",
       "source": "repository:yokai2-sinuchi-yuqr",
       "target": "repository:realsense-browser-slam",
@@ -9500,24 +9523,6 @@
     {
       "id": "related_to|repository:2026_10_22|repository:realsense-browser-slam",
       "source": "repository:2026_10_22",
-      "target": "repository:realsense-browser-slam",
-      "type": "related_to",
-      "weight": 3.8,
-      "shared": {
-        "technology": [
-          "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "画像処理・コンピュータビジョン",
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:realsense-browser-slam|repository:smart-annotator",
-      "source": "repository:smart-annotator",
       "target": "repository:realsense-browser-slam",
       "type": "related_to",
       "weight": 3.8,
@@ -9587,24 +9592,6 @@
         "hardware": [],
         "theme": [
           "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:realsense-web-viewer|repository:youtube-video-fetcher",
-      "source": "repository:youtube-video-fetcher",
-      "target": "repository:realsense-web-viewer",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "Cloudflare Workers"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
         ]
       }
     },
@@ -9835,8 +9822,8 @@
       }
     },
     {
-      "id": "related_to|repository:inertial-perception-sim|repository:layer-workbench",
-      "source": "repository:layer-workbench",
+      "id": "related_to|repository:inertial-perception-sim|repository:spike-rt-web-toolkit",
+      "source": "repository:spike-rt-web-toolkit",
       "target": "repository:inertial-perception-sim",
       "type": "related_to",
       "weight": 4.6,
@@ -9852,8 +9839,8 @@
       }
     },
     {
-      "id": "related_to|repository:inertial-perception-sim|repository:spike-rt-web-toolkit",
-      "source": "repository:spike-rt-web-toolkit",
+      "id": "related_to|repository:inertial-perception-sim|repository:mast3r-photo-to-3d",
+      "source": "repository:mast3r-photo-to-3d",
       "target": "repository:inertial-perception-sim",
       "type": "related_to",
       "weight": 4.6,
@@ -10025,25 +10012,6 @@
       }
     },
     {
-      "id": "related_to|repository:mast3r-photo-to-3d|repository:wheel-terrain-sim",
-      "source": "repository:mast3r-photo-to-3d",
-      "target": "repository:wheel-terrain-sim",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions",
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:spike-rt-web-project|repository:wheel-terrain-sim",
       "source": "repository:spike-rt-web-project",
       "target": "repository:wheel-terrain-sim",
@@ -10155,8 +10123,8 @@
       }
     },
     {
-      "id": "related_to|repository:dualsense-input-inspector|repository:github-tavern",
-      "source": "repository:github-tavern",
+      "id": "related_to|repository:dualsense-input-inspector|repository:mast3r-photo-to-3d",
+      "source": "repository:mast3r-photo-to-3d",
       "target": "repository:dualsense-input-inspector",
       "type": "related_to",
       "weight": 4.6,
@@ -10172,8 +10140,8 @@
       }
     },
     {
-      "id": "related_to|repository:dualsense-input-inspector|repository:mast3r-photo-to-3d",
-      "source": "repository:mast3r-photo-to-3d",
+      "id": "related_to|repository:dualsense-input-inspector|repository:marker-angle-recorder",
+      "source": "repository:marker-angle-recorder",
       "target": "repository:dualsense-input-inspector",
       "type": "related_to",
       "weight": 4.6,
@@ -10280,6 +10248,24 @@
       }
     },
     {
+      "id": "related_to|repository:2026_10_24|repository:triple-formation-battle",
+      "source": "repository:2026_10_24",
+      "target": "repository:triple-formation-battle",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "HTML",
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:spike-rt-web-toolkit|repository:triple-formation-battle",
       "source": "repository:spike-rt-web-toolkit",
       "target": "repository:triple-formation-battle",
@@ -10288,23 +10274,6 @@
       "shared": {
         "technology": [
           "GitHub Actions",
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:triple-formation-battle",
-      "source": "repository:github-tavern",
-      "target": "repository:triple-formation-battle",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "HTML",
           "GitHub Pages"
         ],
         "hardware": [],
@@ -10668,6 +10637,290 @@
           "組み込み・ファームウェア",
           "ロボティクス・制御",
           "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:rl-pendulum-ppo",
+      "source": "repository:2026_10_24",
+      "target": "repository:rl-pendulum-ppo",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:rl-pendulum-ppo|repository:spike-rt-web-toolkit",
+      "source": "repository:spike-rt-web-toolkit",
+      "target": "repository:rl-pendulum-ppo",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "ロボティクス・制御"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:rl-pendulum-ppo",
+      "source": "repository:mast3r-photo-to-3d",
+      "target": "repository:rl-pendulum-ppo",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:rl-pendulum-ppo|repository:rw-walker-3d-dynamics",
+      "source": "repository:rw-walker-3d-dynamics",
+      "target": "repository:rl-pendulum-ppo",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "ロボティクス・制御"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:video-rwlog-angle-analyzer",
+      "source": "repository:2026_10_24",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_22|repository:video-rwlog-angle-analyzer",
+      "source": "repository:2026_10_22",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:research-break-arcade|repository:video-rwlog-angle-analyzer",
+      "source": "repository:research-break-arcade",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mediapipe-hand-demo|repository:video-rwlog-angle-analyzer",
+      "source": "repository:video-rwlog-angle-analyzer",
+      "target": "repository:mediapipe-hand-demo",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-android-dualsense-bridge-web",
+      "source": "repository:cores3-android-dualsense-bridge-web",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 23.8,
+      "shared": {
+        "technology": [
+          "HTML",
+          "WebSocket",
+          "Wi-Fiアクセスポイント",
+          "I2C",
+          "UART",
+          "NVS",
+          "PlatformIO"
+        ],
+        "hardware": [
+          "M5Stack CoreS3",
+          "PS5 DualSense",
+          "サーボ3個",
+          "VESC"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:m5stackcores3i2cdemouwb",
+      "source": "repository:m5stackcores3i2cdemouwb",
+      "target": "repository:cores3-android-dualsense-bridge-web",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_8_6|repository:cores3-android-dualsense-bridge-web",
+      "source": "repository:2026_8_6",
+      "target": "repository:cores3-android-dualsense-bridge-web",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "UART"
+        ],
+        "hardware": [
+          "VESC",
+          "PCA9685"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:cores3-lite-goplus2-touchless",
+      "source": "repository:cores3-lite-goplus2-touchless",
+      "target": "repository:cores3-android-dualsense-bridge-web",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART",
+          "NVS"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:m5stackcores3i2cdemouwb",
+      "source": "repository:m5stackcores3i2cdemouwb",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-lite-goplus2-touchless",
+      "source": "repository:cores3-lite-goplus2-touchless",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART",
+          "NVS"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_8_12|repository:cores3-android-dualsense-bridge",
+      "source": "repository:2026_8_12",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "UART",
+          "I2C"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア"
         ]
       }
     },
@@ -11119,70 +11372,6 @@
       }
     },
     {
-      "id": "related_to|repository:rl-pendulum-ppo|repository:spike-rt-web-toolkit",
-      "source": "repository:spike-rt-web-toolkit",
-      "target": "repository:rl-pendulum-ppo",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "ロボティクス・制御"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:rl-pendulum-ppo",
-      "source": "repository:2026_10_24",
-      "target": "repository:rl-pendulum-ppo",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:mast3r-photo-to-3d|repository:rl-pendulum-ppo",
-      "source": "repository:mast3r-photo-to-3d",
-      "target": "repository:rl-pendulum-ppo",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:rl-pendulum-ppo|repository:rw-walker-3d-dynamics",
-      "source": "repository:rw-walker-3d-dynamics",
-      "target": "repository:rl-pendulum-ppo",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "ロボティクス・制御"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:2026_8_6|repository:proglam",
       "source": "repository:2026_8_6",
       "target": "repository:proglam",
@@ -11391,354 +11580,6 @@
       "shared": {
         "technology": [
           "Arduino"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:video-rwlog-angle-analyzer",
-      "source": "repository:github-tavern",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_22|repository:video-rwlog-angle-analyzer",
-      "source": "repository:2026_10_22",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:research-break-arcade|repository:video-rwlog-angle-analyzer",
-      "source": "repository:research-break-arcade",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:mediapipe-hand-demo|repository:video-rwlog-angle-analyzer",
-      "source": "repository:video-rwlog-angle-analyzer",
-      "target": "repository:mediapipe-hand-demo",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-android-dualsense-bridge-web",
-      "source": "repository:cores3-android-dualsense-bridge-web",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 23.8,
-      "shared": {
-        "technology": [
-          "HTML",
-          "WebSocket",
-          "Wi-Fiアクセスポイント",
-          "I2C",
-          "UART",
-          "NVS",
-          "PlatformIO"
-        ],
-        "hardware": [
-          "M5Stack CoreS3",
-          "PS5 DualSense",
-          "サーボ3個",
-          "VESC"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール",
-          "ゲーム・インタラクティブ"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:m5stackcores3i2cdemouwb",
-      "source": "repository:m5stackcores3i2cdemouwb",
-      "target": "repository:cores3-android-dualsense-bridge-web",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_6|repository:cores3-android-dualsense-bridge-web",
-      "source": "repository:2026_8_6",
-      "target": "repository:cores3-android-dualsense-bridge-web",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "UART"
-        ],
-        "hardware": [
-          "VESC",
-          "PCA9685"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:cores3-lite-goplus2-touchless",
-      "source": "repository:cores3-lite-goplus2-touchless",
-      "target": "repository:cores3-android-dualsense-bridge-web",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART",
-          "NVS"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:m5stackcores3i2cdemouwb",
-      "source": "repository:m5stackcores3i2cdemouwb",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-lite-goplus2-touchless",
-      "source": "repository:cores3-lite-goplus2-touchless",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART",
-          "NVS"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_12|repository:cores3-android-dualsense-bridge",
-      "source": "repository:2026_8_12",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "UART",
-          "I2C"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "source": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
-      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:github-tavern",
-      "source": "repository:github-tavern",
-      "target": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:mast3r-photo-to-3d",
-      "source": "repository:mast3r-photo-to-3d",
-      "target": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_12|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "source": "repository:2026_8_12",
-      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "type": "related_to",
-      "weight": 10.6,
-      "shared": {
-        "technology": [
-          "C++",
-          "PlatformIO",
-          "CSV",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-xiao-esp32s3-sense-uart-sd-logger|repository:m5stackcores3i2cdemouwb",
-      "source": "repository:m5stackcores3i2cdemouwb",
-      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-lite-goplus2-touchless|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "source": "repository:cores3-lite-goplus2-touchless",
-      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "PlatformIO",
-          "UART"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_6|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "source": "repository:2026_8_6",
-      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "PlatformIO",
-          "UART"
         ],
         "hardware": [],
         "theme": [
@@ -11962,6 +11803,27 @@
       }
     },
     {
+      "id": "related_to|repository:2026_8_12|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "source": "repository:2026_8_12",
+      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "type": "related_to",
+      "weight": 10.6,
+      "shared": {
+        "technology": [
+          "C++",
+          "PlatformIO",
+          "CSV",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:2026_8_12|repository:m5stack-mobile-robot",
       "source": "repository:m5stack-mobile-robot",
       "target": "repository:2026_8_12",
@@ -12120,6 +11982,64 @@
         "theme": [
           "組み込み・ファームウェア",
           "航法・位置推定",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-xiao-esp32s3-sense-uart-sd-logger|repository:m5stackcores3i2cdemouwb",
+      "source": "repository:m5stackcores3i2cdemouwb",
+      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-lite-goplus2-touchless|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "source": "repository:cores3-lite-goplus2-touchless",
+      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "C++",
+          "PlatformIO",
+          "UART"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_8_6|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "source": "repository:2026_8_6",
+      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "C++",
+          "PlatformIO",
+          "UART"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
           "Web・開発ツール"
         ]
       }
@@ -13465,6 +13385,39 @@
       "shared": {
         "technology": [
           "WebGL"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "source": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
+      "target": "repository:cores3-xiao-esp32s3-sense-uart-sd-logger",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "JSON"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:mast3r-photo-to-3d",
+      "source": "repository:mast3r-photo-to-3d",
+      "target": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "JSON"
         ],
         "hardware": [],
         "theme": [
