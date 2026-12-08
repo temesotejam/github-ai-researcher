@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T00:33:19.518Z",
+  "generated_at": "2026-12-08T06:15:59.661Z",
   "owner": "temesotejam",
   "repository_count": 122,
   "profiles": {
@@ -306,7 +306,7 @@
     "temesotejam/github-tavern": {
       "url": "https://github.com/temesotejam/github-tavern",
       "default_branch": "main",
-      "pushed_at": "2026-12-06T20:43:38Z",
+      "pushed_at": "2026-12-08T02:18:47Z",
       "available_paths": [
         ".github",
         ".github/agents",
@@ -335,91 +335,104 @@
       ],
       "recent_commits": [
         {
+          "sha": "154bffca",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
+          "sha": "2093aaad",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
           "sha": "8f3701f5",
-          "message": "chore: refresh tavern summaries"
-        },
-        {
-          "sha": "fb0c54a0",
-          "message": "chore: refresh tavern summaries"
-        },
-        {
-          "sha": "d538640a",
           "message": "chore: refresh tavern summaries"
         }
       ],
       "archived": false,
-      "fingerprint": "7ea856f2eda83cb3c9f2964190d8c63421ec534c67d64d7764433df70fb160ff",
-      "analyzed_at": "2026-12-07T00:29:36.867Z",
+      "fingerprint": "ced48034b993799db9d2dbd018c8d4ec8c792b1acff02631f8d28be5ffc789ee",
+      "analyzed_at": "2026-12-08T06:12:36.263Z",
       "profile": {
-        "purpose": "公開GitHubリポジトリを検索・分類し、詳細や説明を閲覧する静的な個人ポータル。READMEと提示されたコードに基づく。",
-        "architecture": "ブラウザー側のJavaScriptがGitHub APIや静的JSONデータを利用して画面を構成する。カードのREADME補足、公開ページリンク、詳細説明の文体変換は別クライアントに分かれている。READMEによれば、GitHub Actionsとスクリプトで要約データを更新する構成だが、処理の実装詳細は提示資料から確認できない。",
+        "purpose": "公開GitHubリポジトリを検索・分類し、詳細説明を閲覧する個人向け静的ポータル。",
+        "architecture": "ブラウザー側のJavaScriptがGitHub APIからリポジトリ情報を取得し、検索・分類・詳細表示を行う構成。説明文と公開ページ情報はJSONファイルから読み込む。READMEによれば、GitHub ActionsとCopilot CLIで説明キャッシュを更新し、GitHub Pagesでホストする。",
         "technologies": [
           "JavaScript",
           "HTML",
           "CSS",
-          "GitHub API",
+          "GitHub REST API",
           "GitHub Pages",
-          "GitHub Actions（README記載）"
+          "GitHub Actions",
+          "Copilot CLI"
         ],
         "algorithms": [
-          "キーワード規則によるリポジトリ分類（app.js）",
-          "同時実行数を制限したREADME取得キュー（card-enricher.js）",
-          "Markdownのノイズ除去と短い説明文の抽出（card-enricher.js）",
-          "正規表現による日本語文体変換（spoken-overview-client.js）"
+          "リポジトリ名・説明・言語・トピック・要約に対するキーワード検索",
+          "キーワード規則を順に照合する優先順位付きカテゴリ分類",
+          "README Markdownの正規表現による簡易クリーニングと短文抽出",
+          "最大6件の並行取得を行うREADME読み込みキュー",
+          "日本語説明文を口語表現に置換する規則ベース変換"
         ],
         "hardware": [],
         "interfaces": [
-          "ブラウザー上の検索・分類・詳細表示UI",
-          "GitHub REST APIとraw.githubusercontent.comへのHTTP fetch",
-          "data/summaries.jsonおよびdata/public-pages.jsonのJSONデータ",
-          "GitHub Pages（README記載）"
+          "ブラウザー上の検索欄、カテゴリ選択、並べ替え、詳細ダイアログ",
+          "GitHub APIからの公開リポジトリ取得",
+          "data/summaries.jsonおよびdata/public-pages.json",
+          "raw.githubusercontent.comからのREADME取得",
+          "GitHub Pagesの公開ページへのリンク"
         ],
         "reusable_components": [
           {
-            "name": "README説明の抽出とカード補完",
-            "purpose": "READMEのMarkdownを簡略化し、短い説明を抽出してカードに反映する。取得処理は最大6件まで並行実行する。",
-            "evidence": [
-              "card-enricher.js"
-            ]
-          },
-          {
-            "name": "キーワードベースの分類と検索用テキスト構築",
-            "purpose": "リポジトリ情報や要約を連結して検索対象にし、語句規則からカテゴリを決める。",
+            "name": "categoryOf / RULES",
+            "purpose": "リポジトリと要約の文字列をキーワード規則に照合し、カテゴリを決定する。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "公開ページURLの検証と表示制御",
-            "purpose": "URLを解析してHTTP/HTTPSのみを許可し、現在選択中のリポジトリに応じてリンクを表示・非表示にする。",
+            "name": "withTimeout",
+            "purpose": "AbortControllerを用いてfetchにタイムアウトを設定する。",
             "evidence": [
-              "public-pages-client.js"
+              "app.js"
             ]
           },
           {
-            "name": "日本語説明の口語化",
-            "purpose": "説明文を正規表現で変換する純粋関数spokenizeを提供し、詳細表示にも適用する。",
+            "name": "cleanMarkdown / shortPreview",
+            "purpose": "READMEからコードブロックや画像などを除去し、短い説明候補を抽出する。",
+            "evidence": [
+              "card-enricher.js"
+            ]
+          },
+          {
+            "name": "README取得キュー",
+            "purpose": "README取得を重複排除し、並行数を6件に制限してカード説明を補完する。",
+            "evidence": [
+              "card-enricher.js"
+            ]
+          },
+          {
+            "name": "spokenize",
+            "purpose": "説明文を規則ベースで口語調に変換する純粋関数。グローバルに公開され、ブラウザーなしでCIから実行可能な設計。",
             "evidence": [
               "spoken-overview-client.js"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋は一部ファイルのみで、app.jsの全体や更新スクリプト・ワークフローの実装は確認できない。",
-          "GitHub Actionsによる要約更新の説明はREADME記載であり、実際の動作や権限設定は提示資料だけでは検証できない。",
-          "実行結果、テスト、API制限時の挙動は確認できない。"
+          "対象は所有者 temesotejam の公開リポジトリに固定され、READMEではPrivate Repositoryと書き込み操作を対象外としている。",
+          "カテゴリ分類はキーワード一致によるため、複数領域に該当する場合は規則の順序に依存する。",
+          "README取得はmain/masterとREADMEの一般的な大文字小文字表記を試す方式で、他のブランチ名や配置は確認できない。",
+          "提示されたソース抜粋は一部に限られる。ワークフローや更新スクリプトの詳細な実装、テスト結果は確認できない。",
+          "card-enricher.jsはREADME取得時の例外を捕捉して次の候補を試すため、失敗理由が利用者に提示されるかはこの抜粋から確認できない。"
         ],
         "maturity": "ツール",
-        "confidence": "medium",
+        "confidence": "low",
         "evidence": [
           "README.md",
           "app.js",
           "card-enricher.js",
+          "keeper-closing-client.js",
           "public-pages-client.js",
           "spoken-overview-client.js",
-          "data/summaries.json",
           "data/public-pages.json",
-          ".github/workflows/copilot-summaries.yml",
+          "data/summaries.json",
+          "scripts/update-public-pages.mjs",
           "scripts/update-summaries.mjs"
         ]
       }
@@ -427,7 +440,7 @@
     "temesotejam/2026_10_24": {
       "url": "https://github.com/temesotejam/2026_10_24",
       "default_branch": "main",
-      "pushed_at": "2026-12-06T20:26:08Z",
+      "pushed_at": "2026-12-08T01:55:59Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -444,90 +457,91 @@
       ],
       "recent_commits": [
         {
+          "sha": "d428126e",
+          "message": "Update automatic news feed"
+        },
+        {
           "sha": "988b2b0f",
           "message": "Update automatic news feed"
         },
         {
           "sha": "6eb75f9a",
           "message": "Update automatic news feed"
-        },
-        {
-          "sha": "4c279ff1",
-          "message": "Update automatic news feed"
         }
       ],
       "archived": false,
-      "fingerprint": "d8bfa4ae67861bc1bbbe908e618180c91cb7384cbfeb473ea11445248c16f2a9",
-      "analyzed_at": "2026-12-07T00:29:46.619Z",
+      "fingerprint": "57c12c8ed093b5a2751de716e5b0d91ed818b87d0f8c3392b94b0110615c0941",
+      "analyzed_at": "2026-12-08T06:12:46.116Z",
       "profile": {
-        "purpose": "公開ニュースの見出しを題材に、ニュース情報が迷宮の設定にも反映される一人用の探索ゲーム。",
-        "architecture": "ブラウザー上のJavaScriptゲーム。Canvasで迷宮を描画し、ニュースJSONを読み込んでゲーム内表示に使う。GitHub Actionsが公開RSSを定期取得し、GitHub Pagesで配信する構成とされている。",
+        "purpose": "ニュース見出しや手入力した情報を迷宮のテーマ・敵・観測ノートに反映する、一人用の探索ゲームです。",
+        "architecture": "ブラウザー上のJavaScriptがCanvas描画とゲーム進行を担い、data/news.jsonから自動収集ニュースを読み込みます。GitHub Actionsによるニュース更新とGitHub Pagesでの公開がREADMEに記載されています。",
         "technologies": [
           "JavaScript",
           "HTML Canvas",
-          "Fetch API",
-          "localStorage",
+          "ブラウザー localStorage",
           "GitHub Actions",
           "GitHub Pages",
-          "RSS"
+          "JSON"
         ],
         "algorithms": [
-          "プレイヤーの行動ごとに仲間と敵も行動するターン制進行",
-          "乱数による選択（rand）",
-          "マンハッタン距離（dist）",
-          "ニュース見出しの語句・配信元による除外とカテゴリの検証"
+          "プレイヤーの行動ごとに仲間と敵が行動するターン制",
+          "日付とニュース件数から初期ニュースを選ぶ方式",
+          "ニュース見出しの危険語フィルタリング",
+          "乱数によるニュース選択（再調査時）"
         ],
         "hardware": [],
         "interfaces": [
           "キーボード（矢印キー/WASD）と画面上の方向ボタン",
-          "data/news.json形式のニュースデータ",
-          "公開RSSの取得",
-          "Canvasによるゲーム表示"
+          "data/news.json",
+          "RSS由来の見出し・配信元・日時・出典URL",
+          "localStorageのreality-dungeon-seed"
         ],
         "reusable_components": [
           {
-            "name": "loadAutomaticNews",
-            "purpose": "ニュースJSONを取得し、カテゴリ・見出し・URLを検証・整形してゲーム用データにする。",
+            "name": "safeHttpUrl(value)",
+            "purpose": "URLを解析し、HTTP/HTTPS以外を拒否して安全なリンク候補を返します。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "safeHttpUrl",
-            "purpose": "URLを解析し、HTTP/HTTPS以外を除外する。",
+            "name": "loadAutomaticNews()",
+            "purpose": "ニュースJSONを読み込み、カテゴリ・見出し・出典を検査してゲーム用データに整形します。危険語や特定の配信元も除外します。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "renderAutomaticNews",
-            "purpose": "ニュース項目をDOM要素として組み立て、選択操作をゲーム開始につなげる。",
+            "name": "esc(v)",
+            "purpose": "HTMLの特殊文字をエスケープする小さなユーティリティです。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "esc",
-            "purpose": "HTMLの特殊文字をエスケープする文字列処理関数。",
+            "name": "ニュースをゲームのシードにする方式",
+            "purpose": "ニュースをテーマや出現する現象に結び付け、出典情報をゲーム内の現実地点として表示する設計です。記事本文を確認済みとは扱わない旨もREADMEに明記されています。",
             "evidence": [
-              "app.js"
+              "app.js",
+              "README.md"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋は一部であり、迷宮生成・戦闘・ターン処理の実装詳細は確認できない。",
-          "ニュース見出し等の取得情報を事実確認済みとは扱わない旨がREADMEに記載されている。",
-          "RSS取得元、収集条件、失敗時の保持処理の詳細は、提示された抜粋だけでは確認できない。"
+          "提示されたapp.jsの抜粋は一部のみのため、迷宮生成・戦闘・ニュース地点処理の詳細な実装は確認できません。",
+          "ニュース取得失敗時に前回データを保持する動作はREADMEの説明であり、ワークフロー実装は提示情報から検証できません。",
+          "自動ニュースのフィルタリングは見出しの語句に基づくもので、記事内容の事実確認を行うものではありません。",
+          "ニュース読み込みの失敗時、提示されたコードではautoNewsを空配列にします。"
         ],
-        "maturity": "実験",
+        "maturity": "試作",
         "confidence": "medium",
         "evidence": [
           "README.md",
           "app.js",
           ".github/workflows/news.yml",
-          "scripts/fetch-news.mjs",
+          ".github/workflows/pages.yml",
           "data/news.json",
-          "index.html"
+          "scripts/fetch-news.mjs"
         ]
       }
     },
@@ -11379,11 +11393,11 @@
     "temesotejam/Strata": {
       "url": "https://github.com/temesotejam/Strata",
       "default_branch": "main",
-      "pushed_at": "2026-11-05T09:08:16Z",
+      "pushed_at": "2026-12-07T03:38:58Z",
       "available_paths": [
-        ".dockerignore",
         ".gitattributes",
         ".github",
+        ".github/CONTRIBUTING.md",
         ".github/FUNDING.yml",
         ".github/ISSUE_TEMPLATE",
         ".github/ISSUE_TEMPLATE/amd_split_report.yml",
@@ -11392,302 +11406,298 @@
         ".github/ISSUE_TEMPLATE/config.yml",
         ".github/ISSUE_TEMPLATE/feature_request.yml",
         ".github/ISSUE_TEMPLATE/question.yml",
+        ".github/SECURITY.md",
+        ".github/ci",
+        ".github/ci/inkling",
+        ".github/ci/inkling/b70_gate.sh",
+        ".github/ci/inkling/c32_chat.py",
+        ".github/ci/inkling/chat_check.py",
+        ".github/ci/inkling/longctx_chat.py",
+        ".github/ci/inkling/serve_chat.py",
+        ".github/ci/inkspeed",
+        ".github/ci/inkspeed/b70_mixsplit.sh",
+        ".github/ci/inkspeed/b70_speed.sh",
         ".github/pull_request_template.md",
         ".github/scripts",
         ".github/scripts/item-check.js",
         ".github/scripts/item-check.test.js",
         ".github/scripts/reset-bot.js",
         ".github/workflows",
+        ".github/workflows/backends.yml",
+        ".github/workflows/check.yml",
         ".github/workflows/docker-images.yml",
+        ".github/workflows/docs.yml",
         ".github/workflows/intake.yml",
+        ".github/workflows/intel-runner.yml",
         ".github/workflows/metal-build.yml",
         ".github/workflows/reopen.yml",
         ".github/workflows/scripts-test.yml",
+        ".github/workflows/snapshot.yml",
         ".github/workflows/terminal-minimal-server.yml",
         ".github/workflows/terminal-portable-monitor.yml",
         ".github/workflows/title-area.yml",
         ".gitignore",
         "AGENTS.md",
-        "BENCH.bat",
-        "CMakeLists.txt",
-        "CONTRIBUTING.md",
-        "Dockerfile",
         "LICENSE",
-        "README.de.md",
-        "README.es.md",
-        "README.fr.md",
-        "README.ja.md",
         "README.md",
-        "README.pl.md",
-        "README.pt-BR.md",
-        "README.zh-CN.md",
-        "SECURITY.md",
-        "SETUP.bat",
         "START-HERE.bat",
+        "SUPPORTERS.md",
         "UPDATE.bat",
-        "apps",
-        "apps/desktop",
-        "apps/desktop/package-lock.json",
-        "apps/desktop/package.json",
-        "apps/desktop/scripts",
-        "apps/desktop/scripts/app-close-matrix.py",
-        "apps/desktop/scripts/cards-e2e.mjs",
-        "apps/desktop/scripts/fetch-node.ps1",
-        "apps/desktop/scripts/fetch-node.sh",
-        "apps/desktop/scripts/first-run-ui.mjs",
-        "apps/desktop/scripts/flatten-pnpm.mjs",
-        "apps/desktop/scripts/harness-budget.mjs",
-        "apps/desktop/scripts/harness-prune.mjs",
-        "apps/desktop/scripts/installed-flow.mjs",
-        "apps/desktop/scripts/installer-mockups.mjs",
-        "apps/desktop/scripts/local-gguf-e2e.mjs",
-        "apps/desktop/scripts/make-dmg.sh",
-        "apps/desktop/scripts/make-icons.mjs",
-        "apps/desktop/scripts/make-installer-images.mjs",
-        "apps/desktop/scripts/make-tester-readme.sh",
-        "apps/desktop/scripts/pics-e2e.mjs",
-        "apps/desktop/scripts/repack-appimage.sh",
-        "apps/desktop/scripts/stage-control.py",
-        "apps/desktop/scripts/stage-harness.mjs",
-        "apps/desktop/scripts/ui-flows.mjs",
-        "apps/desktop/scripts/vision-e2e.mjs",
-        "apps/desktop/src-tauri",
-        "apps/desktop/src-tauri/.gitignore",
-        "apps/desktop/src-tauri/Cargo.lock",
-        "apps/desktop/src-tauri/Cargo.toml",
-        "apps/desktop/src-tauri/build.rs",
-        "apps/desktop/src-tauri/entitlements.plist",
-        "apps/desktop/src-tauri/gen",
-        "apps/desktop/src-tauri/gen/schemas",
-        "apps/desktop/src-tauri/gen/schemas/acl-manifests.json",
-        "apps/desktop/src-tauri/gen/schemas/capabilities.json",
-        "apps/desktop/src-tauri/gen/schemas/desktop-schema.json",
-        "apps/desktop/src-tauri/gen/schemas/macOS-schema.json",
-        "apps/desktop/src-tauri/icons",
-        "apps/desktop/src-tauri/icons/128x128.png",
-        "apps/desktop/src-tauri/icons/128x128@2x.png",
-        "apps/desktop/src-tauri/icons/32x32.png",
-        "apps/desktop/src-tauri/icons/64x64.png",
-        "apps/desktop/src-tauri/icons/Square107x107Logo.png",
-        "apps/desktop/src-tauri/icons/Square142x142Logo.png",
-        "apps/desktop/src-tauri/icons/Square150x150Logo.png",
-        "apps/desktop/src-tauri/icons/Square284x284Logo.png",
-        "apps/desktop/src-tauri/icons/Square30x30Logo.png",
-        "apps/desktop/src-tauri/icons/Square310x310Logo.png",
-        "apps/desktop/src-tauri/icons/Square44x44Logo.png",
-        "apps/desktop/src-tauri/icons/Square71x71Logo.png",
-        "apps/desktop/src-tauri/icons/Square89x89Logo.png",
-        "apps/desktop/src-tauri/icons/StoreLogo.png",
-        "apps/desktop/src-tauri/icons/android",
-        "apps/desktop/src-tauri/icons/android/mipmap-anydpi-v26",
-        "apps/desktop/src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
-        "apps/desktop/src-tauri/icons/android/mipmap-hdpi",
-        "apps/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-mdpi",
-        "apps/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xhdpi",
-        "apps/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxhdpi",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxxhdpi",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
-        "apps/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png",
-        "apps/desktop/src-tauri/icons/android/values",
-        "apps/desktop/src-tauri/icons/android/values/ic_launcher_background.xml",
-        "apps/desktop/src-tauri/icons/icon.icns",
-        "apps/desktop/src-tauri/icons/icon.ico",
-        "apps/desktop/src-tauri/icons/icon.png",
-        "apps/desktop/src-tauri/icons/ios",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-20x20@1x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-20x20@2x-1.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-20x20@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-20x20@3x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-29x29@1x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-29x29@2x-1.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-29x29@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-29x29@3x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-40x40@1x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-40x40@2x-1.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-40x40@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-40x40@3x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-512@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-60x60@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-60x60@3x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-76x76@1x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-76x76@2x.png",
-        "apps/desktop/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
-        "apps/desktop/src-tauri/nsis",
-        "apps/desktop/src-tauri/nsis/header.bmp",
-        "apps/desktop/src-tauri/nsis/installer.nsi",
-        "apps/desktop/src-tauri/nsis/sidebar.bmp",
-        "apps/desktop/src-tauri/resources",
-        "apps/desktop/src-tauri/resources/control",
-        "apps/desktop/src-tauri/resources/control/.gitignore",
-        "apps/desktop/src-tauri/resources/engine-bundle",
-        "apps/desktop/src-tauri/resources/engine-bundle/.gitignore",
-        "apps/desktop/src-tauri/resources/node",
-        "apps/desktop/src-tauri/resources/node/.gitignore",
-        "apps/desktop/src-tauri/src",
-        "apps/desktop/src-tauri/src/desktoplog.rs",
-        "apps/desktop/src-tauri/src/main.rs",
-        "apps/desktop/src-tauri/src/shell.rs",
-        "apps/desktop/src-tauri/src/supervisor.rs",
-        "apps/desktop/src-tauri/src/updater.rs",
-        "apps/desktop/src-tauri/tauri.conf.json",
-        "apps/desktop/src-tauri/tauri.release.conf.json",
-        "apps/desktop/src-tauri/tauri.tester.conf.json",
-        "apps/desktop/src-tauri/tauri.update.conf.json",
-        "apps/desktop/tester",
-        "apps/desktop/tester/README-amd-rx7900.txt.in",
-        "apps/desktop/tester/README-amd-rx9070.txt.in",
-        "apps/desktop/tester/README-linux.txt.in",
-        "apps/desktop/tester/README-mac.txt.in",
-        "apps/desktop/tester/common-gatekeeper-mac.txt",
-        "apps/desktop/tester/common-troubleshoot.txt",
-        "apps/host",
-        "apps/host/.gitignore",
-        "apps/host/README.md",
-        "apps/host/audit-fixes",
-        "apps/host/audit-fixes/FINDING-STATUS.md",
-        "apps/host/audit-fixes/PROGRESS.md",
-        "apps/host/audit-fixes/PROMPTS.md",
-        "apps/host/audit-fixes/README.md",
-        "apps/host/audit-fixes/REVIEW.md",
-        "apps/host/audit-fixes/apply-chat.py",
-        "apps/host/audit-fixes/apply-engine.py",
-        "apps/host/audit-fixes/apply-finishing.py",
-        "apps/host/audit-fixes/apply-model.py",
-        "apps/host/audit-fixes/apply-screens.py",
-        "apps/host/audit-fixes/apply-shared.py",
-        "apps/host/audit-fixes/baseline-preview-state.json",
-        "apps/host/audit-fixes/changed-files.txt",
-        "apps/host/audit-fixes/designs",
-        "apps/host/audit-fixes/designs/Engine v3.dc.html",
-        "apps/host/audit-fixes/designs/Model.dc.html",
-        "apps/host/audit-fixes/finding-status.json",
-        "apps/host/audit-fixes/findings.json",
-        "apps/host/audit-fixes/review-fixture.json",
-        "apps/host/audit-fixes/summary.json",
-        "apps/host/audit-fixes/tasks",
-        "apps/host/audit-fixes/tasks/T01-one-model-name.md",
-        "apps/host/audit-fixes/tasks/T02-overlay-layering.md",
-        "apps/host/audit-fixes/tasks/T03-control-states.md",
-        "apps/host/src/lib/model-icons.ts",
-        "apps/host/src/lib/model-picker.ts"
+        "app",
+        "app/desktop",
+        "app/desktop/harness-pin.json",
+        "app/desktop/package-lock.json",
+        "app/desktop/package.json",
+        "app/desktop/scripts",
+        "app/desktop/scripts/app-close-matrix.py",
+        "app/desktop/scripts/appimage_elf.py",
+        "app/desktop/scripts/cards-e2e.mjs",
+        "app/desktop/scripts/fetch-node.ps1",
+        "app/desktop/scripts/fetch-node.sh",
+        "app/desktop/scripts/first-run-ui.mjs",
+        "app/desktop/scripts/flatten-pnpm.mjs",
+        "app/desktop/scripts/harness-budget.mjs",
+        "app/desktop/scripts/harness-mcp-session.mjs",
+        "app/desktop/scripts/harness-prune.mjs",
+        "app/desktop/scripts/harness-search-partial.mjs",
+        "app/desktop/scripts/installed-flow.mjs",
+        "app/desktop/scripts/installer-mockups.mjs",
+        "app/desktop/scripts/local-gguf-e2e.mjs",
+        "app/desktop/scripts/make-dmg.sh",
+        "app/desktop/scripts/make-icons.mjs",
+        "app/desktop/scripts/make-installer-images.mjs",
+        "app/desktop/scripts/make-tester-readme.sh",
+        "app/desktop/scripts/pics-e2e.mjs",
+        "app/desktop/scripts/prepare-harness-bundle.mjs",
+        "app/desktop/scripts/repack-appimage.sh",
+        "app/desktop/scripts/stage-control.py",
+        "app/desktop/scripts/stage-harness.mjs",
+        "app/desktop/scripts/ui-flows.mjs",
+        "app/desktop/scripts/vision-e2e.mjs",
+        "app/desktop/src-tauri",
+        "app/desktop/src-tauri/.gitignore",
+        "app/desktop/src-tauri/Cargo.lock",
+        "app/desktop/src-tauri/Cargo.toml",
+        "app/desktop/src-tauri/build.rs",
+        "app/desktop/src-tauri/empty-dist",
+        "app/desktop/src-tauri/empty-dist/index.html",
+        "app/desktop/src-tauri/entitlements.plist",
+        "app/desktop/src-tauri/gen",
+        "app/desktop/src-tauri/gen/schemas",
+        "app/desktop/src-tauri/gen/schemas/acl-manifests.json",
+        "app/desktop/src-tauri/gen/schemas/capabilities.json",
+        "app/desktop/src-tauri/gen/schemas/desktop-schema.json",
+        "app/desktop/src-tauri/gen/schemas/macOS-schema.json",
+        "app/desktop/src-tauri/gen/schemas/windows-schema.json",
+        "app/desktop/src-tauri/icons",
+        "app/desktop/src-tauri/icons/128x128.png",
+        "app/desktop/src-tauri/icons/128x128@2x.png",
+        "app/desktop/src-tauri/icons/32x32.png",
+        "app/desktop/src-tauri/icons/64x64.png",
+        "app/desktop/src-tauri/icons/Square107x107Logo.png",
+        "app/desktop/src-tauri/icons/Square142x142Logo.png",
+        "app/desktop/src-tauri/icons/Square150x150Logo.png",
+        "app/desktop/src-tauri/icons/Square284x284Logo.png",
+        "app/desktop/src-tauri/icons/Square30x30Logo.png",
+        "app/desktop/src-tauri/icons/Square310x310Logo.png",
+        "app/desktop/src-tauri/icons/Square44x44Logo.png",
+        "app/desktop/src-tauri/icons/Square71x71Logo.png",
+        "app/desktop/src-tauri/icons/Square89x89Logo.png",
+        "app/desktop/src-tauri/icons/StoreLogo.png",
+        "app/desktop/src-tauri/icons/android",
+        "app/desktop/src-tauri/icons/android/mipmap-anydpi-v26",
+        "app/desktop/src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
+        "app/desktop/src-tauri/icons/android/mipmap-hdpi",
+        "app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
+        "app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+        "app/desktop/src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
+        "app/desktop/src-tauri/icons/android/mipmap-mdpi",
+        "app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
+        "app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+        "app/desktop/src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xhdpi",
+        "app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxhdpi",
+        "app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxxhdpi",
+        "app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+        "app/desktop/src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png",
+        "app/desktop/src-tauri/icons/android/values",
+        "app/desktop/src-tauri/icons/android/values/ic_launcher_background.xml",
+        "app/desktop/src-tauri/icons/icon.icns",
+        "app/desktop/src-tauri/icons/icon.ico",
+        "app/desktop/src-tauri/icons/icon.png",
+        "app/desktop/src-tauri/icons/ios",
+        "app/desktop/src-tauri/icons/ios/AppIcon-20x20@1x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-20x20@2x-1.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-20x20@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-20x20@3x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-29x29@1x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-29x29@2x-1.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-29x29@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-29x29@3x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-40x40@1x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-40x40@2x-1.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-40x40@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-40x40@3x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-512@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-60x60@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-60x60@3x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-76x76@1x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-76x76@2x.png",
+        "app/desktop/src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
+        "app/desktop/src-tauri/nsis",
+        "app/desktop/src-tauri/nsis/header.bmp",
+        "app/desktop/src-tauri/nsis/installer.nsi",
+        "app/desktop/src-tauri/nsis/sidebar.bmp",
+        "app/desktop/src-tauri/resources",
+        "app/desktop/src-tauri/resources/control",
+        "app/desktop/src-tauri/resources/control/.gitignore",
+        "app/desktop/src-tauri/resources/engine-bundle",
+        "app/desktop/src-tauri/resources/engine-bundle/.gitignore",
+        "app/desktop/src-tauri/resources/node",
+        "app/desktop/src-tauri/resources/node/.gitignore",
+        "app/desktop/src-tauri/src",
+        "app/desktop/src-tauri/src/desktoplog.rs",
+        "app/desktop/src-tauri/src/fontguard.rs",
+        "app/desktop/src-tauri/src/identity.rs",
+        "app/desktop/src-tauri/src/main.rs",
+        "app/desktop/src-tauri/src/recovery.rs",
+        "app/desktop/src-tauri/src/renderer_choice.rs",
+        "app/desktop/src-tauri/src/shell.rs",
+        "app/desktop/src-tauri/src/supervisor.rs",
+        "app/desktop/src-tauri/src/updater.rs",
+        "app/desktop/src-tauri/tauri.conf.json",
+        "app/desktop/src-tauri/tauri.release.conf.json",
+        "app/desktop/src-tauri/tauri.tester.conf.json",
+        "app/desktop/src-tauri/tauri.update.conf.json",
+        "app/desktop/tester",
+        "app/desktop/tester/README-amd-rx7900.txt.in",
+        "app/desktop/tester/README-amd-rx9070.txt.in",
+        "app/desktop/tester/README-linux.txt.in",
+        "app/desktop/tester/README-mac.txt.in",
+        "app/desktop/tester/common-gatekeeper-mac.txt",
+        "app/desktop/tester/common-troubleshoot.txt",
+        "app/host",
+        "app/host/.gitignore",
+        "app/host/README.md",
+        "app/host/audit-fixes",
+        "app/host/audit-fixes/README.md",
+        "app/host/docs",
+        "app/host/docs/BACKLOG.md",
+        "app/host/docs/LIQUID_GLASS_STUDIO_REDESIGN.md",
+        "app/host/docs/README.md",
+        "app/host/docs/design-system-notes.md",
+        "app/host/docs/interaction-guidelines.md",
+        "app/host/docs/persona-review-2026-10-05",
+        "app/host/src/lib/composer-model.ts",
+        "app/host/src/lib/custom-models.ts",
+        "app/host/src/lib/model-icons.ts"
       ],
       "recent_commits": [
         {
-          "sha": "ffa80d73",
-          "message": "App: a layer split runs DFlash2 alone, one request at a time. chooseParallel kept the app's default of 4 slots on two or more cards, so the Python plan (drafting.blocked_by) refused DFlash2 for slots > 1, the MTP layer was not on the disk (a DFlash2 install leaves it out) and the start ran with no drafter. The one-request rule for DFlash2 no longer asks for one card; a number the person chose still stays, and the MTP keeps its slots. Test: two cards with DFlash2 give one slot and the note, two cards with the MTP keep more than one."
+          "sha": "209be8e6",
+          "message": "Merge Control 0.1.75.2 and the 0.1.75.1 engine update into main"
         },
         {
-          "sha": "974074c5",
-          "message": "0.2.10: the all-cards split engine is Terminal-only; the app's drafting plan and fetch ask without it; the split's lanes are cut to 1..8"
+          "sha": "e1fa6a33",
+          "message": "Control 0.1.75.2: Control-only update (an installed shape engine's newer offer is the engine update); no engine package changes"
         },
         {
-          "sha": "3482b3df",
-          "message": "Merge f-0210-ds-mac-vision: the Mac DeepSeek picture tower (engine commit f457ed7b9)"
+          "sha": "a013d2b8",
+          "message": "Control: `strata components engine` offers a newer model-shape engine as update_available.engine, so the app's engine card and its one-click update reach it"
         }
       ],
       "archived": false,
-      "fingerprint": "a22640b6a6969c11d5243cb6376c550730ce65693e726c7c357dc658bcf172dd",
-      "analyzed_at": "2026-11-05T23:46:37.111Z",
+      "fingerprint": "2cd90612228b2a8894431de84f475c1b686eba4e919377ed675a57cb6122bafe",
+      "analyzed_at": "2026-12-08T06:12:56.531Z",
       "profile": {
-        "purpose": "ローカルPCでのモデル利用を支援するデスクトップ／ターミナル向けツール。READMEではローカル推論とOpenAI／Anthropic互換APIを掲げているが、推論エンジンの実装詳細は提示資料から確認できない。",
-        "architecture": "README上はデスクトップアプリとターミナルアプリを提供。デスクトップ側はTauriのRustコードを含み、PythonのControlバンドルを同梱する構成が示されている。提示されたPythonスクリプトでは、ターミナル用バンドルを再利用してControlをステージする。ホスト側にはモデル選択・適合判定のTypeScriptモジュールがある。",
+        "purpose": "ローカル環境でのAIモデル利用を支援するデスクトップ／ターミナル製品。READMEでは、チャットや画像入力、ローカルAPI提供を掲げている。",
+        "architecture": "README上はデスクトップアプリとターミナルアプリを提供し、共通のControlバンドルを同梱する構成。stage-control.pyは、Python実行環境やアプリ起動に必要なファイルをバンドルへ配置するビルド処理を示す。推論エンジン内部の構成は提示された証拠から確認できない。",
         "technologies": [
-          "C++（リポジトリの主言語として提示）",
+          "C++（リポジトリの主要言語として提示）",
           "Python",
-          "Rust",
           "TypeScript",
-          "JavaScript",
+          "Rust",
           "Tauri",
-          "CMake",
-          "CPython 3.12.15（バンドル用）"
+          "GGUF"
         ],
         "algorithms": [
-          "SHA-256によるアーカイブ等のダイジェスト計算",
-          "ZIP展開前に展開先パスを検査するアーカイブ安全性チェック",
-          "モデル容量・コンテキスト長・メモリ量に基づく適合度のヒューリスティック判定"
+          "customVersion: カスタムモデルのファイルサイズと基準モデルのサイズとの差分を、必要メモリ等のプロファイル値に反映する。",
+          "customGroupOf: モデルのfamily名をパターン照合し、表示グループへ分類する。"
         ],
         "hardware": [
-          "READMEではNVIDIA、AMD、Intel Arc、Apple Silicon、AMD Ryzen AI Max、DGX Sparkを対象として記載。実機での対応状況や検証結果は提示資料だけでは確認できない。"
+          "READMEが対象として列挙するNVIDIA GeForce RTX 20～50シリーズ、AMD Radeon、Intel Arc（Linux）、Apple Silicon、AMD Ryzen AI Max、NVIDIA DGX Spark。対応状況はREADME上の記載であり、独立した動作検証は提示されていない。"
         ],
         "interfaces": [
-          "ターミナルのstrataコマンド（README記載）",
-          "OpenAI／Anthropic互換API（README記載。実装詳細は未確認）",
-          "Tauriデスクトップアプリ",
-          "CPython・ロック済みwheel・Control関連ファイルを含むバンドル"
+          "READMEが掲げるOpenAI互換APIおよびAnthropic互換API（localhost）",
+          "デスクトップアプリとターミナルアプリ",
+          "GGUFおよびStrata形式のカスタムモデルファイル"
         ],
         "reusable_components": [
           {
-            "name": "Controlバンドルのステージング",
-            "purpose": "既存のターミナルバンドル生成機能を再利用して、デスクトップ用Controlを構築する。アーカイブ指定やオフラインwheelhouse指定、ステージ済み内容の検査にも対応する。",
+            "name": "customGroupOf / CUSTOM_FILE_TYPES",
+            "purpose": "モデルfamilyをUIグループへ分類し、グループごとに読み込み対象ファイル形式を定義する。",
             "evidence": [
-              "apps/desktop/scripts/stage-control.py"
+              "app/host/src/lib/custom-models.ts"
             ]
           },
           {
-            "name": "バンドル内Pythonの重複排除",
-            "purpose": "python／python3名を小さなシェルランチャーに置き換え、同一インタープリターの複製による容量増加を抑える。",
+            "name": "cleanDisplayName / suggestedDisplayName",
+            "purpose": "表示名から制御文字やパス区切り等を除去し、ファイル名から候補名を生成する。",
             "evidence": [
-              "apps/desktop/scripts/stage-control.py"
+              "app/host/src/lib/custom-models.ts"
             ]
           },
           {
-            "name": "モデルのメモリ適合判定",
-            "purpose": "モデル容量、KVキャッシュ相当量、アクセラレーターのVRAMや統合メモリを使い、fast／slower／too-big／unknownの適合区分を返す。速度ベンチマークではない。",
+            "name": "customVersion",
+            "purpose": "インストール済みカスタムビルドを親モデルのプロファイルに対応付け、実ファイルサイズに応じたモデル情報を構成する。",
             "evidence": [
-              "apps/host/src/lib/model-versions.ts"
+              "app/host/src/lib/custom-models.ts"
             ]
           },
           {
-            "name": "インストール済みモデルの選択ロジック",
-            "purpose": "モデル状態からダウンロード・切替などの表示状態を決め、利用可能なモデルをファミリー別にまとめる。ロード済みインスタンスと重複するネイティブモデルも除外する。",
+            "name": "chosenRemote / hasModelToChat / showNoModelHint",
+            "purpose": "選択済みリモートモデルの解決、チャット可能なモデルの判定、未選択時のヒント表示を純粋関数として分離する。",
             "evidence": [
-              "apps/host/src/lib/model-picker.ts"
+              "app/host/src/lib/composer-model.ts"
             ]
           },
           {
-            "name": "モデルファミリーのアイコン選択",
-            "purpose": "ファミリー名がQwenに一致するかでアイコンを選ぶ、小さく移植しやすい表示補助関数。",
+            "name": "dedupe_python",
+            "purpose": "同梱Pythonの複数名を小さなランチャーに置き換え、実行バイナリの重複コピーを避ける。",
             "evidence": [
-              "apps/host/src/lib/model-icons.ts"
+              "app/desktop/scripts/stage-control.py"
             ]
           }
         ],
         "constraints": [
-          "推論エンジン本体のC++ソースや内部アルゴリズムは提示資料に含まれず、実装や性能は評価できない。",
-          "READMEの対応ハードウェア、モデル対応、互換APIの記述は資料上の主張であり、提示されたコード抜粋では動作を確認できない。",
-          "モデル適合判定は概算のヒューリスティックであり、実測性能や実際のメモリ使用量を保証しない。",
-          "リポジトリはforkとして提示されているが、上流との差分や由来は資料だけでは評価できない。"
+          "推論エンジンの実装コードやAPIハンドラーの抜粋がなく、エンジン方式・実際のAPI互換性・画像処理経路は確認できない。",
+          "READMEに記されたハードウェア対応や機能は、提示された資料だけでは独立検証できない。",
+          "customVersionは提示コード中で型アサーションを使用しており、周辺型定義や呼び出し側との整合性は確認できない。",
+          "リポジトリ情報ではforkとして示されているが、提示された証拠から上流との差分や由来は判断できない。"
         ],
         "maturity": "ツール",
         "confidence": "medium",
         "evidence": [
           "README.md",
-          "apps/desktop/scripts/stage-control.py",
-          "apps/host/src/lib/model-versions.ts",
-          "apps/host/src/lib/model-picker.ts",
-          "apps/host/src/lib/model-icons.ts",
-          "apps/desktop/src-tauri/src/main.rs",
-          "CMakeLists.txt"
+          "app/desktop/scripts/stage-control.py",
+          "app/host/src/lib/composer-model.ts",
+          "app/host/src/lib/custom-models.ts",
+          "app/host/src/lib/model-icons.ts",
+          "app/desktop/src-tauri/src/main.rs"
         ]
       }
     },
     "temesotejam/rw-walker-motion-control": {
       "url": "https://github.com/temesotejam/rw-walker-motion-control",
       "default_branch": "main",
-      "pushed_at": "2026-12-06T08:44:38Z",
+      "pushed_at": "2026-12-08T05:42:42Z",
       "available_paths": [
         ".gitattributes",
         ".github",
@@ -11736,7 +11746,9 @@
         "analysis/simulator/approach_energy.py",
         "analysis/simulator/arrival_calibration.cpp",
         "analysis/simulator/arrival_calibration.py",
+        "analysis/simulator/contact_replay.py",
         "analysis/simulator/contact_work_replay.py",
+        "analysis/simulator/firmware_closed_loop.py",
         "analysis/simulator/floor_check.py",
         "analysis/simulator/floor_observations.csv",
         "analysis/simulator/floor_video.py",
@@ -11745,7 +11757,11 @@
         "analysis/simulator/foot_placement.py",
         "analysis/simulator/foot_release_phase.py",
         "analysis/simulator/foot_work_balance.py",
+        "analysis/simulator/fore_aft_trials.py",
+        "analysis/simulator/forward_speed.py",
+        "analysis/simulator/left_support_trial.py",
         "analysis/simulator/legacy_check.py",
+        "analysis/simulator/load_transfer_replay.py",
         "analysis/simulator/loss_observer.py",
         "analysis/simulator/optimize_zero_work.py",
         "analysis/simulator/peak_mpc.h",
@@ -11762,13 +11778,18 @@
         "analysis/simulator/return_history_selector.cpp",
         "analysis/simulator/return_model.py",
         "analysis/simulator/right_candidates.py",
+        "analysis/simulator/robust_step_energy.py",
         "analysis/simulator/roll_stride_physics.py",
         "analysis/simulator/simulate.py",
         "analysis/simulator/startup_direction.py",
         "analysis/simulator/startup_turn.py",
         "analysis/simulator/steering_work_audit.py",
         "analysis/simulator/transfer_rollout.py",
+        "analysis/simulator/transfer_surplus.patch",
         "analysis/simulator/walk7_detectors.cpp",
+        "analysis/simulator/walk_model_signatures.py",
+        "analysis/simulator/walk_run_diagnostics.py",
+        "analysis/simulator/whole_body_energy.py",
         "analysis/support",
         "analysis/support/event_foot_energy_candidate.py",
         "analysis/support/event_foot_features.py",
@@ -11877,80 +11898,67 @@
         "src/mekf6.hpp",
         "src/mekf_attitude_diagnostics.cpp",
         "src/mekf_attitude_diagnostics.h",
-        "src/models",
-        "src/models/control_math_cache.h",
-        "src/models/direct_q_solver.h",
-        "src/models/free_peak_prediction.h",
-        "src/models/lateral_cg_energy.h",
-        "src/models/lateral_energy_control.h",
-        "src/models/low_peak_energy.h",
-        "src/models/peak_error_adaptation.h",
-        "src/models/walking_energy_loss.h",
-        "src/models/wheel_work_energy_control.h",
-        "src/models/work_target_policy.h",
-        "src/offline_run_session.h"
+        "src/models"
       ],
       "recent_commits": [
         {
-          "sha": "4e2361a8",
-          "message": "Simulate short-step energy control using the measured wheel response"
+          "sha": "fb0e56dd",
+          "message": "Record five-degree walker and verify video timing without a sync LED"
         },
         {
-          "sha": "7e77aebb",
-          "message": "Calibrate the pitch-gait simulation against measured wheel limits"
+          "sha": "4a2fa897",
+          "message": "Relate measured foot advance to continued walking and backward falls"
         },
         {
-          "sha": "68f33fb0",
-          "message": "Replay walker motion in fixed floor coordinates"
+          "sha": "fe99fde5",
+          "message": "Document the synchronized right-foot overreach and backward fall"
         }
       ],
       "archived": false,
-      "fingerprint": "ca4e866eb12e56f3556016cb81c51257b1a7e34e36599f5a58de4cc0f4fde239",
-      "analyzed_at": "2026-12-07T00:29:59.572Z",
+      "fingerprint": "42ef353833681666a94f49357b9d636eb23e354cf843e96b041c63fa1e7a2de1",
+      "analyzed_at": "2026-12-08T06:12:13.099Z",
       "profile": {
-        "purpose": "リアクションホイールで揺動し、受動脚を交互に振り出す歩行器の制御・計測・解析用リポジトリ。",
-        "architecture": "C++の組み込み制御コードを中心に、歩行実験の計測・ログ保存用Web画面、USB書き込み用ページ、測定後の解析・シミュレーションを組み合わせる構成。READMEでは、各半周期の計算と通電制御をexperiment_runner.cppが担うと説明されている。",
+        "purpose": "リアクションホイールと受動脚で歩行する機体の制御・計測ファームウェアと、歩行実験の解析コードをまとめたリポジトリです。",
+        "architecture": "C++の機体コードはsrc/にあり、src/main.cppが実機側の入口とREADME.mdに記載されています。歩行制御、センサー観測、実験実行、計測・ログ出力のモジュールに分かれています。analysis/には測定・シミュレーション・動画解析用のPythonおよびC++ファイルがあります。詳細な呼び出し関係やビルド対象の全容は、提示された抜粋だけでは確認できません。",
         "technologies": [
           "C++",
-          "Arduino",
-          "FreeRTOS",
-          "JSON形式の計測出力"
+          "Python",
+          "Arduino API（src/beta_phase_controller.h）",
+          "FreeRTOS（src/control_latency.h）",
+          "JSON形式の計測出力（src/control_latency.cpp）"
         ],
         "algorithms": [
-          "ジャイロ角速度の積分による揺動位相推定",
-          "角速度の反転確認に基づく状態遷移",
-          "指数関数による制御上限の復帰ランプ",
-          "制御処理・I/Oの遅延と重なりの計測"
+          "ジャイロ角速度の積分と反転検出に基づく動的β制御（src/beta_phase_controller.h）",
+          "サンプル受信から制御完了までの遅延・I/O重複時間の計測（src/control_latency.cpp）",
+          "カメラ・足角の状態と鮮度を確認する実験開始条件判定（src/control_setup/foot_support_start.h）"
         ],
         "hardware": [
-          "リアクションホイール式歩行器",
-          "カメラ",
-          "ジャイロセンサー"
+          "リアクションホイールと受動脚を備えた歩行器（README.md）",
+          "機上カメラおよびIMU（README.md）"
         ],
         "interfaces": [
-          "歩行実験のWeb画面とWi-Fi接続",
-          "USB経由のファームウェア書き込み",
-          "JSON形式の制御遅延出力",
-          "測定ログのRWLOG形式（README記載）"
+          "Arduino/組み込みC++のBetaPhaseControllerおよびBetaTurnFastController（src/beta_phase_controller.h）",
+          "control_latencyの計測APIとJSON出力（src/control_latency.h、src/control_latency.cpp）",
+          "足状態スナップショットを受け取る開始条件判定テンプレート（src/control_setup/foot_support_start.h）"
         ],
         "reusable_components": [
           {
-            "name": "BetaTurnFastController",
-            "purpose": "パルス後のジャイロ角速度から揺動の反転を複数サンプルで確認し、復帰状態へ遷移する制御器。角度積分の時間条件、入力保護中の判定抑制、フォールバック復帰を含む。",
+            "name": "BetaPhaseController",
+            "purpose": "入力保護中は判定を保留し、角速度の反転後に復帰進捗を算出してβ上限を滑らかに戻す制御方式です。",
             "evidence": [
               "src/beta_phase_controller.h"
             ]
           },
           {
-            "name": "BetaPhaseController",
-            "purpose": "パルス開始を基準に角度を積分し、反転後の復帰進捗からbeta上限を段階的に算出する状態機械。",
+            "name": "BetaTurnFastController",
+            "purpose": "入力終了後の反転を複数サンプルで確認し、確認できない場合は時間経過による復帰へ移る状態機械です。",
             "evidence": [
               "src/beta_phase_controller.h"
             ]
           },
           {
             "name": "control_latency::Profile",
-            "purpose": "サンプル受信から制御処理完了までの経過時間、ポーリング・I/Oの重なり、キュー配送時間を記録し、一定予算を超えた事例を上限付きで保存する。",
+            "purpose": "制御段階ごとのサンプル経過時間、I/O重複時間、予算超過を有界バッファで記録しJSONに出力します。別のリアルタイム制御系の遅延診断にも応用できます。",
             "evidence": [
               "src/control_latency.h",
               "src/control_latency.cpp"
@@ -11958,26 +11966,26 @@
           },
           {
             "name": "foot_support_start::reason",
-            "purpose": "実験開始前にカメラ状態、ゼロ点、フレーム時刻、左右の足検出・範囲、鮮度、角度の有限性を検査し、失敗理由を区別する。",
+            "purpose": "カメラ利用可否、ゼロ点、左右の検出・範囲、時刻の鮮度、角度の有限性を順に検証し、具体的な失敗理由を返します。",
             "evidence": [
               "src/control_setup/foot_support_start.h"
             ]
           },
           {
             "name": "autonomous_target::parse",
-            "purpose": "文字列全体を検証し、許可された目標角度だけを受理する入力検証パターン。失敗時に出力値を変更しない。",
+            "purpose": "入力文字列全体を検証し、許可された目標角度だけを受理するパーサーです。不正入力時は出力値を変更しません。",
             "evidence": [
               "src/control_setup/run_settings.h"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋は一部であり、各制御器の呼び出し元や実機での挙動はここから確認できない。",
-          "BetaPhaseControllerの積分は0より大きく0.1秒未満のdtに限られる。",
-          "制御遅延のポーリング・I/O値は壁時計上の重なりであり、純粋なCPU時間・プリエンプション時間ではないとコード内で明記されている。",
-          "README記載の実機測定状況は文書上の情報であり、提示資料だけでは独立検証できない。"
+          "Beta制御の抜粋では各種閾値がConfigに依存します。設定値や実機での有効性は確認できません。",
+          "制御遅延計測はホスト壁時計時間であり、CPU時間や純粋なプリエンプション時間ではないとコードに明記されています（src/control_latency.h）。",
+          "README.mdは実機での検証に言及していますが、提示された情報からは再現可能な試験結果や性能値を独立に確認できません。",
+          "README.mdに記載された一部のディレクトリ・ファイルは提示されたtree_pathsに含まれず、ここでは根拠として扱っていません。"
         ],
-        "maturity": "試作",
+        "maturity": "実験",
         "confidence": "medium",
         "evidence": [
           "README.md",
@@ -11985,14 +11993,16 @@
           "src/control_latency.h",
           "src/control_latency.cpp",
           "src/control_setup/foot_support_start.h",
-          "src/control_setup/run_settings.h"
+          "src/control_setup/run_settings.h",
+          "analysis/simulator",
+          "analysis/measurement"
         ]
       }
     },
     "temesotejam/layer-workbench": {
       "url": "https://github.com/temesotejam/layer-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-12-07T00:08:46Z",
+      "pushed_at": "2026-12-08T05:30:57Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -12197,99 +12207,102 @@
       ],
       "recent_commits": [
         {
-          "sha": "252d9d73",
-          "message": "Witness pinned process print flow ratio in isolated WASM (#502)"
+          "sha": "5a2e2d0c",
+          "message": "Forward bounded positive support threshold through isolated WASM adapter (#527)"
         },
         {
-          "sha": "43f075d3",
-          "message": "Forward two witnessed longer sparse infill rotation lists (#501)"
+          "sha": "04515fa1",
+          "message": "Test native positive support threshold on fixed isolated WASM sphere (#526)"
         },
         {
-          "sha": "afbf1092",
-          "message": "Witness three- and four-angle infill rotation lists in isolated WASM (#500)"
+          "sha": "197811d3",
+          "message": "Merge pull request #525 from temesotejam/test/forward-sphere-role-flow-20261208"
         }
       ],
       "archived": false,
-      "fingerprint": "7939e3d20dc417c45aee7bb4d05778d3ec410b3352a601ce4598b7c14aee2d3b",
-      "analyzed_at": "2026-12-07T00:29:11.318Z",
+      "fingerprint": "03ed5fdd4589cb6c9026574e2e7a7e3a805c9d3f9092c1cc503d0b2fb819b93b",
+      "analyzed_at": "2026-12-08T06:12:24.949Z",
       "profile": {
-        "purpose": "ブラウザー上で3Dプリント準備を行う個人用ワークスペース。上流スライサーとの互換性を保つことを目指すが、公開UIは現状、スライス機能未接続の段階。",
-        "architecture": "Three.jsベースのブラウザーUIと、上流OrcaSlicerをWebAssembly化する候補エンジンを分離。3MF解析・互換性監査や配置検証のスクリプト、CIワークフローで検証を支える。候補エンジンの検証済み経路はあるが、公開UIからの呼び出しは未実装。",
+        "purpose": "ブラウザー上の3Dプリント準備環境を試作し、OrcaSlicerとの互換性を段階的に検証する個人用プロジェクト。",
+        "architecture": "Three.jsベースのブラウザーUIと表示・配置用ヘルパーを分離し、別途スクリプトとCIで3MF解析、ネイティブ/WASMエンジンの適合性を検証する構成。README.mdによるとWASMエンジン候補はビルド・一部API適合・Nodeのスモークテストを通過しているが、公開UIからのスライス実行には未接続。",
         "technologies": [
           "JavaScript",
           "Python",
           "Three.js",
           "WebAssembly",
           "OrcaSlicer v2.5.0",
-          "GitHub Actions"
+          "Node.js",
+          "GitHub Actions",
+          "3MF"
         ],
         "algorithms": [
-          "3MFの座標単位・変換・メッシュ境界の検査",
-          "3MFオブジェクト参照の訪問回数による、インスタンス単位編集時のコピーオンライト要否判定",
-          "ビューアー用の空間探索、投影凸包に基づく配置、および90度回転候補の探索",
-          "カメラの視点・投影方式に応じたモデル表示範囲のフィッティング",
-          "ビューアー変換のUndo/Redo履歴"
+          "3MFのビルド項目・コンポーネント階層の展開と配置変換合成",
+          "インスタンス単位編集に向けたcopy-on-write必要性の診断",
+          "投影外形に基づくビューポート配置と90度回転候補の探索",
+          "カメラの自動投影・フィット計算"
         ],
         "hardware": [],
         "interfaces": [
-          "ブラウザーUIとローカルのSTL・3MF・OBJファイル選択",
-          "3MF ZIP/XML形式の読み取り専用監査スクリプト",
-          "GitHub Actionsによるビルド・互換性・ブラウザー検証"
+          "ブラウザーUI",
+          "STL・3MF・OBJファイルの選択と表示",
+          "OrcaSlicer由来のWASMエンジン候補とone-slicer-api 0.7.0",
+          "GitHub Actionsによるビルド・互換性検証"
         ],
         "reusable_components": [
           {
             "name": "3MFシーン監査",
-            "purpose": "モデル単位、ID、変換、頂点・面数などを制限付きで検査し、境界情報をミリメートル換算で報告する。",
+            "purpose": "ZIP/XMLの入力を制限付きで検査し、モデル単位、ID、変換行列、メッシュ、ビルド項目を監査する。",
             "evidence": [
               "scripts/audit_3mf_scene.py"
             ]
           },
           {
-            "name": "3MF編集所有権の事前監査",
-            "purpose": "ビルド項目からオブジェクト参照をたどり、同一リソースが複数回使われる場合に、単一インスタンス編集でコピーオンライトが必要かを判定する。ファイル自体は変更しない。",
+            "name": "3MF編集所有権の事前診断",
+            "purpose": "ビルド項目から到達するオブジェクト訪問数を数え、共有リソースを単一インスタンスだけ編集する場合のcopy-on-write必要性を判定する。書き換え自体は行わない。",
             "evidence": [
               "scripts/audit_native_3mf_edit_ownership.py"
             ]
           },
           {
-            "name": "3MF配置・変換監査",
-            "purpose": "ビルド項目とコンポーネントの変換を合成し、メッシュのワールド境界を算出する。対象はCore配置であり、ベンダー固有メタデータ全般の互換性を保証しない。",
+            "name": "3MF配置変換監査",
+            "purpose": "ビルド項目・コンポーネントの変換を合成し、メッシュインスタンスのワールド境界をmm単位で算出する。",
             "evidence": [
               "scripts/audit_native_3mf_instance_placement.py"
             ]
           },
           {
-            "name": "ビューアー配置探索",
-            "purpose": "空間探索、複数モデル配置、投影凸包を使った配置、および四分の一回転候補をUIから利用できる構成。",
+            "name": "ビューポート配置・履歴ヘルパー",
+            "purpose": "空き領域探索、投影外形の衝突判定、回転を考慮した配置、および変換履歴管理の関数をUIから利用する。",
             "evidence": [
               "app.js",
-              "scripts/prepare-find-space.mjs"
+              "scripts/prepare-find-space.mjs",
+              "scripts/prepare-viewer-transform-history.mjs"
             ]
           },
           {
-            "name": "ビューアー変換履歴",
-            "purpose": "変換履歴作成と状態取得をUIに接続し、最大50件の履歴を保持する。",
+            "name": "OrcaWasm v2.5.0適応スクリプト",
+            "purpose": "上流パッチャーを対象バージョンのソース構成に適応し、想定した変更箇所がない場合は停止する。",
             "evidence": [
-              "app.js",
-              "scripts/prepare-viewer-transform-history.mjs"
+              "scripts/adapt-orcawasm-v2.5.0.py"
             ]
           }
         ],
         "constraints": [
-          "READMEによれば公開UIはファイル一覧表示までで、モデル形状の描画、プロファイル読み込み、WASMエンジン呼び出し、スライスは未接続。",
-          "READMEでは、完全なデスクトップ機能同等性、3MFの完全な意味的往復、ネイティブ版とWASM版のG-code同等性は未確認または未達としている。",
-          "候補エンジンはテストされたAPI経路の検証であり、全面的な機能同等性やブラウザー公開準備完了を示すものではない。",
-          "マルチスレッド候補エンジンはSharedArrayBufferとクロスオリジン分離を要するが、GitHub Pagesでの実運用は未検証。",
-          "3MF監査スクリプトは読み取り専用の限定範囲であり、ベンダーメタデータやプロジェクト全体の互換性は保証しない。"
+          "公開UIは現状、選択したファイルの一覧表示が中心で、形状の解析・描画、プロファイル読込、WASMエンジン接続、スライスは未実装とREADME.mdに記載。",
+          "デスクトップ機能との完全な同等性やネイティブ版とのG-code一致は確認されていない。",
+          "3MFの完全な意味的ラウンドトリップは未達。",
+          "マルチスレッドWASM候補はSharedArrayBufferとクロスオリジン分離を要し、GitHub Pagesでの実ブラウザー互換性は未検証。",
+          "配置監査は3MF Coreの限定的な範囲であり、スクリプトの記載どおりベンダーメタデータ全般の意味を保証しない。"
         ],
-        "maturity": "実験",
-        "confidence": "medium",
+        "maturity": "試作",
+        "confidence": "high",
         "evidence": [
           "README.md",
           "app.js",
           "scripts/audit_3mf_scene.py",
           "scripts/audit_native_3mf_edit_ownership.py",
           "scripts/audit_native_3mf_instance_placement.py",
+          "scripts/adapt-orcawasm-v2.5.0.py",
           "scripts/prepare-find-space.mjs",
           "scripts/prepare-viewer-transform-history.mjs"
         ]
@@ -12518,7 +12531,7 @@
     "temesotejam/pcb-workbench": {
       "url": "https://github.com/temesotejam/pcb-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-12-06T23:44:00Z",
+      "pushed_at": "2026-12-08T05:43:40Z",
       "available_paths": [
         ".dockerignore",
         ".github",
@@ -12547,6 +12560,7 @@
         "docs/NUCLEO-HANDOFF-AUDIT.md",
         "docs/PARTS.md",
         "docs/ROADMAP.md",
+        "docs/SCHEMATIC-WIRE-LAYOUT.md",
         "library",
         "library/candidates",
         "library/candidates/lm358dr.json",
@@ -12597,10 +12611,13 @@
         "scripts/check_routed_probe.py",
         "scripts/detached-assembly-audit.mjs",
         "scripts/detached-model-review.mjs",
+        "scripts/detached-zone-fill.mjs",
+        "scripts/detached-zone-review.mjs",
         "scripts/detached_full_stack_audit.py",
         "scripts/detached_outer_copper_audit.py",
         "scripts/detached_outer_stack_audit.py",
         "scripts/detached_review_plot.py",
+        "scripts/detached_zone_preview.py",
         "scripts/drill_audit.py",
         "scripts/easyeda_native.py",
         "scripts/fabricate.py",
@@ -12662,6 +12679,8 @@
         "site/copper-clearance.js",
         "site/detached-side-editor.html",
         "site/detached-side-editor.js",
+        "site/detached-side-migration.js",
+        "site/detached-zone-preview.js",
         "site/draft-workspace.js",
         "site/editor-geometry.js",
         "site/editor-graphics.js",
@@ -12713,39 +12732,33 @@
         "tests/fixtures/ti-lm358dr-pinout.json",
         "tests/footprint-preview.test.mjs",
         "tests/four-layer-route.test.mjs",
-        "tests/hosted_container_smoke.py",
-        "tests/imported-kicad-outlines.test.mjs",
-        "tests/live-part-search.test.mjs",
-        "tests/manual-route.test.mjs",
-        "tests/manufacturing_http_smoke.py",
-        "tests/native-draft-storage.test.mjs",
-        "tests/native-four-layer-kicad.mjs"
+        "tests/hosted_container_smoke.py"
       ],
       "recent_commits": [
         {
-          "sha": "b985b7e4",
-          "message": "Reuse explicit assembly correction evidence for exact footprint snapshots (#182)"
+          "sha": "0e643abd",
+          "message": "Branch at an existing schematic waypoint (#207)"
         },
         {
-          "sha": "e36ae0e1",
-          "message": "Generate revision-bound detached assembly evidence templates (#181)"
+          "sha": "da1c4337",
+          "message": "Move schematic junctions with keyboard and pointer (#206)"
         },
         {
-          "sha": "8e170dff",
-          "message": "Reuse independent assembly audit for detached side-aware correction candidates (#180)"
+          "sha": "11b55d98",
+          "message": "Add explicit schematic wire junctions and pin branches (#205)"
         }
       ],
       "archived": false,
-      "fingerprint": "a592ef0f04b512ff883322ece9aeb9f82d901d65ad6a1e438e724e2f1bd0bf82",
-      "analyzed_at": "2026-12-07T00:29:25.211Z",
+      "fingerprint": "ef3600c57ad042becca01a8cdc5873aa2aed0480b0da0c7f46852d13dbea8ea7",
+      "analyzed_at": "2026-12-08T06:12:01.725Z",
       "profile": {
-        "purpose": "ブラウザー上でPCB設計案を編集し、EasyEDAの部品フットプリントを使ったKiCad・製造レビュー用候補を作成するワークベンチ。READMEでは全体をレビュー専用としており、製造承認済みとはしていない。",
-        "architecture": "ブラウザーのエディターがプロジェクトJSONを編集し、プロジェクトモデルがスキーマと部品・ネット・ルートを検証する。ライブラリーが登録部品と正確なフットプリントを解決し、Node/Bun・Pythonのスクリプト群がKiCad候補の作成と製造チェックを担う。READMEによれば、EasyEDA連携にはローカルBridge経由の経路と、独立したJSON変換経路がある。",
+        "purpose": "ブラウザーでのPCB設計とJLCPCB向け製造レビューを支援するワークベンチ。READMEでは全体を「REVIEW ONLY」と位置付けている。",
+        "architecture": "ブラウザーの設計・編集画面がプロジェクトJSONを扱い、Node/Bunのビルド処理が登録部品やフットプリントを使ってレビュー用KiCad候補を生成する構成。製造チェックは別のKiCadベース処理として説明されている。EasyEDA Proブリッジと、明示設定が必要なDocker/Caddyホスト構成も含む。",
         "technologies": [
           "JavaScript",
           "TypeScript",
           "Python",
-          "Node.js",
+          "ブラウザー",
           "Bun",
           "EasyEDA",
           "Circuit JSON",
@@ -12754,62 +12767,58 @@
           "Caddy"
         ],
         "algorithms": [
-          "プロジェクトJSONのスキーマ、部品参照、ピン・ネット割当、ルート端点を検証し、不正な参照や重複を拒否する。",
-          "LCSC部品IDを照合してフットプリントを取得し、部品IDが一致しない場合や利用可能なパッドが不足する場合は失敗させる。",
-          "インポートされたパッド中心と期待位置を比較し、配置の不一致を検出する。",
-          "README記載の開発候補では、層を考慮した手動配線・ビアのクリアランス警告や、KiCad出力との配線・ドリル照合を行う。製造適合を保証するものではない。"
+          "プロジェクトJSONのスキーマ・座標・部品・ネット・ピン割当検証",
+          "登録部品の識別子と供給元部品番号の整合性検証",
+          "EasyEDAからの完全一致部品フットプリント取得とパッド有無確認",
+          "README記載の開発段階の手動・混合・多層ルーティング候補と、独立したKiCad検証"
         ],
-        "hardware": [],
+        "hardware": [
+          "特定ハードウェアの実装は確認できない。PCB設計対象として基板、部品、ビアを扱う。"
+        ],
         "interfaces": [
-          "ブラウザーの設計・レビュー画面",
-          "スキーマバージョン1および限定的なバージョン2のプロジェクトJSON",
-          "EasyEDA部品データ取得とCircuit JSON変換",
-          "Node/BunのCLIビルドとPython製造チェック",
-          "READMEに記載されたJLCPCB向けレビュー用出力"
+          "ブラウザー設計・編集UI",
+          "schemaVersion 1のプロジェクトJSON。schemaVersion 2の4層基板は明示的な分離レビュー検証に限定",
+          "Node/BunのJSONビルドCLI",
+          "EasyEDA由来のCircuit JSONフットプリント",
+          "KiCad製造チェックおよびJLCPCB向けレビュー用出力"
         ],
         "reusable_components": [
           {
-            "name": "validateProjectInternal",
-            "purpose": "プロジェクトのスキーマ、基板寸法、部品参照、ピン割当、ネットおよびルートの整合性を検証する。4層・裏面対応は明示的に限定されている。",
+            "name": "validateProject / validateDetachedSideProject",
+            "purpose": "部品、ネット、ピン、基板寸法などを検証し、通常設計と4層分離レビューの受け入れ条件を区別する。",
             "evidence": [
               "site/project-model.js"
             ]
           },
           {
             "name": "appendDraftCatalog / verifyDraftCatalog",
-            "purpose": "候補部品を製造可能扱いにせず論理設計専用としてカタログに追加し、登録内容が候補情報から再生成した値と一致するか確認する。",
+            "purpose": "許可フィールドを限定して部品候補を論理専用ドラフトとして追加し、登録済みドラフトとの内容一致を検証する。製造可否は付与しない。",
             "evidence": [
               "library/draft-catalog.js"
             ]
           },
           {
             "name": "jlcpcbFootprintResolver / reviewedDraftFootprintPreview",
-            "purpose": "登録済みLCSC部品のフットプリントをID照合付きで取得・キャッシュする。論理設計用ドラフトには、製造用途と区別した参照専用プレビューを返す。",
+            "purpose": "登録済み部品の正確なIDでEasyEDAからフットプリントを取得し、ID不一致や使用可能パッド不足を拒否する。論理専用ドラフトのプレビュー経路は製造用解決経路と分離されている。",
             "evidence": [
               "library/footprints.ts"
             ]
           },
           {
-            "name": "verifyNumberedPlacement / assertSourceParity",
-            "purpose": "番号付き部品の期待パッド位置とインポート形状の一致、および部品番号・物理パッドの対応を検査するテスト対象の仕組み。",
+            "name": "部品・供給元パリティ検証",
+            "purpose": "登録部品の識別情報、参照番号、パッド数などの不整合を検出するテスト例を提供する。",
             "evidence": [
               "library/catalog.test.ts"
-            ]
-          },
-          {
-            "name": "編集ルートの安全側検証",
-            "purpose": "ルートのネット、端点、層、幅、部品対応を検査し、未対応部品や不正な接続を拒否する方式を他の回路編集モデルに応用できる。",
-            "evidence": [
-              "site/project-model.js"
             ]
           }
         ],
         "constraints": [
-          "READMEは作成物をレビュー専用としており、製造承認や本番利用を示していない。",
-          "フットプリント取得には外部EasyEDAデータが必要で、取得失敗時に汎用形状へ置き換えない。",
-          "4層・裏面設計は明示的な別経路に制限され、通常の編集・出力検証はトップ層中心。",
-          "READMEにあるクリアランス検査は範囲限定の助言機能であり、パッド、穴、基板規則、接続性を完全認証しない。",
-          "抜粋とファイル一覧だけでは、全出力経路の製造対応範囲や実基板での検証状況は確認できない。"
+          "READMEは全体をレビュー専用としており、開発中機能や製造承認済み機能と同一視できない。",
+          "未登録部品や不一致のフットプリントは拒否され、代替形状に置き換えない。",
+          "ドラフト部品は製造向けに認定されていない。",
+          "通常プロジェクトの検証では4層や底面部品を許可せず、4層は分離レビュー経路に限定される。",
+          "フットプリント取得には外部ネットワークアクセスが必要。",
+          "提示された抜粋だけでは全ルーティング、製造監査、ブリッジ動作の詳細や実運用実績を確認できない。"
         ],
         "maturity": "試作",
         "confidence": "medium",
@@ -12819,9 +12828,7 @@
           "library/draft-catalog.js",
           "library/footprints.ts",
           "library/catalog.test.ts",
-          "scripts/fabricate.py",
-          "scripts/workspace-native-four-layer-export.mjs",
-          "docs/JLCPCB-EXPORT.md"
+          "compose.yaml"
         ]
       }
     },
