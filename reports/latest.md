@@ -1,4 +1,4 @@
-# GitHub AI Researcher — 2026-12-13
+# GitHub AI Researcher — 2026-12-14
 
 > 調査対象はtemesotejam所有の公開リポジトリのみ。元リポジトリへの書き込みは行いません。
 
@@ -7,91 +7,64 @@
 - プロフィール生成エラー: 0
 - 横断分析に使ったプロフィール: 120（最大120件）
 
-# 公開リポジトリ横断レポート
-
 ## 1. 全体像
 
-**対象範囲は、提供された109件のプロフィールと10バッチ分の分析です。** 公開リポジトリ総数122件との差分13件は資料に含まれていないため、全122件を確認したとは言えません。また、技術インデックスは全体の方向性を把握する材料ですが、各技術の件数を網羅的に集計したものではありません。
+本レポートは、公開リポジトリ総数122件のうち、提示された**109件のプロフィール**とBatch 1〜10の横断分析を対象とします。残る13件はプロフィールが提示されていないため、全122件について同じ深さで評価できたとは言えません。
 
-目立つ領域は、**組み込みロボティクス・制御**、**センサー計測とログ分析**、**航法・シミュレーション**です。AtomS3／ESP32、Pico、M5Stackなどを使った姿勢推定、モーター制御、GNSS・IMU処理の試作が広く見られます。加えて、制御や物理現象を比較するシミュレーター、強化学習の実験、ブラウザー上の解析・開発ツールも複数あります。
-
-設計上の共通傾向は、機能をモジュール分割し、**入力の検証・異常時の停止・計測と記録**を重視することです。ブラウザーをセンサー表示、推論、ファームウェア配布・書き込みの入口にする例もあります。ただし、プロフィールの多くはREADME記載に依拠しており、実装や実機での有効性を独立確認できる資料は限られます。以下では、ソース確認の根拠があるものとREADME上の説明を区別します。
+目立つ領域は、①マイコンを使った制御・センサー実験、②ブラウザー上の可視化・開発ツール、③シミュレーションと強化学習、④GNSS/UWB/RealSenseなどの測位・認識です。設計面では、制御と計測・表示・通信を分けること、ログや成果物を後で照合できる形で残すこと、安全停止や入力検証を設けることが複数の系統に見られます。ただし、プロフィールの確信度は全体に中〜低が多く、README中心の記述を実装確認済みとは扱いません。
 
 ## 2. 再利用できる技術資産
 
-**ソース実装の根拠が比較的明確な資産**
-
-- **入力検証・監査**：3MFの配置・インスタンスを読み取り専用で点検する `temesotejam/layer-workbench:scripts/audit_native_3mf_instance_placement.py`、レビュー証拠をハッシュで結び付ける `temesotejam/pcb-workbench:site/assembly-evidence-model.js`、PLY座標を検証する `temesotejam/mast3r-photo-to-3d:docs/viewer.js` が確認されています。対象範囲を限定し、入力や座標の不整合を検出する設計が共通します。
-- **ブラウザー処理の再利用部品**：`temesotejam/github-tavern:card-enricher.js` は重複排除・キャッシュ付きの並行取得を持ち、README取得などに転用する候補です。適用先での動作は未検証です。
-- **飛行・モーター制御の部品**：DShotフレーム生成・双方向eRPM復号の `temesotejam/pico-copter-fc-esc-telemetry:firmware/pico_copter/dshot_protocol.hpp` と `dshot_bidir_decode.hpp`、Unoの4系統同時DShot送信 `temesotejam/uno-r3-4esc-dshot300:UnoR3_Potentiometer_4ESC_DShot300/UnoR3_Potentiometer_4ESC_DShot300.ino` は、比較・再利用候補です。タイミング、ピン制約、安全停止条件は移植先で再検証が必要です。
-- **遅延・センサー取得の計測**：複数のAtomS3系リポジトリに `src/control_latency.h` / `src/control_latency.cpp` があると報告され、IMU取得監査は `temesotejam/atoms3r-amplitude-control-development:src/imu_acquisition_audit.h` にあります。同名ファイルが同一実装とは限らないため、共通ライブラリ化する前に差分確認が必要です。
-- **時間・状態の扱い**：固定時間刻みの更新は `temesotejam/robot-core-arena`、可変遅延やログを含む制御実験はAtomS3系、距離データの鮮度管理は `temesotejam/type2dk-uwb-ranging` のREADMEで説明されています。リアルタイム制御では「最新値」と「欠落のない履歴」を分けて扱う設計が有用です。
-
-**README記載が中心の資産**
-
-- SPIKE HubのWebUSB書き込み、バックアップ・復元照合、Windows WinUSB設定は、`temesotejam/spike-rt-web-project-selected:README.md`、`temesotejam/spike-rt-hub-dumper:README.md`、`temesotejam/spike-rt-dfu-winusb-setup:docs/SAFETY.md` で説明されています。安全な対象選定と書き込み後検証を組み合わせる候補ですが、提示資料ではソース実装を独立確認できません。
-- AcrobotやCart-PoleのPPO・SAC・TD3実験には、ノイズ、モーター遅れ、捕捉・安定化評価の説明があります。例として `temesotejam/rl-cartpole-ppo:src/environment.py` と `src/evaluation.py` はパスが示されていますが、他の類似リポジトリとの共通実装は未確認です。
-- `temesotejam/t265-runtime-api-showcase` の「制御には最新状態、ログにはqueue」という方針は設計資料上の候補です。提示情報から実装済みAPIとは判断できません。
+- **リアクションホイール制御と計測**：`temesotejam/rw-walker-motion-control` の `src/control_latency.h` / `src/control_latency.cpp` は固定容量のレイテンシ計測・集計、同リポジトリの `BetaPhaseController` は位相・回復制御の候補です。類似の部品は `temesotejam/atoms3r-lateral-energy-control/src/control_latency.h` や `temesotejam/atoms3r-zero-cross-fixed-100ms-test/src/beta_turn_fast_controller.h` にも記載されています。複数リポジトリに同名部品があることは確認できますが、実装の同一性や互換性は未確認です。
+- **姿勢推定・IMU取得監査**：`temesotejam/atoms3r-6dof-mekf/src/mekf6.cpp` は6軸MEKFの候補、`temesotejam/atoms3r-amplitude-control-development/src/imu_manager.cpp` と `src/imu_manager.h` はIMU取得の分離例です。`temesotejam/atoms3r-amplitude-control-v46al-r2-stable/src/imu_acquisition_audit.h` には取得周期などを観測する監査部品が示されています。いずれも、他ボードへ移す前に座標系、センサーAPI、周期・排他制御を照合する必要があります。
+- **制御入力とモーター出力の検証**：`temesotejam/uno-r3-4esc-dshot300/UnoR3_Potentiometer_4ESC_DShot300/UnoR3_Potentiometer_4ESC_DShot300.ino` のDShotフレーム生成・送信、`temesotejam/2026_10_28/pico/sbus_uart_bridge.cpp` のSBUS値処理、`temesotejam/pico-copter-fc-esc-telemetry/firmware/pico_copter/dshot_bidir_decode.hpp` の双方向DShot eRPM復号が候補です。異なるMCU・通信経路を含むため、共通化するならプロトコル処理とタイミング依存の送信層を分離するのが前提です。
+- **航法・経路追従の検討材料**：`temesotejam/2026_8_6_2/include/waypoint_nav.hpp` と `src/waypoint_nav.cpp` は航法ロジックの更新境界を持つとされ、Drift Vector LOSやDubins復帰方式はREADME記載です。`temesotejam/weipointotuijyuu2_drift_los_sim` のREADME記載にもLOS・外乱推定がありますが、実装パスは提示されていません。`temesotejam/acrobot-swingup-hybrid-control` のTVLQR・再計画も別領域の制御比較資産ですが、実装詳細の確信度は低いです。
+- **実験データの記録・照合**：`temesotejam/atoms3r-motor-inertia-test/src/main.cpp` と `tools/analyze_response.py` はタイムスタンプ付き計測とホスト側解析、`temesotejam/video-rwlog-angle-analyzer/src/rwlog.js` と `src/analysis.js` は動画・RWLOGの照合候補です。別系統の形式をそのまま統合できる証拠はなく、時刻基準・単位・座標系の変換が必要です。
+- **ブラウザー内のセンサー・推論・開発**：`temesotejam/realsense-web-viewer/src/realsense-sensor-api.js` と `src/realsense-sensor-client.js` はページ間のセンサーデータ共有、`temesotejam/realsense-browser-slam/src/slam-worker.js` は深度ICP処理、`temesotejam/smart-annotator/ai.js` はONNX Runtime Webによるセグメンテーションの候補です。いずれも実装例ですが共通基盤ではありません。組み込み開発ツールでは `temesotejam/personal-browser-os/c-ide/runtime-worker.js` がWASI実行、`temesotejam/uno-r3-4esc-dshot300/web/stk500.mjs` がWeb Serial書き込みの例です。
+- **安全性・入力検証**：`temesotejam/cores3-android-dualsense-bridge` はREADMEでデッドマン入力・停止ラッチを説明し、`temesotejam/spike-rt-dfu-winusb-setup/README.md` と `docs/SAFETY.md` は対象機器を限定するfail-closed設計を説明しています。`temesotejam/pcb-workbench/site/project-model.js` の入力検証や `temesotejam/layer-workbench/scripts/audit_3mf_scene.py` の3MF監査も、外部データを利用前に検査する考え方の例です。
 
 ## 3. プロジェクト横断の組み合わせ
 
-以下は**未統合の仮説**です。接続前に、プロトコル、時刻基準、単位、座標系を確認する必要があります。
+以下はいずれも**提案であり、統合済みではありません**。
 
 | 移植元 → 移植先 | 接続方法・必要な改修 | 主なリスク |
 |---|---|---|
-| `realsense-web-viewer:src/realsense-sensor-api.js` → `realsense-browser-slam:src/main.js` / `src/slam-worker.js` | BroadcastChannelのセンサーデータをSLAM Workerの入力へ接続。深度形式、連番、timestampの対応を定義する。 | 深度の表現・更新周期が合わず、古いフレームや同期ずれが推定を損なう可能性。 |
-| `pico-copter-fc-esc-telemetry:firmware/pico_copter/dshot_protocol.hpp` → `uno-r3-4esc-dshot300:UnoR3_Potentiometer_4ESC_DShot300/UnoR3_Potentiometer_4ESC_DShot300.ino` | フレーム生成・変換・チェックサム処理を比較し、Unoの同時出力方式に合わせて必要部分だけ移植する。 | ボード間のタイミング・出力方式の違い。誤指令によるモーター駆動リスクがあるため、プロペラを外した検証が前提。 |
-| `atoms3r-amplitude-control-development:src/imu_acquisition_audit.h` → `atoms3r-visual-pose-tracker:src/camera_driver.cpp` | IMUサンプルとカメラフレームに時刻・欠落情報を付け、共通ログで同期状況を評価する。 | IMUとカメラの時計・周期が異なる。監査結果だけでは角度推定の精度を保証しない。 |
-| `reaction-wheel-rocker-baseline-sim:simulate.py` / `config/baseline_v1.json` → `marker-angle-recorder:README.md` が説明する動画・角度CSV | 実験CSVをシミュレーションへ読み込み、同じ角度・時刻軸でモデル出力と比較する。まず列名、単位、時刻基準を照合する。 | CSV仕様や動画とRWLOGの同期条件が未確認。`semicircle-decay-sim` はプロフィールに具体的なソースパスがないため、現段階では追加調査が必要。 |
-| `2026_8_6_2:include/waypoint_nav.hpp` / `src/waypoint_nav.cpp` → `2026_8_6` の通信・制御分割 | 航法出力を制御ノードへ渡すインターフェースを定義し、座標系、周期、到達判定を合わせる。 | READMEベースの説明が中心で、コード境界・実機安全性は未確認。 |
-| `dualsense-input-inspector:app.js` → `cores3-android-dualsense-bridge:README.md` が説明する安全ブリッジ | 入力値・ボタン状態の正規化形式を揃え、デッドマン・停止ラッチを維持したまま接続する。 | WebHIDやAndroid Chromeの端末差、通信断時の停止動作を実機相当の条件で検証する必要がある。 |
+| `rw-walker-motion-control/src/control_latency.h` → `spike-rt-web-toolkit/apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c` | PID周期・処理時間・超過回数を記録し、既存のシリアル出力またはログ形式へ接続する。固定容量記録をSPIKE-RTの型・時刻APIに合わせる。 | 10 ms制御を計測処理が乱す可能性。ログ出力自体の負荷を測る必要がある。 |
+| `realsense-web-viewer/src/realsense-sensor-api.js` → `realsense-browser-slam/src/main.js` / `src/slam-worker.js` | Hubから深度・姿勢データを受け、Workerに渡すアダプターを作る。タイムスタンプ、深度単位、座標系を明示する。 | データ形式や取得周期の互換性は未確認。欠落・遅延がSLAM結果を損なう可能性がある。 |
+| `atoms3r-visual-pose-tracker/src/white_marker_tracker.cpp` → `atoms3r-foot-angle-tracker/src/main.cpp` | マーカー位置検出を角度計測側へ渡し、`include/app_config.h` の校正値で角度化する。カメラ設定・走査領域・ゼロ点を揃える。 | 両者で画像処理条件やマーカー定義が一致する証拠はない。まず保存画像で再現性を確認する。 |
+| `uno-r3-4esc-dshot300` → `pico-copter-fc-esc-telemetry` | DShotフレームの境界値・チェックサムを共通テストベクトルで検証し、AVR送信とPicoテレメトリ処理は別バックエンドに保つ。 | 同一プロトコルでもタイミング・電気的条件はMCUごとに異なる。実機ではプロペラを外した段階試験が必要。 |
+| `2026_8_6_2/include/waypoint_nav.hpp` / `src/waypoint_nav.cpp` → `2026_8_6` の制御側 | 航法更新関数と制御ノードの間に明示的な入力・出力型を設け、通信側のACK・安全状態は別レイヤーで調停する。 | 実際の型・通信契約・停止条件は確認できていない。シミュレーション上の経路成功を実機安全性と同一視できない。 |
+| `marker-angle-recorder` → `rw-walker-digital-twin` | 記録動画・角度CSV・RWLOGをシミュレーションCSVと時刻・単位を揃えて比較する。 | `marker-angle-recorder` はREADMEベースの情報で、ログ仕様や出力精度は未確認。 |
 
 ## 4. 過去と新しい実装の比較
 
-提示資料には**コミット履歴やコード差分がないため、リポジトリ間の新旧や進化を確定する比較はできません**。READMEに書かれた版・段階の関係は、記載内容としてのみ扱えます。
+提示資料には、比較可能なコミット履歴や差分がありません。そのため、実装の進化・性能改善を断定できる比較は**比較不能**です。
 
-例として、`atoms3r-camera-webui-oneshot-stable` はREADMEでV46ajを基準とするV46al-R2開発版と説明され、`atoms3r-amplitude-control-v46ak-stable` はV46ak / 0.46.36、`atoms3r-mekf-dynamic-validation` はV46ajの固定3 ms遅延補償段階とされています。これは版ラベルや説明の存在を示すものの、アルゴリズム変更や性能改善を証明しません。差分を確認するには各リポジトリのコミット履歴と対象ソースが必要です。
-
-また、`hydrofoil-boat-control-archive` の1日目・2日目については、README上でIMU方位制御とGNSS移動方向制御の違いが説明されています。設計の比較材料にはなりますが、日付順の実装進化や制御成績までは確認できません。
+バージョンや保存版の表示はあります。たとえば `temesotejam/atoms3r-amplitude-control-v46ak-stable` はREADMEでV46ak / 0.46.36、`temesotejam/atoms3r-amplitude-control-v46al-r2-stable` はV46al-R2を名乗ります。また `temesotejam/hydrofoil-boat-control-archive` は1日目・2日目の版を保存すると説明されています。しかし、提示されたのはプロフィール・README上のラベルで、コミット日時やコード差分ではありません。変更点・因果関係・性能差を判断するには、各リポジトリの履歴と対象ソースの比較が必要です。
 
 ## 5. 新しい研究・開発テーマ
 
-1. **IMU・カメラ・動画の時刻同期評価**（仮説）  
-   AtomS3系の取得監査と、`video-rwlog-angle-analyzer:src/analysis.js` の動画・RWLOG比較を参考に、センサー系列と映像角度の同期誤差を測る。最初の検証は、同じ実験のログで時刻ずれと欠落を可視化すること。
-
-2. **リアクションホイールのモデルと実測の再現可能な照合**（仮説）  
-   `reaction-wheel-rocker-baseline-sim` の基準モデル、`marker-angle-recorder` の角度記録、`reaction-wheel-v58-experiment-firmware` のPROBE/COAST比較案をつなぐ。最初にCSV列・単位・実験条件を確認し、無入力時の自由減衰を比較する。実測成功の証拠は別途必要。
-
-3. **センサーハブとブラウザー解析の分離**（仮説）  
-   `realsense-web-viewer` を取得・配信層、`realsense-browser-slam` を処理層として接続する。まず深度フレームの形式・timestamp・欠落の互換性を小さな再生試験で確認する。
-
-4. **航法シミュレーターから実機への段階的移行**（仮説）  
-   `weipointotuijyuu2_drift_los_sim` のREADME記載のDrift Vector LOSと、`2026_8_6_2` の航法コード候補を比較する。最初は固定データで出力方位・旋回・復帰条件を照合し、その後に実機適用の安全条件を定義する。
-
-5. **人手入力の安全経路を共通テスト化**（仮説）  
-   DualSense診断・Webデモ・CoreS3ブリッジの入力経路に対し、入力断、停止ラッチ、解除条件を同じテストケースで検証する。初期検証は通信断や無効値を与えたときの出力ゼロ化であり、実機での安全性をそれだけで保証するものではない。
-
-6. **制御実験のログ・条件・成果物の結合**（仮説）  
-   `pcb-workbench:site/assembly-evidence-model.js` のハッシュ結合の考え方を、制御実験のログと設定ファイルに応用する。まずログ・設定・解析結果を一つの成果物として保存し、再実行時に条件一致を検査する。
-
-7. **制御アルゴリズム比較の共通評価基盤**（仮説）  
-   PPO/SAC/TD3のCart-Pole・Acrobot実験に、共通の初期条件・捕捉・安定化指標を適用する。最初の検証は、同一環境・seed・評価条件で指標が再現するかの確認。プロフィール記載だけでは、既存実験間の条件一致は分からない。
+1. **制御レイテンシの横断ベンチマーク**（仮説）：`rw-walker-motion-control` の計測部品をSPIKE-RTやAtomS3の制御周期へ適用し、平均だけでなく最大値・超過頻度を比較する。最初の検証は固定時間のログ取得で、計測なしの場合との制御周期差も測る。
+2. **リアクションホイールの実測・モデル照合**（仮説）：`atoms3r-motor-inertia-test/tools/analyze_response.py` の計測解析と `reaction-wheel-rocker-baseline-sim/config/baseline_v1.json`・`simulate.py` の基準モデルをつなぐ。最初に実験CSVとシミュレーションCSVの単位・時刻・角度定義を揃え、同一条件のピーク・ゼロクロス誤差を比較する。
+3. **カメラ・IMUによる足角度推定の再現性評価**（仮説）：`atoms3r-foot-angle-tracker` と `atoms3r-visual-pose-tracker` の白マーカー観測を同一動画で比較する。最初の検証は静止・既知角度での校正誤差とマーカー見失い率の測定。
+4. **航法アルゴリズムの共通シナリオ評価**（仮説）：`2026_8_6_2` のDrift Vector LOS / Dubins復帰と `weipointotuijyuu2_drift_los_sim` のLOS・外乱推定を、同一の経路・外乱条件で比較する。最初にシナリオと成功判定を固定し、実機適用前にシミュレーション出力を確認する。
+5. **GNSS観測データの共通形式化**（仮説）：GNSS単体監視群と `2026_05_20_xiao_esp32s3_sense_gnss_bno08x_web_monitor` の監視UIをつなぎ、衛星状態・位置・時刻を一つの記録形式にする。最初の検証は同じ受信ログをSerial表示とWeb表示で一致させること。
+6. **ブラウザー上のRealSense入力からSLAMまでの遅延・欠落評価**（仮説）：`realsense-web-viewer` のHub/Clientを `realsense-browser-slam` のWorkerへ接続し、フレーム番号・タイムスタンプを保って追跡する。最初に記録済みデータまたは静止シーンで受信欠落と追跡失敗を計測する。
+7. **組み込み書き込みの安全な検証フロー**（仮説）：SPIKE-RTの選択ビルド・WebUSB書き込み、Hubバックアップ、WinUSB対象確認を連携する。最初の検証は実機書き込みなしで対象機器判定とバックアップ整合性検査を確認し、その後に復旧手順を含む試験計画を作る。
 
 ## 6. 優先順位付きロードマップ
 
-1. **既存データの形式確認**：RWLOG・角度CSV・シミュレーションCSVの列、単位、時刻基準を照合する。新規ハードウェアを必要とせず、モデル比較の前提を固められる。
-2. **小規模なデータ経路統合**：RealSenseの深度データをハブからSLAM Workerへ渡す試験、またはIMU監査をカメラ取得ログへ適用する試験を行う。
-3. **組み込み部品の差分確認**：AtomS3系の同名`control_latency` / `control_math_cache`、およびDShot実装を比較し、同一性・依存条件を確認してから再利用範囲を決める。
-4. **航法ロジックのオフライン比較**：固定入力でLOS・外乱補正・復帰方式の出力を比較し、座標系や制約の不一致を見つける。
-5. **安全経路の異常系試験**：入力断・無効入力・停止解除を、シミュレーションまたは無負荷の環境で確認する。飛行・船舶・回転体への接続は、その後に別途安全評価する。
-6. **実験結果の再現性強化**：ログ・設定・コード版・解析結果を対応付け、同じ条件で再解析できる形にする。
-7. **強化学習の横断ベンチマーク**：環境と評価指標の互換性が確認できた後、複数手法を同一条件で比較する。
+1. **低リスクのオフライン比較を先行**：DShotフレーム、GNSSログ、リアクションホイールCSVなどを共通テスト入力で照合する。まずプロトコルや単位の差を把握でき、実機変更を要しません。
+2. **計測部品を小さく移植**：レイテンシプロファイラを別の制御ループへ適用し、計測負荷を含めて記録する。制御挙動を変更せず評価できる範囲に限定します。
+3. **既存データで推定器・画像処理を比較**：マーカー角度とIMU、または深度入力とSLAMの同期・誤差を確認します。実機での制御接続は後回しにします。
+4. **航法シミュレーションの共通評価条件を整備**：経路、外乱、停止条件、成功指標を固定し、README記載の方式を同条件で評価できる状態にします。
+5. **実機統合は安全境界を設けて段階化**：書き込み・ESC・艇の制御は、プロペラ除去や出力無効状態、停止条件の確認を経てから行います。README上の説明だけでは実機安全性を確認できません。
 
 ## 7. 分析の限界
 
-プロフィールとバッチ分析には、**READMEのみ、ファイル一覧のみ、ソース抜粋あり**の情報が混在します。特に強化学習、船舶航法、SPIKE DFU、GNSS監視などはREADME説明が中心で、実装や試験結果を確認できないものが多くあります。プロフィールの確信度が低い項目は、資産や実験結果の確定的な根拠として扱っていません。
+この分析は提示されたプロフィールとバッチ分析に基づき、リポジトリのソースやコミット履歴を独立に取得・検証していません。特に強化学習群、航法シミュレーター群、UWB、T265、GNSS監視群などはREADME中心で、プロフィール確信度も低いものが目立ちます。列挙したパスは入力に明示されたものに限り、パスが示されていない実装を推定して補ってはいません。
 
-また、提示されたパスは一部リポジトリに限られ、全プロジェクトの実ソース、テスト、CI結果、コミット履歴は含まれません。実機での性能・安全性、異なるリポジトリ間のコード共有、バージョン間の具体的な変更は未確認です。次の段階では、統合候補の対象ソース、テスト、ログ仕様、コミット差分を直接確認する必要があります。
+実装状況、API互換性、ライセンス、テストの有無、測定精度、実機での安全性・性能は未確認です。次段階では、候補リポジトリのソース、テスト、README、コミット差分を確認し、特に時刻・座標系・単位・通信仕様・停止条件を実装間で照合する必要があります。
 
 
 
@@ -112,17 +85,20 @@
   - [card-enricher.js](https://github.com/temesotejam/github-tavern/blob/main/card-enricher.js)
   - [public-pages-client.js](https://github.com/temesotejam/github-tavern/blob/main/public-pages-client.js)
   - [spoken-overview-client.js](https://github.com/temesotejam/github-tavern/blob/main/spoken-overview-client.js)
-  - [keeper-closing-client.js](https://github.com/temesotejam/github-tavern/blob/main/keeper-closing-client.js)
   - [data/summaries.json](https://github.com/temesotejam/github-tavern/blob/main/data/summaries.json)
   - [data/public-pages.json](https://github.com/temesotejam/github-tavern/blob/main/data/public-pages.json)
   - [scripts/update-summaries.mjs](https://github.com/temesotejam/github-tavern/blob/main/scripts/update-summaries.mjs)
   - [scripts/update-public-pages.mjs](https://github.com/temesotejam/github-tavern/blob/main/scripts/update-public-pages.mjs)
+  - [.github/workflows/copilot-summaries.yml](https://github.com/temesotejam/github-tavern/blob/main/.github/workflows/copilot-summaries.yml)
 - **temesotejam/2026_10_24** — [repository](https://github.com/temesotejam/2026_10_24)
   - [README.md](https://github.com/temesotejam/2026_10_24/blob/main/README.md)
   - [app.js](https://github.com/temesotejam/2026_10_24/blob/main/app.js)
-  - [.github/workflows/news.yml](https://github.com/temesotejam/2026_10_24/blob/main/.github/workflows/news.yml)
-  - [data/news.json](https://github.com/temesotejam/2026_10_24/blob/main/data/news.json)
   - [index.html](https://github.com/temesotejam/2026_10_24/blob/main/index.html)
+  - [styles.css](https://github.com/temesotejam/2026_10_24/blob/main/styles.css)
+  - [scripts/fetch-news.mjs](https://github.com/temesotejam/2026_10_24/blob/main/scripts/fetch-news.mjs)
+  - [data/news.json](https://github.com/temesotejam/2026_10_24/blob/main/data/news.json)
+  - [.github/workflows/news.yml](https://github.com/temesotejam/2026_10_24/blob/main/.github/workflows/news.yml)
+  - [.github/workflows/pages.yml](https://github.com/temesotejam/2026_10_24/blob/main/.github/workflows/pages.yml)
 - **temesotejam/2026_10_24_2** — [repository](https://github.com/temesotejam/2026_10_24_2)
   - [README.md](https://github.com/temesotejam/2026_10_24_2/blob/main/README.md)
   - [src/main.ts](https://github.com/temesotejam/2026_10_24_2/blob/main/src/main.ts)
@@ -151,12 +127,11 @@
   - [firmware/pico_bluejay_passthrough/onewire_transmit.pio](https://github.com/temesotejam/pico-bluejay-configurator/blob/main/firmware/pico_bluejay_passthrough/onewire_transmit.pio)
 - **temesotejam/spike-rt-web-toolkit** — [repository](https://github.com/temesotejam/spike-rt-web-toolkit)
   - [README.md](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/README.md)
+  - [.github/workflows/build-and-deploy.yml](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/.github/workflows/build-and-deploy.yml)
+  - [.github/scripts/incremental-firmware.py](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/.github/scripts/incremental-firmware.py)
   - [apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c)
-  - [apps/assignments/PID_Line_Tracer/PID_Line_Tracer.h](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/apps/assignments/PID_Line_Tracer/PID_Line_Tracer.h)
   - [apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.h](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.h)
   - [apps/assignments/PID_Line_Tracer_V2/usb_serial.c](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/apps/assignments/PID_Line_Tracer_V2/usb_serial.c)
-  - [.github/scripts/incremental-firmware.py](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/.github/scripts/incremental-firmware.py)
-  - [.github/workflows/build-and-deploy.yml](https://github.com/temesotejam/spike-rt-web-toolkit/blob/main/.github/workflows/build-and-deploy.yml)
 - **temesotejam/uno-r3-4esc-dshot300** — [repository](https://github.com/temesotejam/uno-r3-4esc-dshot300)
   - [README.md](https://github.com/temesotejam/uno-r3-4esc-dshot300/blob/main/README.md)
   - [UnoR3_Potentiometer_4ESC_DShot300/UnoR3_Potentiometer_4ESC_DShot300.ino](https://github.com/temesotejam/uno-r3-4esc-dshot300/blob/main/UnoR3_Potentiometer_4ESC_DShot300/UnoR3_Potentiometer_4ESC_DShot300.ino)
@@ -391,21 +366,17 @@
   - [app/desktop/src-tauri/src/main.rs](https://github.com/temesotejam/Strata/blob/main/app/desktop/src-tauri/src/main.rs)
 - **temesotejam/rw-walker-motion-control** — [repository](https://github.com/temesotejam/rw-walker-motion-control)
   - [README.md](https://github.com/temesotejam/rw-walker-motion-control/blob/main/README.md)
-  - [CURRENT_STATUS_20261109.md](https://github.com/temesotejam/rw-walker-motion-control/blob/main/CURRENT_STATUS_20261109.md)
   - [src/beta_phase_controller.h](https://github.com/temesotejam/rw-walker-motion-control/blob/main/src/beta_phase_controller.h)
   - [src/control_latency.h](https://github.com/temesotejam/rw-walker-motion-control/blob/main/src/control_latency.h)
   - [src/control_latency.cpp](https://github.com/temesotejam/rw-walker-motion-control/blob/main/src/control_latency.cpp)
   - [src/control_setup/foot_support_start.h](https://github.com/temesotejam/rw-walker-motion-control/blob/main/src/control_setup/foot_support_start.h)
   - [src/control_setup/run_settings.h](https://github.com/temesotejam/rw-walker-motion-control/blob/main/src/control_setup/run_settings.h)
-  - [docs/SUPPORT_TRANSFER_V39.md](https://github.com/temesotejam/rw-walker-motion-control/blob/main/docs/SUPPORT_TRANSFER_V39.md)
-  - [docs/ENERGY_NEUTRAL_V14.md](https://github.com/temesotejam/rw-walker-motion-control/blob/main/docs/ENERGY_NEUTRAL_V14.md)
-  - [docs/ENERGY_ADMISSION_V19.md](https://github.com/temesotejam/rw-walker-motion-control/blob/main/docs/ENERGY_ADMISSION_V19.md)
 - **temesotejam/layer-workbench** — [repository](https://github.com/temesotejam/layer-workbench)
   - [README.md](https://github.com/temesotejam/layer-workbench/blob/main/README.md)
   - [app.js](https://github.com/temesotejam/layer-workbench/blob/main/app.js)
   - [scripts/audit_3mf_scene.py](https://github.com/temesotejam/layer-workbench/blob/main/scripts/audit_3mf_scene.py)
-  - [scripts/audit_native_3mf_edit_ownership.py](https://github.com/temesotejam/layer-workbench/blob/main/scripts/audit_native_3mf_edit_ownership.py)
   - [scripts/audit_native_3mf_instance_placement.py](https://github.com/temesotejam/layer-workbench/blob/main/scripts/audit_native_3mf_instance_placement.py)
+  - [scripts/audit_native_3mf_edit_ownership.py](https://github.com/temesotejam/layer-workbench/blob/main/scripts/audit_native_3mf_edit_ownership.py)
   - [scripts/prepare-camera-fit.mjs](https://github.com/temesotejam/layer-workbench/blob/main/scripts/prepare-camera-fit.mjs)
   - [scripts/prepare-find-space.mjs](https://github.com/temesotejam/layer-workbench/blob/main/scripts/prepare-find-space.mjs)
   - [scripts/prepare-viewer-transform-history.mjs](https://github.com/temesotejam/layer-workbench/blob/main/scripts/prepare-viewer-transform-history.mjs)
@@ -424,11 +395,13 @@
   - [.github/workflows/deploy-pages.yml](https://github.com/temesotejam/m5stack-mobile-robot/blob/main/.github/workflows/deploy-pages.yml)
 - **temesotejam/pcb-workbench** — [repository](https://github.com/temesotejam/pcb-workbench)
   - [README.md](https://github.com/temesotejam/pcb-workbench/blob/main/README.md)
-  - [site/assembly-evidence-model.js](https://github.com/temesotejam/pcb-workbench/blob/main/site/assembly-evidence-model.js)
   - [site/project-model.js](https://github.com/temesotejam/pcb-workbench/blob/main/site/project-model.js)
+  - [site/assembly-evidence-model.js](https://github.com/temesotejam/pcb-workbench/blob/main/site/assembly-evidence-model.js)
   - [library/browser-independent-review-project.js](https://github.com/temesotejam/pcb-workbench/blob/main/library/browser-independent-review-project.js)
   - [library/catalog.test.ts](https://github.com/temesotejam/pcb-workbench/blob/main/library/catalog.test.ts)
-  - [scripts/fabricate.py](https://github.com/temesotejam/pcb-workbench/blob/main/scripts/fabricate.py)
+  - [scripts/mixed-route-plan.js](https://github.com/temesotejam/pcb-workbench/blob/main/scripts/mixed-route-plan.js)
+  - [scripts/mixed-route-export.js](https://github.com/temesotejam/pcb-workbench/blob/main/scripts/mixed-route-export.js)
+  - [compose.yaml](https://github.com/temesotejam/pcb-workbench/blob/main/compose.yaml)
 - **temesotejam/matlab-simulink-stm32-nucleo** — [repository](https://github.com/temesotejam/matlab-simulink-stm32-nucleo)
   - [README.md](https://github.com/temesotejam/matlab-simulink-stm32-nucleo/blob/main/README.md)
   - [docs/setup-nucleo-f446re-r2026b.md](https://github.com/temesotejam/matlab-simulink-stm32-nucleo/blob/main/docs/setup-nucleo-f446re-r2026b.md)
@@ -455,8 +428,8 @@
   - [mkdocs.yml](https://github.com/temesotejam/technical-knowledge-public/blob/main/mkdocs.yml)
   - [articles/esc-diagnostic-layer-separation.md](https://github.com/temesotejam/technical-knowledge-public/blob/main/articles/esc-diagnostic-layer-separation.md)
   - [articles/egpu-reconnection-functional-check.md](https://github.com/temesotejam/technical-knowledge-public/blob/main/articles/egpu-reconnection-functional-check.md)
-  - [articles/firmware-backup-restore-verification.md](https://github.com/temesotejam/technical-knowledge-public/blob/main/articles/firmware-backup-restore-verification.md)
   - [articles/affine-transform-order-and-independent-verification.md](https://github.com/temesotejam/technical-knowledge-public/blob/main/articles/affine-transform-order-and-independent-verification.md)
+  - [.github/workflows/pages.yml](https://github.com/temesotejam/technical-knowledge-public/blob/main/.github/workflows/pages.yml)
 - **temesotejam/unitcam-programmer** — [repository](https://github.com/temesotejam/unitcam-programmer)
   - [README.md](https://github.com/temesotejam/unitcam-programmer/blob/main/README.md)
   - [main.c](https://github.com/temesotejam/unitcam-programmer/blob/main/main.c)
