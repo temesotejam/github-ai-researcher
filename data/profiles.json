@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T23:26:02.905Z",
+  "generated_at": "2026-12-24T23:14:30.830Z",
   "owner": "temesotejam",
   "repository_count": 123,
   "profiles": {
@@ -306,7 +306,7 @@
     "temesotejam/github-tavern": {
       "url": "https://github.com/temesotejam/github-tavern",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T23:15:09Z",
+      "pushed_at": "2026-12-24T18:57:26Z",
       "available_paths": [
         ".github",
         ".github/agents",
@@ -335,82 +335,86 @@
       ],
       "recent_commits": [
         {
+          "sha": "411b6436",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
+          "sha": "98635911",
+          "message": "chore: refresh tavern summaries"
+        },
+        {
           "sha": "020cfd14",
-          "message": "chore: refresh tavern summaries"
-        },
-        {
-          "sha": "c9a99e6b",
-          "message": "chore: refresh tavern summaries"
-        },
-        {
-          "sha": "6303da4d",
           "message": "chore: refresh tavern summaries"
         }
       ],
       "archived": false,
-      "fingerprint": "bdd1988b7628b8bddddd4b3ddc3d864d313911b09b52e374f6c6d4368cb4811a",
-      "analyzed_at": "2026-12-23T23:22:07.739Z",
+      "fingerprint": "12bd12c6777222ad08d6ed91e585275285761320c61088b760fc83fda22b7a0a",
+      "analyzed_at": "2026-12-24T23:10:58.738Z",
       "profile": {
-        "purpose": "公開GitHubリポジトリを検索・分類し、カードや詳細画面で閲覧する個人向け静的ポータル。",
-        "architecture": "GitHub Pagesで配信するブラウザー側のJavaScriptアプリを中心に、GitHub APIから取得した情報と summaries.json・public-pages.json を組み合わせる構成。READMEによれば、GitHub ActionsとCopilot CLIで要約データを更新する。",
+        "purpose": "公開GitHubリポジトリを検索・分類・閲覧する静的な個人ポータル。",
+        "architecture": "GitHub Pages上の画面がGitHub APIから公開リポジトリを取得し、検索・分類・詳細表示を行う。Copilot解析結果と公開ページ情報はJSONファイルに保持し、ブラウザー側の補助クライアントがREADMEの暫定説明や詳細画面の表示を補う。GitHub Actionsによる要約更新もREADMEに記載されている。",
         "technologies": [
           "JavaScript",
-          "HTML",
-          "CSS",
           "GitHub REST API",
           "GitHub Pages",
           "GitHub Actions",
-          "Copilot CLI"
+          "Copilot CLI（README記載）"
         ],
         "algorithms": [
-          "キーワード規則によるリポジトリ分類",
-          "README Markdownの整形と短いプレビュー抽出",
-          "並列数を制限した取得キュー（最大6件）",
-          "MutationObserverによるDOM変更検知",
-          "日本語文体変換の文字列置換"
+          "キーワード規則を順に照合するリポジトリ分類（最初に一致した分類を採用）",
+          "README Markdownの正規表現ベースの除去・整形と短いプレビュー文の抽出",
+          "最大同時実行数を6に制限したREADME取得キュー",
+          "日本語説明文の語尾・表現変換"
         ],
         "hardware": [],
         "interfaces": [
-          "GitHub REST API",
-          "raw.githubusercontent.com上のREADME",
-          "summaries.json・public-pages.json形式のJSON",
-          "ブラウザーDOMとGitHub Pagesのリンク"
+          "ブラウザー上の検索・カテゴリ絞り込み・詳細表示UI",
+          "GitHub REST APIによる公開リポジトリ取得",
+          "data/summaries.jsonおよびdata/public-pages.json",
+          "GitHub Actionsによる要約更新"
         ],
         "reusable_components": [
           {
-            "name": "READMEプレビュー抽出",
-            "purpose": "Markdownのコード・画像・リンクなどを除去し、ノイズらしい先頭文を避けて短い説明を作る。リポジトリ名別キャッシュと最大6件の取得キューを備える。",
+            "name": "card-enricher.js: cleanMarkdown / shortPreview",
+            "purpose": "README Markdownからコード、画像、リンク等を除去し、カード表示向けの短い説明を抽出する。",
             "evidence": [
               "card-enricher.js"
             ]
           },
           {
-            "name": "公開ページURL検証",
-            "purpose": "URLを解析し、HTTP/HTTPS以外を除外してから詳細画面のリンクを表示する。",
+            "name": "card-enricher.js: README取得キュー",
+            "purpose": "README取得をキャッシュし、同時取得数を6に制限してカード説明を非同期に補完する。",
             "evidence": [
-              "public-pages-client.js"
+              "card-enricher.js"
             ]
           },
           {
-            "name": "spokenize",
-            "purpose": "日本語の技術説明を口語調へ変換する純粋関数として公開し、DOMがない環境でも呼び出せる。",
+            "name": "spoken-overview-client.js: spokenize",
+            "purpose": "日本語の技術説明文を口語調へ変換する純粋変換関数。ソースではCIから利用できるようグローバルにも公開している。",
             "evidence": [
               "spoken-overview-client.js"
             ]
           },
           {
-            "name": "キーワード分類・検索用テキスト生成",
-            "purpose": "リポジトリ名、説明、言語、トピック、要約情報を検索用文字列にまとめ、規則語との一致でカテゴリを割り当てる。",
+            "name": "public-pages-client.js: validEntry",
+            "purpose": "公開ページURLを解析し、HTTPまたはHTTPS以外のスキームを除外する。",
+            "evidence": [
+              "public-pages-client.js"
+            ]
+          },
+          {
+            "name": "app.js: categoryOf",
+            "purpose": "リポジトリ名・説明・言語・Topics・要約を規則ベースで簡易分類する。",
             "evidence": [
               "app.js"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋は一部であり、app.jsの全処理や各ワークフローの実装詳細は確認できない。",
-          "READMEによれば対象は所有者の公開リポジトリで、サイト側は公開APIの読み取りに限定される。",
-          "分類は提示コード上で固定キーワード規則に基づく。分類精度や網羅性の検証結果は不明。",
-          "ハードウェア関連の証拠は提示されていない。"
+          "READMEによれば対象は所有者の公開リポジトリで、サイト側は公開GitHub APIのみを読み、書き込み操作を行わない。",
+          "README取得はmain/masterとREADMEの一般的な大文字小文字表記に限った試行で、全ブランチ・全パスを探索する仕組みは確認できない。",
+          "分類はキーワード一致による簡易分類であり、複数領域の判定精度や誤分類率は提示資料から不明。",
+          "自動要約ワークフローおよび更新スクリプトの実装詳細は提示された抜粋に含まれず、README記載を超える動作は未確認。"
         ],
         "maturity": "ツール",
         "confidence": "medium",
@@ -418,17 +422,20 @@
           "README.md",
           "app.js",
           "card-enricher.js",
-          "public-pages-client.js",
           "spoken-overview-client.js",
+          "public-pages-client.js",
+          "keeper-closing-client.js",
           "scripts/update-summaries.mjs",
-          ".github/workflows/copilot-summaries.yml"
+          "scripts/update-public-pages.mjs",
+          ".github/workflows/copilot-summaries.yml",
+          "data/summaries.json"
         ]
       }
     },
     "temesotejam/2026_10_24": {
       "url": "https://github.com/temesotejam/2026_10_24",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T22:52:23Z",
+      "pushed_at": "2026-12-24T22:48:59Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -445,100 +452,92 @@
       ],
       "recent_commits": [
         {
+          "sha": "313ebd09",
+          "message": "Update automatic news feed"
+        },
+        {
+          "sha": "9e6f146a",
+          "message": "Update automatic news feed"
+        },
+        {
           "sha": "6226afb2",
-          "message": "Update automatic news feed"
-        },
-        {
-          "sha": "9d9e8a27",
-          "message": "Update automatic news feed"
-        },
-        {
-          "sha": "3acf027a",
           "message": "Update automatic news feed"
         }
       ],
       "archived": false,
-      "fingerprint": "cd3ad9498433e8a0e746e9321b7099cc1c8d33ec790248d6286285ac7c3467ca",
-      "analyzed_at": "2026-12-23T23:22:16.880Z",
+      "fingerprint": "ceea0c98b5737b85f6a46aa324c6b0d72b0dee6da1d83785b84ba9c7ddfbb2b3",
+      "analyzed_at": "2026-12-24T23:10:03.721Z",
       "profile": {
-        "purpose": "ニュース見出しや手入力した現実の出来事を題材に、迷宮探索ゲームを生成するブラウザー向け一人用ゲーム。",
-        "architecture": "ブラウザー側のJavaScriptがゲーム状態と画面表示を扱い、HTML・CSSが画面の土台を提供する構成。公開RSSからのニュース収集はGitHub Actionsで定期実行し、data/news.jsonを更新する。ゲーム本体の実装詳細は提示された抜粋だけでは一部確認できない。",
+        "purpose": "ニュース見出しを題材に迷宮を生成する、一人用のブラウザー探索ゲーム。ゲーム説明はREADME.mdに基づき、実装の確認範囲には制限がある。",
+        "architecture": "app.jsがCanvas描画用コンテキストを取得し、ゲーム状態とニュースデータを扱う。自動ニュースはdata/news.jsonからfetchし、DOMに表示する。HTML・CSS・GitHub Actionsのファイルも存在するが、その内容や連携の詳細は未確認。",
         "technologies": [
           "JavaScript",
           "HTML Canvas",
-          "CSS",
+          "DOM",
           "Fetch API",
           "localStorage",
-          "GitHub Actions",
-          "RSS"
+          "JSON"
         ],
         "algorithms": [
-          "マンハッタン距離によるグリッド上の距離計算",
-          "日付を使ったニュース項目の選択",
-          "タイトルのキーワードによるニュース除外（ヒューリスティック）",
-          "HTTP/HTTPS以外のURLを除く検証"
+          "dist関数によるマンハッタン距離",
+          "rand関数による整数乱数",
+          "日付とニュース件数を使った既定ニュース選択",
+          "見出しの正規表現フィルターとHTTP/HTTPS URL検証"
         ],
         "hardware": [],
         "interfaces": [
-          "ブラウザー画面（Canvas描画）",
-          "data/news.jsonのJSONデータ",
-          "公開RSSから取得するニュース見出し・日時・出典リンク",
-          "矢印キー・WASD・画面上の方向ボタン（README記載）"
+          "Canvasによるゲーム表示",
+          "data/news.jsonの取得",
+          "HTTP/HTTPSの記事リンク",
+          "localStorageのreality-dungeon-seed",
+          "README.md記載の矢印キー・WASD・画面方向ボタン"
         ],
         "reusable_components": [
           {
-            "name": "safeHttpUrl(value)",
-            "purpose": "URLを解析し、HTTPまたはHTTPSの場合だけ正規化済みURLを返す。その他や解析失敗時は空文字を返す。",
+            "name": "safeHttpUrl",
+            "purpose": "URLを解析し、HTTPまたはHTTPSのみを許可する。外部リンクや入力URLの検証に再利用できる。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "loadAutomaticNews()",
-            "purpose": "ニュースJSONを取得し、カテゴリ・タイトル・出典などを整形し、タイトルのキーワードとURLで項目を絞り込む。別アプリへ移す場合はニュース形式、分類、除外規則の調整が必要。",
+            "name": "loadAutomaticNews",
+            "purpose": "ニュースJSONを取得し、カテゴリ・見出し・配信元をフィルターし、表示用の項目に整形する。記事本文の事実確認は行わずfactVerifiedをfalseにする。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "esc(v)",
-            "purpose": "文字列中のHTML特殊文字をエスケープする。提示範囲では定義のみ確認でき、呼び出し箇所は確認できない。",
+            "name": "renderAutomaticNews",
+            "purpose": "ニュース項目をDOM要素として構築し、textContentで見出し等を表示する。ニュース一覧UIの実装例として再利用できる。",
             "evidence": [
               "app.js"
             ]
           },
           {
-            "name": "カテゴリテーマ定義",
-            "purpose": "community、climate、mobility、scienceのテーマ色・関連敵タイプ・表示文言をまとめて管理する。",
+            "name": "esc",
+            "purpose": "HTMLの特殊文字をエスケープする文字列処理関数。",
             "evidence": [
               "app.js"
-            ]
-          },
-          {
-            "name": "RSS収集と静的JSON更新の方式",
-            "purpose": "GitHub Actionsで公開RSSを取得し、ゲームが読むJSONを定期更新する。取得失敗時に前回データを維持する設計がREADMEに記載されている。",
-            "evidence": [
-              "README.md",
-              ".github/workflows/news.yml",
-              "data/news.json"
             ]
           }
         ],
         "constraints": [
-          "提示されたソース抜粋はapp.jsの一部のみで、迷宮生成・戦闘・ターン処理の実装詳細は確認できない。",
-          "見出しのキーワード除外は誤検出・見逃しがあり得る方式であり、記事本文の検証を示すものではない。",
-          "自動ニュース項目はfactVerifiedをfalseとして扱う実装が確認できる。",
-          "READMEでは記事本文を保持せず、見出し・日時・出典リンクのみ扱うとしている。"
+          "提示されたapp.js抜粋は一部のみで、ゲーム全体の実装や各関数の利用箇所は確認できない。",
+          "GitHub Actionsのワークフロー内容とRSS取得・保存処理は未確認。",
+          "ニュースの安全性は見出し等の文字列フィルターに依存し、本文の検証を行う実装は確認できない。",
+          "テストや実行結果の証拠は提示されていない。"
         ],
-        "maturity": "実験",
+        "maturity": "試作",
         "confidence": "medium",
         "evidence": [
-          "README.md",
           "app.js",
-          ".github/workflows/news.yml",
+          "README.md",
           "data/news.json",
+          ".github/workflows/news.yml",
           "index.html",
-          "styles.css"
+          "styles.css",
+          "scripts/fetch-news.mjs"
         ]
       }
     },
@@ -1137,7 +1136,7 @@
     "temesotejam/spike-rt-web-toolkit": {
       "url": "https://github.com/temesotejam/spike-rt-web-toolkit",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T07:55:41Z",
+      "pushed_at": "2026-12-24T12:00:35Z",
       "available_paths": [
         ".github",
         ".github/scripts",
@@ -1205,6 +1204,7 @@
         "apps/assignments/PID_Line_Tracer_V2_G_Field/PID_Line_Tracer_V2_G_Field.cfg",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/PID_Line_Tracer_V2_G_Field.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/README.md",
+        "apps/assignments/PID_Line_Tracer_V2_G_Field/feature_anchor_v8.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/project.json",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/route_branch_assist.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/route_corner_detector.h",
@@ -1222,12 +1222,17 @@
         "apps/assignments/PID_Line_Tracer_V2_G_Field/route_overlap_entry.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/route_partial_rejoin.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/route_temporal_observer.h",
+        "apps/assignments/PID_Line_Tracer_V2_G_Field/usb_export_transport.h",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/validation_20261217.json",
         "apps/assignments/PID_Line_Tracer_V2_G_Field/validation_straight_20261217.json",
+        "apps/assignments/PID_Line_Tracer_V2_G_Field/yaw_observer_v8.h",
         "apps/assignments/Post_Line_Trace_LR",
         "apps/assignments/Post_Line_Trace_LR/Post_Line_Trace_LR.c",
+        "apps/assignments/Post_Line_Trace_LR/Post_Line_Trace_LR.cfg",
+        "apps/assignments/Post_Line_Trace_LR/Post_Line_Trace_LR.h",
         "apps/assignments/Post_Line_Trace_LR/post_run_log.h",
         "apps/assignments/Post_Line_Trace_LR/project.json",
+        "apps/assignments/Post_Line_Trace_LR/usb_export_transport.h",
         "apps/assignments/README.md",
         "apps/assignments/SOUND_S3",
         "apps/assignments/SOUND_S3/SOUND_S3.c",
@@ -1332,122 +1337,122 @@
         "apps/pd_CS_S2/pd_CS_S2.cdl",
         "apps/pd_CS_S2/pd_CS_S2.cfg",
         "apps/pd_CS_S2/pd_CS_S2.h",
-        "apps/pd_CS_S2/project.json",
-        "apps/pd_DC_S1",
-        "apps/pd_DC_S1/DC_S1.h",
-        "apps/pd_DC_S1/pd_DC_S1.c",
-        "apps/pd_DC_S1/pd_DC_S1.cdl",
-        "apps/pd_DC_S1/pd_DC_S1.cfg",
-        "apps/pd_DC_S1/pd_DC_S1.h"
+        "apps/pd_CS_S2/project.json"
       ],
       "recent_commits": [
         {
-          "sha": "a28c6a39",
-          "message": "sim: add isolated spatial and ambient correction error analysis"
+          "sha": "401598e4",
+          "message": "Improve post-run USB CDC recovery and exact-row resume without changing driving control"
         },
         {
-          "sha": "e318caab",
-          "message": "revert: remove experimental simulation workflow from main"
+          "sha": "deb0f243",
+          "message": "Update field line tracer V10: stable edge tracking and post-run diagnostics"
         },
         {
-          "sha": "32a4f3b1",
-          "message": "ci: add standalone LED correction line-trace simulation"
+          "sha": "814b0d57",
+          "message": "Update separate L/R front and grid firmware to V9; retain USB export safeguards and document 80 mm mounting"
         }
       ],
       "archived": false,
-      "fingerprint": "4c1a20abd0125a687598d1586d3cb499eecc5c93e0b0fc8a4a5a58458440ddd0",
-      "analyzed_at": "2026-12-23T23:22:52.837Z",
+      "fingerprint": "c3f1d7cb2c97d3fde2b1c80639977505b324c4bdb1e23b80906feaac98592d30",
+      "analyzed_at": "2026-12-24T23:11:18.459Z",
       "profile": {
-        "purpose": "SPIKE-RTアプリをGitHub上で編集・ビルドし、ブラウザーからSPIKE Prime Hubへ書き込んでUSBシリアルログを確認するためのツールキット。READMEに記載された機能の一部は、提示されたソース抜粋だけでは実装を独立確認できない。",
-        "architecture": "READMEによれば、apps以下のアプリをGitHub Actionsでビルドし、GitHub Pagesから選択・配布する構成。ブラウザーのWebUSB/DFU書き込みとWeb Serialログ表示を組み合わせる。変更されたアプリだけを再ビルドし、未変更のファームウェアをキャッシュから再利用する仕組みも説明されている。",
+        "purpose": "SPIKE-RTアプリをブラウザーで編集・ビルド・Hubへ書き込み、USBシリアルログを確認するためのツールキット。複数の学習用アプリとライントレーサー実装も収録する。",
+        "architecture": "apps/以下のCアプリをGitHub Actionsでビルドし、成果物とカタログをGitHub Pagesへ公開する構成。ブラウザーからWebUSB/DFUでHubへ書き込み、Web Serialで実行ログを表示する。READMEによれば変更アプリだけの差分ビルドと成果物再利用にも対応する。",
         "technologies": [
           "C",
-          "Python（.github/scripts内のスクリプト名から確認）",
+          "Python（GitHub Actions補助スクリプト）",
           "SPIKE-RT v0.2.0",
           "GitHub Actions",
           "GitHub Pages",
           "WebUSB",
-          "DfuSe",
           "Web Serial",
-          "SHA-256"
+          "DfuSe / DFU",
+          "TECS構成ファイル（.cdl）"
         ],
         "algorithms": [
-          "左右カラーセンサーの反射光差を誤差にするPIDライントレース（抜粋ではkp=1.0、ki=0.1、kd=0.1、周期10ms）",
-          "フォースセンサーの押下・解放を各2サンプル連続で確認するデバウンス",
-          "アプリのソースと設定のSHA-256を使う差分ビルド・成果物再利用（README記載）"
+          "PIDライントレース制御（左右カラーセンサーの反射光差を制御）",
+          "フォースセンサー入力の連続サンプルによるデバウンス",
+          "差分ビルド用のSHA-256によるアプリ変更・成果物確認",
+          "経路観測・分岐・再捕捉などを示唆するモジュール名があるが、実装詳細は未確認"
         ],
         "hardware": [
           "LEGO SPIKE Prime Hub",
-          "ライントレーサー構成としてモーターA/E、カラーセンサーB/D、フォースセンサーC（PID_Line_Tracerのコメントとコードに記載）",
-          "タイヤ直径88mm、トレッド144mm（同ファイルのコメント記載）"
+          "モーター",
+          "カラーセンサー",
+          "フォースセンサー"
         ],
         "interfaces": [
-          "SPIKE-RTアプリのmain_task()エントリポイント（README記載）",
-          "SPIKE-RTのpup_motor、pup_color_sensor、pup_force_sensor API",
-          "WebUSBによるDFU書き込み。README記載のロードアドレスは0x08008000、ブートアドレスは0x08000000",
-          "Web Serialによる115200 bpsのシリアルログ表示（README記載）",
-          "アプリ単位のproject.jsonメタデータ（README記載）"
+          "GitHub Actionsワークフロー",
+          "GitHub Pages上のアプリ選択・ファームウェア書き込み画面",
+          "WebUSBによるDFU書き込み（README記載のload address 0x08008000、boot address 0x08000000）",
+          "Web Serialによる115200 bpsのログ表示",
+          "SPIKE-RTのmain_task()エントリポイント"
         ],
         "reusable_components": [
           {
-            "name": "PIDライントレースと安全な開始・停止制御",
-            "purpose": "反射光差を使うPID走行に、フォースセンサーによるデバウンス付き開始・停止とモーター初期化エラー時の停止処理を組み合わせている。別機体へ移す場合はポート割当、回転方向、センサー配置、制御パラメーターの調整が必要。",
+            "name": "アプリ単位の差分ビルドとファームウェア再利用",
+            "purpose": "アプリのソース・設定のSHA-256を使い、未変更の成果物を再利用し、キャッシュ欠落・破損時は再ビルドする仕組み。別の組み込みファームウェアCIへ応用可能。",
             "evidence": [
-              "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c"
-            ]
-          },
-          {
-            "name": "SPIKE-RTタスク宣言の雛形",
-            "purpose": "タスク優先度、スタックサイズ、タスク関数宣言をまとめるヘッダーの例。既存RTOSプロジェクトに流用する際はカーネル設定との整合が必要。",
-            "evidence": [
-              "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.h",
-              "apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.h"
-            ]
-          },
-          {
-            "name": "USB標準出力アダプター",
-            "purpose": "low_putcharからSPIKE-RTのUSB標準出力関数pbsys_usb_stdout_put_charへ1文字を渡す薄い接続層。対象環境に同じ出力関数があることの確認が必要。",
-            "evidence": [
-              "apps/assignments/PID_Line_Tracer_V2/usb_serial.c"
-            ]
-          },
-          {
-            "name": "経路追跡向け機能別ヘッダー群",
-            "purpose": "分岐支援、コーナー検出、方位融合、距離観測などを示す名前のヘッダーが存在する。具体的なAPIや動作は提示情報から確認できず、再利用前に内容の調査が必要。",
-            "evidence": [
-              "apps/assignments/PID_Line_Tracer_V2_G_Field/route_branch_assist.h",
-              "apps/assignments/PID_Line_Tracer_V2_G_Field/route_corner_detector.h",
-              "apps/assignments/PID_Line_Tracer_V2_G_Field/route_heading_fusion.h",
-              "apps/assignments/PID_Line_Tracer_V2_G_Field/route_distance_observer.h"
-            ]
-          },
-          {
-            "name": "差分ビルド・課題生成の自動化",
-            "purpose": "READMEはアプリ単位の成果物再利用と課題サンプル複製を説明し、ツリーには関連するビルド・課題作成スクリプトがある。スクリプト本文は提示されていないため、実装詳細は未確認。",
-            "evidence": [
+              "README.md",
               ".github/scripts/incremental-firmware.py",
-              ".github/scripts/create-assignment.py",
-              ".github/scripts/import-zipped-apps.py",
               ".github/workflows/build-and-deploy.yml"
+            ]
+          },
+          {
+            "name": "最小構成アプリの自動生成・ビルド方式",
+            "purpose": "READMEではapps/<app>/<app>.cを基本単位とし、任意のproject.jsonや設定ファイルで表示情報・TECS設定を上書きできると説明されている。教材用アプリ群の追加を簡略化する方式として再利用候補。",
+            "evidence": [
+              "README.md",
+              "apps/myapp/myapp.c",
+              "apps/myapp/project.json"
+            ]
+          },
+          {
+            "name": "課題アプリ生成フロー",
+            "purpose": "サンプルから課題用アプリを作るActionsフローと生成スクリプトが存在する。別の演習リポジトリでも課題の複製・ビルド導線に応用できるが、スクリプト内部の処理詳細は提示情報から未確認。",
+            "evidence": [
+              ".github/scripts/create-assignment.py",
+              ".github/scripts/test-create-assignment.py",
+              ".github/workflows/create-assignment.yml",
+              "apps/assignments/README.md"
+            ]
+          },
+          {
+            "name": "PIDライントレーサーの入力・駆動制御",
+            "purpose": "左右反射光差に対するPID制御、SPIKE-RTモーター初期化、センサー・モーター取得失敗時の停止処理、フォースセンサーによる開始・停止とデバウンスを含む。対象ポートやゲイン、周期は機体に合わせた調整が必要。",
+            "evidence": [
+              "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c",
+              "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.h"
+            ]
+          },
+          {
+            "name": "PID Line Tracer V2のタスク分割インターフェース",
+            "purpose": "制御周期ハンドラー、IMU周期ハンドラー、IMUサンプラータスクの宣言と優先度を持つ。リアルタイム制御のタスク構成を検討する際の参照候補だが、実装内容・タイミング保証は未確認。",
+            "evidence": [
+              "apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.h",
+              "apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.c"
             ]
           }
         ],
         "constraints": [
-          "ブラウザー側の実装ファイル本文が提示されていないため、WebUSB/Web Serialの実装詳細やエラー処理は独立確認できない。",
-          "PID_Line_Tracerの抜粋は一部であり、制御ループ全体や積分飽和対策などは確認できない。",
-          "READMEにある実機確認・動作保証の記述はREADME上の説明として扱い、この提示情報のみから再検証はできない。",
-          "PIDライントレーサーのポート割当、センサー位置、車体寸法は特定構成向けであり、他機体には調整が必要。",
-          "経路追跡ヘッダー群はファイル名以外の内容が提示されておらず、機能や成熟度は不明。"
+          "実機ターゲットはSPIKE Prime HubとSPIKE-RTを前提とし、モーター・センサーAPIやDFUアドレスへの依存がある。",
+          "PID制御のゲイン・周期・ポート割り当ては提示コード上の特定機体向けで、他機体への適用には再調整が必要。",
+          "READMEに記されたEnd-to-End確認は特定の参照コミットに関する説明であり、現在の全機能・各アプリの検証状況は提示情報だけでは確認できない。",
+          "差分ビルドのスクリプト本体やWebフロントエンドのソース内容は提示されていないため、内部実装・セキュリティ特性は未評価。",
+          "V2_G_Fieldの多くの経路モジュールはファイル名のみ確認でき、アルゴリズムや検証結果を判断できない。",
+          "Windows用WinUSBセットアップについて、READMEは未設定PCでの新規ドライバー割り当て経路が最終実機確認待ちと記載している。"
         ],
         "maturity": "ツール",
         "confidence": "medium",
         "evidence": [
           "README.md",
+          ".github/workflows/build-and-deploy.yml",
+          ".github/scripts/incremental-firmware.py",
           "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.c",
-          "apps/assignments/PID_Line_Tracer/PID_Line_Tracer.h",
           "apps/assignments/PID_Line_Tracer_V2/PID_Line_Tracer_V2.h",
           "apps/assignments/PID_Line_Tracer_V2/usb_serial.c",
-          ".github/workflows/build-and-deploy.yml"
+          "apps/assignments/PID_Line_Tracer_V2_G_Field/route_distance_observer.h"
         ]
       }
     },
@@ -12008,7 +12013,7 @@
     "temesotejam/layer-workbench": {
       "url": "https://github.com/temesotejam/layer-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T22:40:29Z",
+      "pushed_at": "2026-12-24T22:39:05Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -12213,103 +12218,105 @@
       ],
       "recent_commits": [
         {
-          "sha": "4e63eae2",
-          "message": "Probe Arachne overhang wall detection independently of Classic (#882)"
+          "sha": "d63d9daa",
+          "message": "Merge pull request #885 from temesotejam/lab/extra-overhang-arachne-20261224"
         },
         {
-          "sha": "7275f8c0",
-          "message": "Probe raw detect_overhang_wall role classification with repeat control (#881)"
+          "sha": "a4c9ce82",
+          "message": "Probe extra overhang perimeters independently with Arachne"
         },
         {
-          "sha": "acb32e26",
-          "message": "Audit exact pinned overhang tuple wire syntax without parity promotion (#880)"
+          "sha": "107eee74",
+          "message": "Probe extra overhang perimeter generation with one-sided shelf and detection controls (#884)"
         }
       ],
       "archived": false,
-      "fingerprint": "7a9a47c9908244f641c8299679db708b28d632493354dca72693a9ecaff0fea7",
-      "analyzed_at": "2026-12-23T23:22:39.800Z",
+      "fingerprint": "bd30c1e40a6bd15e57441939cf16f97a4daccb11fb7bc722ee25c56b302ad48e",
+      "analyzed_at": "2026-12-24T23:10:32.431Z",
       "profile": {
-        "purpose": "ブラウザーで3Dプリント準備を行う個人用ワークベンチ。OrcaSlicerのWebAssemblyエンジン候補と、3MF互換性・スライス結果の検証も扱う。",
-        "architecture": "app.jsのThree.jsベースのブラウザーUIと、カメラ・配置・履歴などの補助モジュール、3MF監査やエンジン検証用スクリプト群で構成。READMEではOrcaSlicer v2.5.0のheadless WASMエンジン候補のビルド・API適合・Nodeスモークテストを確認済みとしている一方、公開UIからエンジンを呼び出す機能は未接続と明記されている。",
+        "purpose": "ブラウザー上の3Dプリント準備環境と、OrcaSlicer由来のWebAssemblyエンジン候補を扱う個人用プロジェクト。3MF互換性やネイティブ出力との差を検査する監査ツール群も含む。",
+        "architecture": "Three.jsを使うブラウザーUIと、3MF解析・互換性検査用のPython/Node.jsスクリプトを分離。上流OrcaSlicer v2.5.0を使うWASM候補はビルド・API適合・Nodeスモークテスト済みだが、README上、公開UIからエンジンを呼び出す統合やブラウザー配備は未完了。",
         "technologies": [
           "JavaScript",
           "Python",
           "Three.js",
-          "WebAssembly",
-          "Emscripten",
+          "WebGL",
+          "WebAssembly/Emscripten",
           "OrcaSlicer v2.5.0",
+          "3MF Core",
+          "XML",
+          "ZIP",
           "GitHub Actions"
         ],
         "algorithms": [
-          "3MFのオブジェクト階層とコンポーネント参照をたどる配置・所有関係の監査",
-          "3MFのアフィン変換を合成したメッシュ配置とワールド境界の算出",
-          "投影されたモデル外形を使う配置空間探索（関数名と呼び出しを確認。実装詳細は未確認）"
+          "3MFのビルドアイテム・コンポーネント階層をたどるインスタンス展開と変換合成",
+          "3MFメッシュ頂点からのワールド座標AABB算出",
+          "3MFリソースの訪問回数に基づくインスタンス単位編集のcopy-on-write判定",
+          "3MF単位をミリメートルへ換算した診断用境界計算"
         ],
         "hardware": [],
         "interfaces": [
-          "ブラウザーUIでSTL・3MF・OBJファイルを選択",
-          "3MFのZIP/XML構造を読み取り、JSON監査結果を出力するPythonスクリプト",
-          "WebAssemblyエンジン候補のone-slicer-api適合確認"
+          "ブラウザーUIでのSTL/3MF/OBJファイル選択",
+          "Three.jsによる3Dビューポート、カメラ・変形操作",
+          "3MF ZIP/XMLを入力する監査スクリプト",
+          "候補WASMエンジンのone-slicer-api適合経路（README記載）"
         ],
         "reusable_components": [
           {
-            "name": "viewer transform history",
-            "purpose": "ビューアー変換の履歴を作成・記録し、Undo/Redo向け状態管理に利用する。",
-            "evidence": [
-              "app.js",
-              "scripts/prepare-viewer-transform-history.mjs"
-            ]
-          },
-          {
-            "name": "camera fit helpers",
-            "purpose": "ビュー方向、投影方式に応じたカメラのフィット計算を提供する。",
-            "evidence": [
-              "app.js",
-              "scripts/prepare-camera-fit.mjs"
-            ]
-          },
-          {
-            "name": "viewer space placement helpers",
-            "purpose": "モデルの投影外形や90度回転候補を使った配置空間探索・複数モデル配置に再利用できる。",
-            "evidence": [
-              "app.js",
-              "scripts/prepare-find-space.mjs"
-            ]
-          },
-          {
-            "name": "3MF scene audit",
-            "purpose": "モデル単位、ID、変換、頂点・三角形などを制限付きで読み取り、境界情報を監査する。",
+            "name": "3MFシーン監査関数群",
+            "purpose": "モデル単位、正のID、12要素変換、XML/メッシュ制限を検査し、3MFシーンを読み取り専用で監査する。",
             "evidence": [
               "scripts/audit_3mf_scene.py"
             ]
           },
           {
-            "name": "native 3MF edit ownership audit",
-            "purpose": "ビルド項目ごとのオブジェクト訪問回数を集計し、単一インスタンス編集にコピーオンライトが必要かを判定する。ファイルの編集自体は行わない。",
+            "name": "audit_edit_ownership",
+            "purpose": "ビルドアイテムからCoreオブジェクトの実訪問回数を数え、個別インスタンス編集にcopy-on-writeが必要かを判定する。ファイルの編集・書き換えは行わない。",
             "evidence": [
               "scripts/audit_native_3mf_edit_ownership.py"
+            ]
+          },
+          {
+            "name": "inspect_placements",
+            "purpose": "ネイティブ3MFの階層と変換をたどり、メッシュ配置・三角形数・ワールド境界を算出する読み取り専用検査。",
+            "evidence": [
+              "scripts/audit_native_3mf_instance_placement.py"
+            ]
+          },
+          {
+            "name": "ブラウザービューポートの配置・履歴・カメラ補助",
+            "purpose": "カメラフィット、3MFビルドアイテム取得、変形履歴、配置空間探索の各モジュールをUIから利用している。個別関数の実装詳細は提示抜粋だけでは確認できない。",
+            "evidence": [
+              "app.js",
+              "scripts/prepare-camera-fit.mjs",
+              "scripts/prepare-viewer-transform-history.mjs",
+              "scripts/prepare-find-space.mjs"
+            ]
+          },
+          {
+            "name": "adapt-orcawasm-v2.5.0.py",
+            "purpose": "使い捨ての上流チェックアウトを対象に、v2.5.0向けWASMビルド差分を適用し、想定アンカーがない場合は停止する。",
+            "evidence": [
+              "scripts/adapt-orcawasm-v2.5.0.py"
             ]
           }
         ],
         "constraints": [
-          "公開UIは現在プレゼンテーション用の段階で、モデル形状の読み込み・表示、プロファイル読み込み、WASM呼び出し、スライスは未実装とREADMEに記載。",
-          "WASMエンジン候補のテスト成功は、デスクトップとの完全な機能同等性やブラウザーへのデプロイ準備を示さない。",
-          "完全な3MF意味論ラウンドトリップとネイティブ対WASMのG-code同等性は未確認。",
-          "マルチスレッド候補はSharedArrayBufferとcross-origin isolationを必要とし、GitHub Pagesでの実際のブラウザー互換性は未検証。",
-          "提示された抜粋にない補助モジュールの内部実装や実測性能は確認できない。"
+          "公開UIは現状プレゼンテーション段階で、READMEによればモデル形状の解析・描画、プロファイル読込、WASM呼出し、スライスは未接続。",
+          "WASM候補の検証結果は試験したAPI経路に限られ、デスクトップ機能全体との互換性やブラウザー配備を保証しない。",
+          "SharedArrayBufferとcross-origin isolationが必要だが、GitHub Pagesでの実動作は未検証。",
+          "監査スクリプトは3MF Coreの限定的検査であり、OrcaSlicerの不透明なメタデータや完全なプロジェクト往復互換性を保証しない。",
+          "提示されたソース抜粋は一部のみのため、列挙した全機能の実装状態までは確認できない。"
         ],
-        "maturity": "実験",
-        "confidence": "medium",
+        "maturity": "試作",
+        "confidence": "low",
         "evidence": [
           "README.md",
           "app.js",
           "scripts/adapt-orcawasm-v2.5.0.py",
           "scripts/audit_3mf_scene.py",
           "scripts/audit_native_3mf_edit_ownership.py",
-          "scripts/audit_native_3mf_instance_placement.py",
-          "scripts/prepare-camera-fit.mjs",
-          "scripts/prepare-find-space.mjs",
-          "scripts/prepare-viewer-transform-history.mjs"
+          "scripts/audit_native_3mf_instance_placement.py"
         ]
       }
     },
@@ -12536,7 +12543,7 @@
     "temesotejam/pcb-workbench": {
       "url": "https://github.com/temesotejam/pcb-workbench",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T22:45:33Z",
+      "pushed_at": "2026-12-24T22:44:28Z",
       "available_paths": [
         ".dockerignore",
         ".github",
@@ -12563,6 +12570,7 @@
         "docs/BROWSER-COMMON-CORRECTED-TABLES.md",
         "docs/BROWSER-COMMON-DNP-REVIEW.md",
         "docs/BROWSER-COMMON-DNP-SELECTION.md",
+        "docs/BROWSER-SINGLE-MOUNT-FOUR-LAYER-ZONE-DOWNLOAD.md",
         "docs/COMMON-ARTWORK-ASSEMBLY-CORRECTIONS.md",
         "docs/COMMON-ARTWORK-ATOMIC-HISTORY.md",
         "docs/COMMON-ARTWORK-CLEARANCE-FEEDBACK.md",
@@ -12657,6 +12665,7 @@
         "library/numbered-chip.js",
         "library/parts.tsx",
         "library/reviewed-part-import.js",
+        "library/zone-review-manifest.js",
         "package.json",
         "projects",
         "projects/demo",
@@ -12736,108 +12745,104 @@
         "scripts/independent_assembly_candidate.py",
         "scripts/inner_copper_audit.py",
         "scripts/install-kicad10.sh",
-        "scripts/land-pattern-audit.mjs",
-        "scripts/manual-route-export.js",
         "site/assembly-evidence-model.js",
         "site/project-model.js"
       ],
       "recent_commits": [
         {
-          "sha": "ddff1751",
-          "message": "Discover hosted manufacturing capabilities in the common four-layer editor (#505)"
+          "sha": "f5c4504f",
+          "message": "Expose audited single-mount zoned silk anchor archive via hosted API (#525)"
         },
         {
-          "sha": "3198fff8",
-          "message": "Unify hosted manufacturing dispatch and expose read-only capabilities (#504)"
+          "sha": "3945b450",
+          "message": "Add independent single-mount zoned silk anchor review CLI (#524)"
         },
         {
-          "sha": "10f2c11e",
-          "message": "Edit single-mount four-layer correction evidence and download verified CSV preview in browser (#503)"
+          "sha": "eacf8a77",
+          "message": "Download independently audited single-mount zoned silk plots from browser (#523)"
         }
       ],
       "archived": false,
-      "fingerprint": "3b9d2f9eb0a576079a7a1c2a4bf3200c970856c1b99cc988a33e559fa0b9f929",
-      "analyzed_at": "2026-12-23T23:22:27.868Z",
+      "fingerprint": "b4752658890c682156e5b14b0ac424b1721ced6574cdf1c888e60183ff1cf576",
+      "analyzed_at": "2026-12-24T23:10:17.308Z",
       "profile": {
-        "purpose": "ブラウザー中心のPCB設計・製造レビュー用ワークスペース。EasyEDA Pro連携と、JSON設計からKiCad候補を作る開発中の経路を含みます。",
-        "architecture": "ブラウザーの設計・レビュー機能、Node/Bunの変換処理、Python/KiCadによる独立検証、EasyEDA Pro用ローカルブリッジから構成されます。Docker Composeによる明示的なホスト運用構成もあります。製造承認ではなくレビュー用途が中心です。",
+        "purpose": "ブラウザー中心のPCB設計・製造レビュー用ワークスペース。EasyEDA Pro連携とJLCPCB向けの確認用出力を含むが、READMEではレビュー専用・開発中とされている。",
+        "architecture": "ブラウザーの設計モデルをJSONで保存し、別のNode/Bunビルド経路からKiCad候補とレビューを生成する構成。ライブラリに部品カタログやネイティブ形式処理があり、Pythonスクリプト群が製造チェックを担う。README記載の機能説明に基づく。",
         "technologies": [
           "JavaScript",
           "TypeScript",
           "Python",
           "Bun",
-          "Node.js",
+          "ブラウザー",
           "KiCad 10",
           "EasyEDA Pro",
-          "Circuit JSON",
           "Docker Compose",
-          "Caddy"
+          "Caddy",
+          "GitHub Actions"
         ],
         "algorithms": [
-          "論理ネット・ピン割当の検証",
-          "手動配線の幾何・ネット・レイヤー照合",
-          "パッド中心座標の照合",
-          "差分ネット間クリアランスの限定的スキャン"
+          "入力テンプレートの厳密なスキーマ・範囲検証",
+          "SHA-256参照値によるレビュー入力と計算結果の結合検証",
+          "部品・ピン・ネットの一意性検証",
+          "取り込んだパッド座標と配置モデルの整合性検査"
         ],
-        "hardware": [
-          "PCB設計データ",
-          "NUCLEOは例示用途として記載。実機検証の証拠は提示情報にありません"
-        ],
+        "hardware": [],
         "interfaces": [
           "ブラウザー設計エディター",
-          "schema-v1 JSONの保存・読込",
-          "Circuit JSON/KiCad変換・検証",
-          "Excellonドリル出力の監査",
-          "EasyEDA Proローカルブリッジ",
-          "JLCPCB向けレビュー用出力"
+          "schema-v1 JSONプロジェクト",
+          "EasyEDA Proローカルブリッジ（README記載）",
+          "KiCad候補・製造レビュー経路"
         ],
         "reusable_components": [
           {
-            "name": "プロジェクトモデル検証（validateProject、validateDetachedSideProject）",
-            "purpose": "登録部品、参照名、ピンとネット、基板寸法、許可されたレイヤー構成などを検証します。通常の編集経路と4層の切り離しレビュー経路を分けています。",
+            "name": "validateTemplate / editTemplate / prefillTemplate",
+            "purpose": "実装補正テンプレートの厳密な検証、許可された補正値の編集、整合性確認済みカタログからの補完を行う。",
+            "evidence": [
+              "site/assembly-evidence-model.js"
+            ]
+          },
+          {
+            "name": "validateHostedCorrection",
+            "purpose": "ホスト側の再計算結果を要求ハッシュ、入力、アンカー、監査フラグと照合する。製造承認ではなくレビュー用途に限定される。",
+            "evidence": [
+              "site/assembly-evidence-model.js"
+            ]
+          },
+          {
+            "name": "validateDetachedSideProject",
+            "purpose": "4層基板の分離レビュー用プロジェクトを、通常のトップ層編集・出力経路と分けて検証する。",
             "evidence": [
               "site/project-model.js"
             ]
           },
           {
-            "name": "実装補正証拠モデル（validateTemplate、editTemplate、prefillTemplate）",
-            "purpose": "ハッシュで結び付けたレビュー入力テンプレートの検証、識別情報を変えない補正編集、条件付きカタログ補完を提供します。",
+            "name": "designPartSpec / canDraftRoute",
+            "purpose": "部品種別に応じた参照符号・論理ピン定義と、ドラフト配線可能性の判定を提供する。",
             "evidence": [
-              "site/assembly-evidence-model.js"
+              "site/project-model.js"
             ]
           },
           {
-            "name": "ホスト側補正結果の再検証（validateHostedCorrection）",
-            "purpose": "新規計算結果を要求ハッシュ、レビュー証拠、配置・部品情報、監査フラグと照合し、レビュー用途として整合性を確認します。",
+            "name": "部品識別・パッド整合性テスト",
+            "purpose": "登録済みLCSC部品の識別、重複やサプライヤー番号不一致の拒否、取り込みパッド位置の照合をテストする。",
             "evidence": [
-              "site/assembly-evidence-model.js"
-            ]
-          },
-          {
-            "name": "独立JSON設計からのレビュー候補生成",
-            "purpose": "ブラウザーで保存した論理JSONをNode/Bunのビルド経路に渡し、候補を生成して独立検証する方式。物理配線や製造承認を復元するものではありません。",
-            "evidence": [
-              "README.md",
-              "scripts/build.tsx",
-              "scripts/fabricate.py"
+              "library/catalog.test.ts"
             ]
           }
         ],
         "constraints": [
-          "README記載の機能の多くは開発候補またはレビュー専用で、製造承認ではありません。",
-          "手動配線のクリアランス走査は限定的で、パッド・穴・基板ルールや接続性を認証しません。",
-          "独立JSON変換では元の配置や銅箔を復元しない経路があり、部品フットプリント取得にはネットワークが必要です。",
-          "実機製造・運用の実績や測定結果は提示情報から確認できません。"
+          "README上の機能はレビュー専用または開発中で、製造承認を意味しない。",
+          "分離した4層レビューは通常の編集・出力検証とは別経路。",
+          "提示された抜粋だけでは、全モジュールの実装範囲や実運用状況は確認できない。"
         ],
-        "maturity": "試作",
+        "maturity": "ツール",
         "confidence": "medium",
         "evidence": [
           "README.md",
-          "site/project-model.js",
           "site/assembly-evidence-model.js",
-          "compose.yaml",
-          "scripts/build.tsx",
-          "scripts/fabricate.py"
+          "site/project-model.js",
+          "library/catalog.test.ts",
+          "compose.yaml"
         ]
       }
     },
@@ -13778,7 +13783,7 @@
     "temesotejam/atoms3r-cam-state-estimation": {
       "url": "https://github.com/temesotejam/atoms3r-cam-state-estimation",
       "default_branch": "main",
-      "pushed_at": "2026-12-23T23:17:44Z",
+      "pushed_at": "2026-12-24T22:17:16Z",
       "available_paths": [
         ".github",
         ".github/workflows",
@@ -13794,11 +13799,22 @@
         "include/camera_pair_gate.hpp",
         "include/clone_atomic_propagation.hpp",
         "include/clone_block_propagation.hpp",
+        "include/clone_exact_worker.hpp",
+        "include/clone_gauge_projection.hpp",
+        "include/clone_innovation_axes.hpp",
+        "include/clone_innovation_lag.hpp",
+        "include/clone_innovation_monitor.hpp",
         "include/clone_joseph_update.hpp",
         "include/clone_lifecycle.hpp",
+        "include/clone_owner_freertos_queue.hpp",
+        "include/clone_owner_mailbox.hpp",
+        "include/clone_owner_transaction.hpp",
+        "include/clone_owner_transport.hpp",
         "include/clone_physical_noise.hpp",
+        "include/clone_pose_projection.hpp",
         "include/clone_visual_commit.hpp",
         "include/clone_visual_jacobian.hpp",
+        "include/clone_worker_pump.hpp",
         "include/continuous_pose_history.hpp",
         "include/control_probe_window.hpp",
         "include/cpu_probe_schedule.hpp",
@@ -13905,6 +13921,29 @@
         "research/078_clone_3d_gauge_transport.md",
         "research/079_clone_gauge_projection.md",
         "research/080_clone_gauge_fp32_projection.md",
+        "research/081_clone_observable_nees.md",
+        "research/082_shared_frame_noise.md",
+        "research/083_clone_gauge_projection_cpp.md",
+        "research/084_clone_gauge_sequence_cpp.md",
+        "research/085_innovation_lag_diagnostic.md",
+        "research/086_innovation_lag_cpp.md",
+        "research/087_innovation_physical_axes.md",
+        "research/088_joseph_innovation_snapshot.md",
+        "research/089_innovation_axes_cpp.md",
+        "research/090_innovation_pipeline_cpp.md",
+        "research/091_clone_pair_diagnostic_api.md",
+        "research/092_clone_innovation_monitor.md",
+        "research/093_clone_owner_lag_schedule.md",
+        "research/094_owner_timing_diagnostic.md",
+        "research/095_clone_owner_transport.md",
+        "research/096_clone_owner_static_mailbox.md",
+        "research/097_clone_owner_transaction.md",
+        "research/098_clone_pose_projection.md",
+        "research/099_clone_pose_projection_ci_repair.md",
+        "research/100_exact_camera_frame_lease.md",
+        "research/101_clone_exact_worker.md",
+        "research/102_clone_worker_pump.md",
+        "research/103_clone_gyro_bracket.md",
         "research/README.md",
         "src",
         "src/camera_diagnostic.cpp",
@@ -13912,6 +13951,7 @@
         "src/cpu_probe.cpp",
         "src/diagnostic_log.cpp",
         "src/main.cpp",
+        "src/owner_queue_smoke.cpp",
         "tests",
         "tests/async_imu_host.cpp",
         "tests/camera_consumer_schedule_model.js",
@@ -13919,117 +13959,88 @@
         "tests/camera_pair_gate_host.cpp",
         "tests/clone_3d_gauge_host.cpp",
         "tests/clone_3d_gauge_transport.js",
+        "tests/clone_3d_projected_gauge_host.cpp",
         "tests/clone_atomic_propagation_host.cpp",
         "tests/clone_atomic_propagation_model.js",
         "tests/clone_block_propagation_host.cpp",
         "tests/clone_block_propagation_model.js",
         "tests/clone_delayed_planar_reference.py",
         "tests/clone_delayed_sequence_host.cpp",
+        "tests/clone_exact_worker_host.cpp",
         "tests/clone_gauge_fp32_projection.js",
         "tests/clone_gauge_projection.js",
+        "tests/clone_gauge_projection_host.cpp",
+        "tests/clone_gyro_bracket_model.js",
+        "tests/clone_innovation_axes.js",
+        "tests/clone_innovation_axes_host.cpp",
+        "tests/clone_innovation_lag.js",
+        "tests/clone_innovation_lag_host.cpp",
+        "tests/clone_innovation_pipeline_host.cpp",
         "tests/clone_joseph_reset_model.js",
         "tests/clone_joseph_update_host.cpp",
         "tests/clone_lifecycle_host.cpp",
         "tests/clone_lifecycle_model.js",
-        "tests/clone_physical_noise_host.cpp",
-        "tests/clone_physical_noise_model.js",
-        "tests/clone_visual_commit_host.cpp",
-        "tests/clone_visual_jacobian_host.cpp",
-        "tests/continuous_history_model.js",
-        "tests/continuous_pose_history_host.cpp",
-        "tests/control_probe_notification_model.js",
-        "tests/control_probe_window_host.cpp",
-        "tests/cpu_probe_schedule_host.cpp",
-        "tests/diagnostic_clock_host.cpp",
-        "tests/diagnostic_log_record_host.cpp",
-        "tests/diagnostic_window_bounds.js",
-        "tests/frame_reference_deadline_model.js",
-        "tests/frame_reference_gate_host.cpp",
-        "tests/grid_feature_selection_model.js",
-        "tests/grid_feature_selector_host.cpp",
-        "tests/image_probe_host.cpp",
-        "tests/imu_mask_phase.js",
-        "tests/imu_multirate_reference.js",
-        "tests/locked_camera_pool_host.cpp",
-        "tests/nano_lm_cache_audit.js",
-        "tests/parallel_log_analysis.js",
-        "tests/patch_halo_budget_model.js",
-        "tests/patch_halo_tracker_host.cpp",
-        "tests/patch_metric_budget.js",
-        "tests/periodic_deadline_model.js",
-        "tests/pose_history_writer_host.cpp",
-        "tests/relative_clone_jacobian_model.js",
-        "tests/relative_rotation_fusion_model.js",
-        "tests/rest_window_host.cpp",
-        "tests/robust_rotation_residual_model.js",
-        "tests/rotation_depth_projection_model.js",
-        "tests/rotation_map_nonlinear_host.cpp",
-        "tests/rotation_map_observation_host.cpp",
-        "tests/rotation_nuisance_model.js",
-        "tests/rotation_prediction_host.cpp",
-        "tests/rotation_prediction_model.py",
-        "tests/rotation_prior_gate_model.js",
-        "tests/rotation_robust_map_host.cpp",
-        "tests/rotation_robust_prior_model.js",
-        "tests/rotation_spatial_residual_model.js",
-        "tests/rotation_temporal_rate_model.js",
-        "tests/shared_camera_pool_host.cpp",
-        "tests/shared_camera_pool_model.js",
-        "tests/shared_grid_consumer_host.cpp",
-        "tests/shared_patch_consumer_host.cpp",
-        "tests/sparse_sad_host.cpp",
-        "tests/tilt_host.cpp",
-        "tests/timed_visual_candidate_host.cpp"
+        "tests/clone_observable_nees.js",
+        "tests/clone_owner_lag_schedule.js",
+        "tests/clone_owner_mailbox_host.cpp",
+        "tests/clone_owner_transaction_host.cpp",
+        "tests/clone_owner_transport_host.cpp"
       ],
       "recent_commits": [
         {
-          "sha": "5d8b16d9",
-          "message": "docs: index FP32 gauge projection experiment and next tasks"
+          "sha": "a532eab5",
+          "message": "Index camera-time gyro bracket research"
         },
         {
-          "sha": "0ca1ad3f",
-          "message": "research: document FP32 gauge projection stability and rank rejection"
+          "sha": "511b962a",
+          "message": "Record gyro bracket model and resource bounds"
         },
         {
-          "sha": "17d7dd38",
-          "message": "test: compare FP32 gauge projection QR and Gram solve"
+          "sha": "7b80f363",
+          "message": "Model bounded gyro bracket and exact camera-time split"
         }
       ],
       "archived": false,
-      "fingerprint": "723f1aa13a12edaa280157fe5cb1760e42c33a020d903061f52b06dca73f7f72",
-      "analyzed_at": "2026-12-23T23:21:58.646Z",
+      "fingerprint": "21fdfe67f8cfed7851277f00c47b409b3a8f552dad55aa2b4491bd7e638008c9",
+      "analyzed_at": "2026-12-24T23:10:45.886Z",
       "profile": {
-        "purpose": "AtomS3R-CAM単体で、他アプリケーションの計算資源を残しながら姿勢推定を行うことを目指す実験的プロジェクト。位置推定と小型NNは発展・比較対象。",
-        "architecture": "C++ヘッダーに推定・カメラ処理・診断の部品を分け、src/のESP32-S3ファームウェアから利用。ホスト側のC++・モデルテストとファームウェアCIを備える。提示資料では非同期IMU姿勢推定と診断機能を確認できる一方、視覚慣性融合の実機統合は未確認。",
+        "purpose": "AtomS3R-CAM単体で、他アプリケーションの計算資源を残しながら姿勢推定を行うための試作。位置推定は発展目標。",
+        "architecture": "C++のヘッダーモジュールを中心に、IMU姿勢推定、カメラ関連処理、診断用ファームウェアを分離。ホスト回帰テストとESP32-S3向けビルドを備える。READMEでは視覚慣性融合や実画像追跡、実機ベンチマークは未確認・未実施とされている。",
         "technologies": [
           "C++",
           "ESP32-S3",
-          "Arduino / M5Unified",
           "FreeRTOS",
-          "ESP timer",
-          "PlatformIO設定あり"
+          "M5Unified",
+          "ホスト回帰テスト"
         ],
         "algorithms": [
-          "重力方向からの初期姿勢計算。yawは決定しない",
-          "ジャイロ積分と加速度による補正を使うTilt姿勢推定",
-          "既知の静止区間の平均・標本分散計算",
-          "絶対時刻グリッドを使った診断ジョブの期限・欠落計測"
+          "加速度重力ベクトルからの初期姿勢推定（ヨー角は未確定）",
+          "ジャイロのゼロ次ホールドによる非同期姿勢予測",
+          "オンライン平均・標本分散の逐次計算",
+          "絶対時刻グリッドを使う診断負荷スケジューリング"
         ],
         "hardware": [
           "M5Stack AtomS3R-CAM",
-          "ESP32-S3",
-          "IMU",
-          "カメラ、PSRAM（共有プール関連の実装・調査資料あり）"
+          "内蔵IMU",
+          "カメラ（カメラ関連機能の実機統合・性能は未確認）"
         ],
         "interfaces": [
-          "C++ヘッダーのクラス・関数インターフェース",
-          "シリアル操作: bで基準姿勢モード、cで静止校正、任意構成ではpで診断プローブ開始",
-          "構造化診断ログ"
+          "ase::AsyncTiltのreset、gyro、accel、fresh、snapshot API",
+          "AsyncPoseStateによる姿勢・時刻の値コピー",
+          "ase::ControlProbeWindowのclaim、complete、close API",
+          "シリアルコマンドによる診断モード操作"
         ],
         "reusable_components": [
           {
-            "name": "AsyncTilt / gravity_initial / RestMean",
-            "purpose": "非同期到着するIMUデータを単一オーナーで処理する姿勢推定器、重力による初期姿勢化、静止区間の平均・分散計算。時刻順序やジャイロ鮮度を検査し、値コピーの状態スナップショットを提供する。",
+            "name": "AsyncTilt",
+            "purpose": "時刻付きのジャイロ・加速度イベントを処理する非同期傾斜姿勢推定器。遅延イベントを拒否し、ジャイロ鮮度を検査した姿勢スナップショットを提供する。",
+            "evidence": [
+              "include/async_imu.hpp"
+            ]
+          },
+          {
+            "name": "gravity_initialとRestMean",
+            "purpose": "妥当な重力観測からヨー不定の初期クォータニオンを求め、静止区間のベクトル平均と標本分散を逐次計算する。",
             "evidence": [
               "include/async_imu.hpp",
               "tests/async_imu_host.cpp"
@@ -14037,38 +14048,21 @@
           },
           {
             "name": "ControlProbeWindow",
-            "purpose": "絶対リリース時刻を基準に診断ジョブを割り当て、完了・期限超過・スキップを数える独立したスケジュール部品。",
+            "purpose": "絶対時刻の周期グリッドで診断ジョブを割り当て、完了・欠落・スキップを集計する。特定周期の負荷測定やスケジュール検証に転用できる。",
             "evidence": [
               "include/control_probe_window.hpp",
               "src/control_probe.cpp"
             ]
-          },
-          {
-            "name": "姿勢履歴とカメラ・姿勢ペア診断",
-            "purpose": "構成時に姿勢履歴から時刻付きペアを取得し、補間可能性を確認する診断経路。視覚補正や実カメラ画像による推定まで実装済みとは確認できない。",
-            "evidence": [
-              "include/esp_pose_history.hpp",
-              "src/main.cpp",
-              "research/027_camera_pose_pair_diagnostic.md"
-            ]
-          },
-          {
-            "name": "疎なSAD追跡・パッチ処理部品",
-            "purpose": "画像パッチ追跡や特徴選択に関連する再利用候補。個々のアルゴリズム詳細と実機性能は提示された抜粋だけでは確認できない。",
-            "evidence": [
-              "include/sparse_sad.hpp",
-              "include/patch_halo_tracker.hpp",
-              "include/grid_feature_selector.hpp",
-              "tests/sparse_sad_host.cpp"
-            ]
           }
         ],
         "constraints": [
-          "重力初期化では絶対yawは不明。静止判定は呼び出し側が既知の静止区間を与える前提で、実装内の検査だけでは静止を証明しない。",
-          "提示READMEによれば、実画像追跡、実機ベンチマーク、視覚慣性融合、新規射影CI、学習済みモデルは未確認または未実施。目標値は実測値ではない。",
-          "カメラ、回転マップ、クローン状態推定関連の多数のヘッダーはファイル一覧で存在を確認できるが、抜粋がないため内部仕様・精度・統合度は判断できない。"
+          "静止区間であることは呼び出し側が保証する必要があり、RestMean自身では静止を判定しない。",
+          "非同期姿勢推定の鮮度上限はコード上20 ms。",
+          "制御プローブは診断用合成負荷で、ハードリアルタイム保証ではない。",
+          "READMEによると視覚慣性融合、実画像追跡、実機ベンチマーク、学習済みモデルは未確認・未実施。",
+          "ファイル一覧にあるカメラ・クローン推定関連モジュールの詳細な実装は、提示された抜粋だけでは確認できない。"
         ],
-        "maturity": "実験",
+        "maturity": "試作",
         "confidence": "medium",
         "evidence": [
           "README.md",
@@ -14076,8 +14070,7 @@
           "include/control_probe_window.hpp",
           "src/control_probe.cpp",
           "src/main.cpp",
-          "tests/async_imu_host.cpp",
-          "research/README.md"
+          "tests/async_imu_host.cpp"
         ]
       }
     }
