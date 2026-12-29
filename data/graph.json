@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T22:38:04.638Z",
+  "generated_at": "2026-12-29T02:05:28.173Z",
   "owner": "temesotejam",
   "stats": {
     "repository_count": 124,
-    "node_count": 237,
-    "edge_count": 1290,
-    "related_repository_pairs": 292
+    "node_count": 239,
+    "edge_count": 1292,
+    "related_repository_pairs": 289
   },
   "nodes": [
     {
@@ -18,18 +18,18 @@
       "degree": 124
     },
     {
-      "id": "repository:github-tavern",
+      "id": "repository:2026_10_24",
       "type": "repository",
-      "label": "github-tavern",
-      "repo": "temesotejam/github-tavern",
-      "url": "https://github.com/temesotejam/github-tavern",
+      "label": "2026_10_24",
+      "repo": "temesotejam/2026_10_24",
+      "url": "https://github.com/temesotejam/2026_10_24",
       "description": "",
-      "purpose": "公開GitHubリポジトリを取得・検索し、分類や要約を通じて閲覧できる静的ポータル。",
+      "purpose": "ニュース見出しや入力した現象を迷宮に反映する、一人用の探索ゲーム。",
       "language": "JavaScript",
       "confidence": "medium",
       "archived": false,
-      "pushed_at": "2026-12-27T22:29:10Z",
-      "degree": 28
+      "pushed_at": "2026-12-29T01:48:53Z",
+      "degree": 22
     },
     {
       "id": "technology:javascript",
@@ -39,6 +39,20 @@
       "degree": 23
     },
     {
+      "id": "technology:html%20canvas",
+      "type": "technology",
+      "label": "HTML Canvas",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
+      "id": "technology:localstorage",
+      "type": "technology",
+      "label": "localStorage",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
       "id": "technology:fetch%20api",
       "type": "technology",
       "label": "Fetch API",
@@ -46,11 +60,11 @@
       "degree": 2
     },
     {
-      "id": "technology:github%20pages",
+      "id": "technology:json",
       "type": "technology",
-      "label": "GitHub Pages",
+      "label": "JSON",
       "repoCount": 1,
-      "degree": 19
+      "degree": 4
     },
     {
       "id": "technology:github%20actions",
@@ -58,13 +72,6 @@
       "label": "GitHub Actions",
       "repoCount": 1,
       "degree": 25
-    },
-    {
-      "id": "technology:json",
-      "type": "technology",
-      "label": "JSON",
-      "repoCount": 1,
-      "degree": 5
     },
     {
       "id": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
@@ -78,42 +85,7 @@
       "type": "theme",
       "label": "データ解析・計測",
       "repoCount": 1,
-      "degree": 55
-    },
-    {
-      "id": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "type": "theme",
-      "label": "AI・機械学習",
-      "repoCount": 1,
-      "degree": 3
-    },
-    {
-      "id": "language:javascript",
-      "type": "language",
-      "label": "JavaScript",
-      "repoCount": 1,
-      "degree": 22
-    },
-    {
-      "id": "repository:2026_10_24",
-      "type": "repository",
-      "label": "2026_10_24",
-      "repo": "temesotejam/2026_10_24",
-      "url": "https://github.com/temesotejam/2026_10_24",
-      "description": "",
-      "purpose": "公開ニュースやユーザー入力をゲーム内のテーマ・敵・記事地点に取り込み、ブラウザーで遊ぶ一人用探索ゲーム。具体的なゲーム全体の実装は提示された抜粋だけでは確認できません。",
-      "language": "JavaScript",
-      "confidence": "medium",
-      "archived": false,
-      "pushed_at": "2026-12-27T22:10:58Z",
-      "degree": 13
-    },
-    {
-      "id": "technology:html%20canvas",
-      "type": "technology",
-      "label": "HTML Canvas",
-      "repoCount": 1,
-      "degree": 2
+      "degree": 54
     },
     {
       "id": "theme:%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96",
@@ -123,18 +95,88 @@
       "degree": 6
     },
     {
+      "id": "language:javascript",
+      "type": "language",
+      "label": "JavaScript",
+      "repoCount": 1,
+      "degree": 22
+    },
+    {
+      "id": "repository:layer-workbench",
+      "type": "repository",
+      "label": "layer-workbench",
+      "repo": "temesotejam/layer-workbench",
+      "url": "https://github.com/temesotejam/layer-workbench",
+      "description": "",
+      "purpose": "ブラウザー上で3Dプリント準備を行う個人用ワークベンチ。OrcaSlicerの挙動・設定・出力との互換性を目指し、3MFの解析やWASMエンジン候補の検証も行う。",
+      "language": "JavaScript",
+      "confidence": "medium",
+      "archived": false,
+      "pushed_at": "2026-12-29T01:39:35Z",
+      "degree": 15
+    },
+    {
+      "id": "technology:python",
+      "type": "technology",
+      "label": "Python",
+      "repoCount": 1,
+      "degree": 10
+    },
+    {
+      "id": "technology:three.js",
+      "type": "technology",
+      "label": "Three.js",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
+      "id": "technology:webassembly",
+      "type": "technology",
+      "label": "WebAssembly",
+      "repoCount": 1,
+      "degree": 2
+    },
+    {
+      "id": "repository:pcb-workbench",
+      "type": "repository",
+      "label": "pcb-workbench",
+      "repo": "temesotejam/pcb-workbench",
+      "url": "https://github.com/temesotejam/pcb-workbench",
+      "description": "",
+      "purpose": "ブラウザー中心にPCB設計と製造レビューを行うワークベンチ。READMEではJLCPCB向けのレビュー専用ツールとして説明され、EasyEDA Pro連携や独立JSON変換も記載されています。",
+      "language": "JavaScript",
+      "confidence": "medium",
+      "archived": false,
+      "pushed_at": "2026-12-29T01:39:21Z",
+      "degree": 15
+    },
+    {
+      "id": "technology:typescript",
+      "type": "technology",
+      "label": "TypeScript",
+      "repoCount": 1,
+      "degree": 3
+    },
+    {
+      "id": "theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
+      "type": "theme",
+      "label": "電子回路・モーター",
+      "repoCount": 1,
+      "degree": 8
+    },
+    {
       "id": "repository:atoms3r-cam-state-estimation",
       "type": "repository",
       "label": "atoms3r-cam-state-estimation",
       "repo": "temesotejam/atoms3r-cam-state-estimation",
       "url": "https://github.com/temesotejam/atoms3r-cam-state-estimation",
       "description": "",
-      "purpose": "AtomS3R-CAM単体で、他アプリケーションの計算資源を残しながら姿勢推定を行う研究・試作プロジェクト。自己位置推定は発展目標。",
+      "purpose": "AtomS3R-CAM上で、他アプリケーションの計算資源を残しながら姿勢推定を行い、将来的な自己位置推定を検討するプロジェクトです。",
       "language": "C++",
       "confidence": "medium",
       "archived": false,
-      "pushed_at": "2026-12-27T14:16:36Z",
-      "degree": 13
+      "pushed_at": "2026-12-29T01:12:43Z",
+      "degree": 14
     },
     {
       "id": "technology:c%2B%2B",
@@ -149,6 +191,13 @@
       "label": "ESP32-S3",
       "repoCount": 1,
       "degree": 10
+    },
+    {
+      "id": "hardware:m5stack%20atoms3r-cam",
+      "type": "hardware",
+      "label": "M5Stack AtomS3R-CAM",
+      "repoCount": 1,
+      "degree": 3
     },
     {
       "id": "theme:%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2",
@@ -172,60 +221,46 @@
       "degree": 48
     },
     {
-      "id": "repository:pcb-workbench",
+      "id": "repository:github-tavern",
       "type": "repository",
-      "label": "pcb-workbench",
-      "repo": "temesotejam/pcb-workbench",
-      "url": "https://github.com/temesotejam/pcb-workbench",
+      "label": "github-tavern",
+      "repo": "temesotejam/github-tavern",
+      "url": "https://github.com/temesotejam/github-tavern",
       "description": "",
-      "purpose": "ブラウザー中心のPCB設計・製造レビュー用ワークベンチ。READMEではEasyEDA Pro連携、JLCPCB向け出力、独立JSON設計編集を説明している。現状はレビュー用途で、製造承認を目的としていない。",
+      "purpose": "公開GitHubリポジトリを検索・閲覧し、Copilot生成要約やREADME由来の説明を表示する静的ポータル。",
       "language": "JavaScript",
       "confidence": "medium",
       "archived": false,
-      "pushed_at": "2026-12-27T13:40:05Z",
-      "degree": 22
+      "pushed_at": "2026-12-28T22:43:37Z",
+      "degree": 24
     },
     {
-      "id": "technology:typescript",
+      "id": "technology:html",
       "type": "technology",
-      "label": "TypeScript",
+      "label": "HTML",
+      "repoCount": 1,
+      "degree": 9
+    },
+    {
+      "id": "technology:css",
+      "type": "technology",
+      "label": "CSS",
+      "repoCount": 1,
+      "degree": 5
+    },
+    {
+      "id": "technology:github%20pages",
+      "type": "technology",
+      "label": "GitHub Pages",
+      "repoCount": 1,
+      "degree": 19
+    },
+    {
+      "id": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
+      "type": "theme",
+      "label": "AI・機械学習",
       "repoCount": 1,
       "degree": 3
-    },
-    {
-      "id": "technology:python",
-      "type": "technology",
-      "label": "Python",
-      "repoCount": 1,
-      "degree": 10
-    },
-    {
-      "id": "theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
-      "type": "theme",
-      "label": "電子回路・モーター",
-      "repoCount": 1,
-      "degree": 8
-    },
-    {
-      "id": "repository:layer-workbench",
-      "type": "repository",
-      "label": "layer-workbench",
-      "repo": "temesotejam/layer-workbench",
-      "url": "https://github.com/temesotejam/layer-workbench",
-      "description": "",
-      "purpose": "ブラウザー上の3Dプリント準備環境を試作し、OrcaSlicerのスライスエンジンやプロジェクト互換性をWebAssemblyで活用するための作業場。再利用価値の高い資産として、3MF解析・互換性監査・検証ツール群が確認できる。",
-      "language": "JavaScript",
-      "confidence": "medium",
-      "archived": false,
-      "pushed_at": "2026-12-27T13:39:25Z",
-      "degree": 15
-    },
-    {
-      "id": "technology:three.js",
-      "type": "technology",
-      "label": "Three.js",
-      "repoCount": 1,
-      "degree": 2
     },
     {
       "id": "repository:rw-walker-motion-control",
@@ -435,14 +470,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-12-01T22:13:44Z",
-      "degree": 13
-    },
-    {
-      "id": "technology:html",
-      "type": "technology",
-      "label": "HTML",
-      "repoCount": 1,
-      "degree": 8
+      "degree": 12
     },
     {
       "id": "repository:mast3r-photo-to-3d",
@@ -456,7 +484,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-11-30T05:59:55Z",
-      "degree": 30
+      "degree": 32
     },
     {
       "id": "technology:webgl",
@@ -631,7 +659,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-11-03T05:38:03Z",
-      "degree": 9
+      "degree": 11
     },
     {
       "id": "technology:canvas%202d",
@@ -792,14 +820,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-10-24T03:46:48Z",
-      "degree": 16
-    },
-    {
-      "id": "technology:css",
-      "type": "technology",
-      "label": "CSS",
-      "repoCount": 1,
-      "degree": 4
+      "degree": 17
     },
     {
       "id": "repository:hydrofoil-boat-control-archive",
@@ -1030,7 +1051,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-09-23T04:38:31Z",
-      "degree": 21
+      "degree": 20
     },
     {
       "id": "technology:esp%20timer",
@@ -1075,13 +1096,6 @@
       "degree": 3
     },
     {
-      "id": "hardware:m5stack%20atoms3r-cam",
-      "type": "hardware",
-      "label": "M5Stack AtomS3R-CAM",
-      "repoCount": 1,
-      "degree": 2
-    },
-    {
       "id": "repository:atoms3r-amplitude-control-v46al-r2-stable",
       "type": "repository",
       "label": "atoms3r-amplitude-control-v46al-r2-stable",
@@ -1121,7 +1135,7 @@
       "confidence": "medium",
       "archived": false,
       "pushed_at": "2026-09-21T09:11:20Z",
-      "degree": 20
+      "degree": 19
     },
     {
       "id": "repository:atoms3r-amplitude-control-v46ak-stable",
@@ -1436,7 +1450,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-08-29T06:56:14Z",
-      "degree": 13
+      "degree": 12
     },
     {
       "id": "repository:reaction-wheel-rocker-baseline-sim",
@@ -2164,7 +2178,7 @@
       "confidence": "low",
       "archived": false,
       "pushed_at": "2026-05-21T23:25:06Z",
-      "degree": 10
+      "degree": 9
     },
     {
       "id": "language:dart",
@@ -2540,67 +2554,6 @@
   ],
   "edges": [
     {
-      "id": "account:temesotejam|owns|repository:github-tavern",
-      "source": "account:temesotejam",
-      "target": "repository:github-tavern",
-      "type": "owns",
-      "hidden_by_default": true
-    },
-    {
-      "id": "repository:github-tavern|technology:javascript|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:javascript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:fetch%20api|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:fetch%20api",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:github%20pages|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:github%20pages",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:github%20actions|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:github%20actions",
-      "type": "uses"
-    },
-    {
-      "id": "repository:github-tavern|technology:json|uses",
-      "source": "repository:github-tavern",
-      "target": "technology:json",
-      "type": "uses"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "source": "repository:github-tavern",
-      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "source": "repository:github-tavern",
-      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:github-tavern|theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "source": "repository:github-tavern",
-      "target": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
-      "type": "belongs_to"
-    },
-    {
-      "id": "language:javascript|repository:github-tavern|written_in",
-      "source": "repository:github-tavern",
-      "target": "language:javascript",
-      "type": "written_in"
-    },
-    {
       "id": "account:temesotejam|owns|repository:2026_10_24",
       "source": "account:temesotejam",
       "target": "repository:2026_10_24",
@@ -2617,6 +2570,30 @@
       "id": "repository:2026_10_24|technology:html%20canvas|uses",
       "source": "repository:2026_10_24",
       "target": "technology:html%20canvas",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:localstorage|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:localstorage",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:fetch%20api|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:fetch%20api",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:json|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:json",
+      "type": "uses"
+    },
+    {
+      "id": "repository:2026_10_24|technology:github%20actions|uses",
+      "source": "repository:2026_10_24",
+      "target": "technology:github%20actions",
       "type": "uses"
     },
     {
@@ -2640,110 +2617,6 @@
     {
       "id": "language:javascript|repository:2026_10_24|written_in",
       "source": "repository:2026_10_24",
-      "target": "language:javascript",
-      "type": "written_in"
-    },
-    {
-      "id": "account:temesotejam|owns|repository:atoms3r-cam-state-estimation",
-      "source": "account:temesotejam",
-      "target": "repository:atoms3r-cam-state-estimation",
-      "type": "owns",
-      "hidden_by_default": true
-    },
-    {
-      "id": "repository:atoms3r-cam-state-estimation|technology:c%2B%2B|uses",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "technology:c%2B%2B",
-      "type": "uses"
-    },
-    {
-      "id": "repository:atoms3r-cam-state-estimation|technology:esp32-s3|uses",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "technology:esp32-s3",
-      "type": "uses"
-    },
-    {
-      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "theme:%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E8%88%AA%E6%B3%95%E3%83%BB%E4%BD%8D%E7%BD%AE%E6%8E%A8%E5%AE%9A",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "theme:%E8%88%AA%E6%B3%95%E3%83%BB%E4%BD%8D%E7%BD%AE%E6%8E%A8%E5%AE%9A",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "language:c%2B%2B|repository:atoms3r-cam-state-estimation|written_in",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "language:c%2B%2B",
-      "type": "written_in"
-    },
-    {
-      "id": "account:temesotejam|owns|repository:pcb-workbench",
-      "source": "account:temesotejam",
-      "target": "repository:pcb-workbench",
-      "type": "owns",
-      "hidden_by_default": true
-    },
-    {
-      "id": "repository:pcb-workbench|technology:javascript|uses",
-      "source": "repository:pcb-workbench",
-      "target": "technology:javascript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:pcb-workbench|technology:typescript|uses",
-      "source": "repository:pcb-workbench",
-      "target": "technology:typescript",
-      "type": "uses"
-    },
-    {
-      "id": "repository:pcb-workbench|technology:python|uses",
-      "source": "repository:pcb-workbench",
-      "target": "technology:python",
-      "type": "uses"
-    },
-    {
-      "id": "repository:pcb-workbench|technology:github%20actions|uses",
-      "source": "repository:pcb-workbench",
-      "target": "technology:github%20actions",
-      "type": "uses"
-    },
-    {
-      "id": "repository:pcb-workbench|technology:json|uses",
-      "source": "repository:pcb-workbench",
-      "target": "technology:json",
-      "type": "uses"
-    },
-    {
-      "id": "belongs_to|repository:pcb-workbench|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "source": "repository:pcb-workbench",
-      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:pcb-workbench|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "source": "repository:pcb-workbench",
-      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "belongs_to|repository:pcb-workbench|theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
-      "source": "repository:pcb-workbench",
-      "target": "theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
-      "type": "belongs_to"
-    },
-    {
-      "id": "language:javascript|repository:pcb-workbench|written_in",
-      "source": "repository:pcb-workbench",
       "target": "language:javascript",
       "type": "written_in"
     },
@@ -2773,6 +2646,12 @@
       "type": "uses"
     },
     {
+      "id": "repository:layer-workbench|technology:webassembly|uses",
+      "source": "repository:layer-workbench",
+      "target": "technology:webassembly",
+      "type": "uses"
+    },
+    {
       "id": "repository:layer-workbench|technology:github%20actions|uses",
       "source": "repository:layer-workbench",
       "target": "technology:github%20actions",
@@ -2785,14 +2664,167 @@
       "type": "belongs_to"
     },
     {
-      "id": "belongs_to|repository:layer-workbench|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "id": "language:javascript|repository:layer-workbench|written_in",
       "source": "repository:layer-workbench",
+      "target": "language:javascript",
+      "type": "written_in"
+    },
+    {
+      "id": "account:temesotejam|owns|repository:pcb-workbench",
+      "source": "account:temesotejam",
+      "target": "repository:pcb-workbench",
+      "type": "owns",
+      "hidden_by_default": true
+    },
+    {
+      "id": "repository:pcb-workbench|technology:javascript|uses",
+      "source": "repository:pcb-workbench",
+      "target": "technology:javascript",
+      "type": "uses"
+    },
+    {
+      "id": "repository:pcb-workbench|technology:typescript|uses",
+      "source": "repository:pcb-workbench",
+      "target": "technology:typescript",
+      "type": "uses"
+    },
+    {
+      "id": "repository:pcb-workbench|technology:python|uses",
+      "source": "repository:pcb-workbench",
+      "target": "technology:python",
+      "type": "uses"
+    },
+    {
+      "id": "belongs_to|repository:pcb-workbench|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "source": "repository:pcb-workbench",
+      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:pcb-workbench|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "source": "repository:pcb-workbench",
       "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
       "type": "belongs_to"
     },
     {
-      "id": "language:javascript|repository:layer-workbench|written_in",
-      "source": "repository:layer-workbench",
+      "id": "belongs_to|repository:pcb-workbench|theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
+      "source": "repository:pcb-workbench",
+      "target": "theme:%E9%9B%BB%E5%AD%90%E5%9B%9E%E8%B7%AF%E3%83%BB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC",
+      "type": "belongs_to"
+    },
+    {
+      "id": "language:javascript|repository:pcb-workbench|written_in",
+      "source": "repository:pcb-workbench",
+      "target": "language:javascript",
+      "type": "written_in"
+    },
+    {
+      "id": "account:temesotejam|owns|repository:atoms3r-cam-state-estimation",
+      "source": "account:temesotejam",
+      "target": "repository:atoms3r-cam-state-estimation",
+      "type": "owns",
+      "hidden_by_default": true
+    },
+    {
+      "id": "repository:atoms3r-cam-state-estimation|technology:c%2B%2B|uses",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "technology:c%2B%2B",
+      "type": "uses"
+    },
+    {
+      "id": "repository:atoms3r-cam-state-estimation|technology:esp32-s3|uses",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "technology:esp32-s3",
+      "type": "uses"
+    },
+    {
+      "id": "hardware:m5stack%20atoms3r-cam|repository:atoms3r-cam-state-estimation|uses_hardware",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "hardware:m5stack%20atoms3r-cam",
+      "type": "uses_hardware"
+    },
+    {
+      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "theme:%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E8%88%AA%E6%B3%95%E3%83%BB%E4%BD%8D%E7%BD%AE%E6%8E%A8%E5%AE%9A",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "theme:%E8%88%AA%E6%B3%95%E3%83%BB%E4%BD%8D%E7%BD%AE%E6%8E%A8%E5%AE%9A",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:atoms3r-cam-state-estimation|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "type": "belongs_to"
+    },
+    {
+      "id": "language:c%2B%2B|repository:atoms3r-cam-state-estimation|written_in",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "language:c%2B%2B",
+      "type": "written_in"
+    },
+    {
+      "id": "account:temesotejam|owns|repository:github-tavern",
+      "source": "account:temesotejam",
+      "target": "repository:github-tavern",
+      "type": "owns",
+      "hidden_by_default": true
+    },
+    {
+      "id": "repository:github-tavern|technology:javascript|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:javascript",
+      "type": "uses"
+    },
+    {
+      "id": "repository:github-tavern|technology:html|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:html",
+      "type": "uses"
+    },
+    {
+      "id": "repository:github-tavern|technology:css|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:css",
+      "type": "uses"
+    },
+    {
+      "id": "repository:github-tavern|technology:github%20actions|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:github%20actions",
+      "type": "uses"
+    },
+    {
+      "id": "repository:github-tavern|technology:github%20pages|uses",
+      "source": "repository:github-tavern",
+      "target": "technology:github%20pages",
+      "type": "uses"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "source": "repository:github-tavern",
+      "target": "theme:web%E3%83%BB%E9%96%8B%E7%99%BA%E3%83%84%E3%83%BC%E3%83%AB",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "source": "repository:github-tavern",
+      "target": "theme:%E3%83%87%E3%83%BC%E3%82%BF%E8%A7%A3%E6%9E%90%E3%83%BB%E8%A8%88%E6%B8%AC",
+      "type": "belongs_to"
+    },
+    {
+      "id": "belongs_to|repository:github-tavern|theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
+      "source": "repository:github-tavern",
+      "target": "theme:ai%E3%83%BB%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92",
+      "type": "belongs_to"
+    },
+    {
+      "id": "language:javascript|repository:github-tavern|written_in",
+      "source": "repository:github-tavern",
       "target": "language:javascript",
       "type": "written_in"
     },
@@ -3435,9 +3467,21 @@
       "type": "uses"
     },
     {
+      "id": "repository:personal-browser-os|technology:webassembly|uses",
+      "source": "repository:personal-browser-os",
+      "target": "technology:webassembly",
+      "type": "uses"
+    },
+    {
       "id": "repository:personal-browser-os|technology:canvas%202d|uses",
       "source": "repository:personal-browser-os",
       "target": "technology:canvas%202d",
+      "type": "uses"
+    },
+    {
+      "id": "repository:personal-browser-os|technology:localstorage|uses",
+      "source": "repository:personal-browser-os",
+      "target": "technology:localstorage",
       "type": "uses"
     },
     {
@@ -8652,54 +8696,15 @@
       "type": "belongs_to"
     },
     {
-      "id": "related_to|repository:github-tavern|repository:mast3r-photo-to-3d",
-      "source": "repository:github-tavern",
+      "id": "related_to|repository:2026_10_24|repository:mast3r-photo-to-3d",
+      "source": "repository:2026_10_24",
       "target": "repository:mast3r-photo-to-3d",
       "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Pages",
-          "GitHub Actions",
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:pcb-workbench",
-      "source": "repository:github-tavern",
-      "target": "repository:pcb-workbench",
-      "type": "related_to",
       "weight": 7.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "GitHub Actions",
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:marker-angle-recorder",
-      "source": "repository:github-tavern",
-      "target": "repository:marker-angle-recorder",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Pages",
+          "JSON",
           "GitHub Actions"
         ],
         "hardware": [],
@@ -8710,16 +8715,33 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:spike-rt-web-project",
-      "source": "repository:github-tavern",
-      "target": "repository:spike-rt-web-project",
+      "id": "related_to|repository:2026_10_24|repository:github-tavern",
+      "source": "repository:2026_10_24",
+      "target": "repository:github-tavern",
       "type": "related_to",
-      "weight": 7.2,
+      "weight": 5.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "GitHub Pages",
           "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_22|repository:2026_10_24",
+      "source": "repository:2026_10_24",
+      "target": "repository:2026_10_22",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "Fetch API"
         ],
         "hardware": [],
         "theme": [
@@ -8747,36 +8769,38 @@
       }
     },
     {
-      "id": "related_to|repository:2026_10_24|repository:github-tavern",
-      "source": "repository:github-tavern",
-      "target": "repository:2026_10_24",
+      "id": "related_to|repository:layer-workbench|repository:mast3r-photo-to-3d",
+      "source": "repository:layer-workbench",
+      "target": "repository:mast3r-photo-to-3d",
       "type": "related_to",
-      "weight": 3.2,
+      "weight": 6.6,
       "shared": {
         "technology": [
-          "JavaScript"
+          "JavaScript",
+          "Python",
+          "GitHub Actions"
         ],
         "hardware": [],
         "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
+          "Web・開発ツール"
         ]
       }
     },
     {
-      "id": "related_to|repository:2026_10_24|repository:pcb-workbench",
-      "source": "repository:2026_10_24",
-      "target": "repository:pcb-workbench",
+      "id": "related_to|repository:layer-workbench|repository:youtube-video-fetcher",
+      "source": "repository:layer-workbench",
+      "target": "repository:youtube-video-fetcher",
       "type": "related_to",
-      "weight": 3.2,
+      "weight": 6.6,
       "shared": {
         "technology": [
-          "JavaScript"
+          "JavaScript",
+          "Python",
+          "GitHub Actions"
         ],
         "hardware": [],
         "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
+          "Web・開発ツール"
         ]
       }
     },
@@ -8785,15 +8809,32 @@
       "source": "repository:2026_10_24",
       "target": "repository:layer-workbench",
       "type": "related_to",
-      "weight": 3.2,
+      "weight": 4.6,
       "shared": {
         "technology": [
-          "JavaScript"
+          "JavaScript",
+          "GitHub Actions"
         ],
         "hardware": [],
         "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:layer-workbench|repository:pcb-workbench",
+      "source": "repository:layer-workbench",
+      "target": "repository:pcb-workbench",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
         ]
       }
     },
@@ -8802,32 +8843,11 @@
       "source": "repository:pcb-workbench",
       "target": "repository:mast3r-photo-to-3d",
       "type": "related_to",
-      "weight": 9.2,
+      "weight": 5.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
-          "GitHub Actions",
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:layer-workbench|repository:pcb-workbench",
-      "source": "repository:pcb-workbench",
-      "target": "repository:layer-workbench",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "Python",
-          "GitHub Actions"
+          "Python"
         ],
         "hardware": [],
         "theme": [
@@ -8841,12 +8861,11 @@
       "source": "repository:pcb-workbench",
       "target": "repository:youtube-video-fetcher",
       "type": "related_to",
-      "weight": 7.2,
+      "weight": 5.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
-          "GitHub Actions"
+          "Python"
         ],
         "hardware": [],
         "theme": [
@@ -8856,16 +8875,73 @@
       }
     },
     {
-      "id": "related_to|repository:layer-workbench|repository:mast3r-photo-to-3d",
-      "source": "repository:layer-workbench",
+      "id": "related_to|repository:pcb-workbench|repository:strata",
+      "source": "repository:pcb-workbench",
+      "target": "repository:strata",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "TypeScript",
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:research-break-arcade",
+      "source": "repository:github-tavern",
+      "target": "repository:research-break-arcade",
+      "type": "related_to",
+      "weight": 10.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:mediapipe-hand-demo",
+      "source": "repository:github-tavern",
+      "target": "repository:mediapipe-hand-demo",
+      "type": "related_to",
+      "weight": 10.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:mast3r-photo-to-3d",
+      "source": "repository:github-tavern",
       "target": "repository:mast3r-photo-to-3d",
       "type": "related_to",
       "weight": 7.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
-          "GitHub Actions"
+          "GitHub Actions",
+          "GitHub Pages"
         ],
         "hardware": [],
         "theme": [
@@ -8875,34 +8951,16 @@
       }
     },
     {
-      "id": "related_to|repository:layer-workbench|repository:youtube-video-fetcher",
-      "source": "repository:layer-workbench",
-      "target": "repository:youtube-video-fetcher",
+      "id": "related_to|repository:2026_10_22|repository:github-tavern",
+      "source": "repository:github-tavern",
+      "target": "repository:2026_10_22",
       "type": "related_to",
       "weight": 7.2,
       "shared": {
         "technology": [
           "JavaScript",
-          "Python",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:layer-workbench",
-      "source": "repository:github-tavern",
-      "target": "repository:layer-workbench",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions"
+          "HTML",
+          "CSS"
         ],
         "hardware": [],
         "theme": [
@@ -9014,6 +9072,24 @@
       }
     },
     {
+      "id": "related_to|repository:github-tavern|repository:yokai2-sinuchi-yuqr",
+      "source": "repository:github-tavern",
+      "target": "repository:yokai2-sinuchi-yuqr",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "HTML"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:mediapipe-hand-demo|repository:yokai2-sinuchi-yuqr",
       "source": "repository:yokai2-sinuchi-yuqr",
       "target": "repository:mediapipe-hand-demo",
@@ -9049,24 +9125,6 @@
       }
     },
     {
-      "id": "related_to|repository:mast3r-photo-to-3d|repository:yokai2-sinuchi-yuqr",
-      "source": "repository:yokai2-sinuchi-yuqr",
-      "target": "repository:mast3r-photo-to-3d",
-      "type": "related_to",
-      "weight": 3.8,
-      "shared": {
-        "technology": [
-          "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "画像処理・コンピュータビジョン",
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:marker-angle-recorder|repository:mast3r-photo-to-3d",
       "source": "repository:mast3r-photo-to-3d",
       "target": "repository:marker-angle-recorder",
@@ -9083,6 +9141,43 @@
           "画像処理・コンピュータビジョン",
           "Web・開発ツール",
           "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:youtube-video-fetcher",
+      "source": "repository:mast3r-photo-to-3d",
+      "target": "repository:youtube-video-fetcher",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "Python",
+          "JavaScript",
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:triple-formation-battle",
+      "source": "repository:github-tavern",
+      "target": "repository:triple-formation-battle",
+      "type": "related_to",
+      "weight": 6.6,
+      "shared": {
+        "technology": [
+          "HTML",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
         ]
       }
     },
@@ -9123,23 +9218,6 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:triple-formation-battle",
-      "source": "repository:github-tavern",
-      "target": "repository:triple-formation-battle",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "GitHub Pages",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:spike-rt-web-toolkit|repository:triple-formation-battle",
       "source": "repository:spike-rt-web-toolkit",
       "target": "repository:triple-formation-battle",
@@ -9149,6 +9227,40 @@
         "technology": [
           "GitHub Actions",
           "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24|repository:personal-browser-os",
+      "source": "repository:2026_10_24",
+      "target": "repository:personal-browser-os",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "localStorage"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:layer-workbench|repository:personal-browser-os",
+      "source": "repository:layer-workbench",
+      "target": "repository:personal-browser-os",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "WebAssembly"
         ],
         "hardware": [],
         "theme": [
@@ -9174,38 +9286,6 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:personal-browser-os",
-      "source": "repository:github-tavern",
-      "target": "repository:personal-browser-os",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24|repository:personal-browser-os",
-      "source": "repository:2026_10_24",
-      "target": "repository:personal-browser-os",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:pcb-workbench|repository:personal-browser-os",
       "source": "repository:pcb-workbench",
       "target": "repository:personal-browser-os",
@@ -9218,92 +9298,6 @@
         "hardware": [],
         "theme": [
           "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24_2|repository:mast3r-photo-to-3d",
-      "source": "repository:mast3r-photo-to-3d",
-      "target": "repository:2026_10_24_2",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "WebGL",
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24_2|repository:pcb-workbench",
-      "source": "repository:pcb-workbench",
-      "target": "repository:2026_10_24_2",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "TypeScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "電子回路・モーター"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24_2|repository:triple-formation-battle",
-      "source": "repository:triple-formation-battle",
-      "target": "repository:2026_10_24_2",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "ゲーム・インタラクティブ"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_24_2|repository:controller-web-demo",
-      "source": "repository:2026_10_24_2",
-      "target": "repository:controller-web-demo",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "GitHub Pages"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "ゲーム・インタラクティブ"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:pcb-workbench|repository:uno-r3-4esc-dshot300",
-      "source": "repository:pcb-workbench",
-      "target": "repository:uno-r3-4esc-dshot300",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "電子回路・モーター"
         ]
       }
     },
@@ -9344,8 +9338,25 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:uno-r3-4esc-dshot300",
-      "source": "repository:github-tavern",
+      "id": "related_to|repository:2026_10_24|repository:uno-r3-4esc-dshot300",
+      "source": "repository:2026_10_24",
+      "target": "repository:uno-r3-4esc-dshot300",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:layer-workbench|repository:uno-r3-4esc-dshot300",
+      "source": "repository:layer-workbench",
       "target": "repository:uno-r3-4esc-dshot300",
       "type": "related_to",
       "weight": 4.6,
@@ -9469,24 +9480,6 @@
       }
     },
     {
-      "id": "related_to|repository:2026_10_22|repository:github-tavern",
-      "source": "repository:github-tavern",
-      "target": "repository:2026_10_22",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "Fetch API"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:smart-annotator|repository:yokai2-sinuchi-yuqr",
       "source": "repository:yokai2-sinuchi-yuqr",
       "target": "repository:smart-annotator",
@@ -9577,23 +9570,6 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:robot-core-arena",
-      "source": "repository:github-tavern",
-      "target": "repository:robot-core-arena",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "JavaScript"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:2026_10_24|repository:robot-core-arena",
       "source": "repository:2026_10_24",
       "target": "repository:robot-core-arena",
@@ -9611,16 +9587,14 @@
       }
     },
     {
-      "id": "related_to|repository:mast3r-photo-to-3d|repository:youtube-video-fetcher",
-      "source": "repository:mast3r-photo-to-3d",
-      "target": "repository:youtube-video-fetcher",
+      "id": "related_to|repository:pcb-workbench|repository:robot-core-arena",
+      "source": "repository:pcb-workbench",
+      "target": "repository:robot-core-arena",
       "type": "related_to",
-      "weight": 7.2,
+      "weight": 3.2,
       "shared": {
         "technology": [
-          "Python",
-          "JavaScript",
-          "GitHub Actions"
+          "JavaScript"
         ],
         "hardware": [],
         "theme": [
@@ -9630,8 +9604,8 @@
       }
     },
     {
-      "id": "related_to|repository:github-tavern|repository:youtube-video-fetcher",
-      "source": "repository:github-tavern",
+      "id": "related_to|repository:2026_10_24|repository:youtube-video-fetcher",
+      "source": "repository:2026_10_24",
       "target": "repository:youtube-video-fetcher",
       "type": "related_to",
       "weight": 5.2,
@@ -9754,24 +9728,6 @@
         "hardware": [],
         "theme": [
           "シミュレーション・数値モデル",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:github-tavern|repository:research-break-arcade",
-      "source": "repository:github-tavern",
-      "target": "repository:research-break-arcade",
-      "type": "related_to",
-      "weight": 6.6,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Pages",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
           "Web・開発ツール"
         ]
       }
@@ -10080,6 +10036,25 @@
       }
     },
     {
+      "id": "related_to|repository:github-tavern|repository:marker-angle-recorder",
+      "source": "repository:github-tavern",
+      "target": "repository:marker-angle-recorder",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:marker-angle-recorder|repository:spike-rt-web-project",
       "source": "repository:marker-angle-recorder",
       "target": "repository:spike-rt-web-project",
@@ -10226,8 +10201,8 @@
       }
     },
     {
-      "id": "related_to|repository:inertial-perception-sim|repository:pcb-workbench",
-      "source": "repository:pcb-workbench",
+      "id": "related_to|repository:inertial-perception-sim|repository:layer-workbench",
+      "source": "repository:layer-workbench",
       "target": "repository:inertial-perception-sim",
       "type": "related_to",
       "weight": 4.6,
@@ -10243,8 +10218,8 @@
       }
     },
     {
-      "id": "related_to|repository:inertial-perception-sim|repository:layer-workbench",
-      "source": "repository:layer-workbench",
+      "id": "related_to|repository:inertial-perception-sim|repository:mast3r-photo-to-3d",
+      "source": "repository:mast3r-photo-to-3d",
       "target": "repository:inertial-perception-sim",
       "type": "related_to",
       "weight": 4.6,
@@ -10367,8 +10342,8 @@
       "shared": {
         "technology": [
           "JavaScript",
-          "GitHub Pages",
-          "GitHub Actions"
+          "GitHub Actions",
+          "GitHub Pages"
         ],
         "hardware": [],
         "theme": [
@@ -10394,6 +10369,25 @@
         "theme": [
           "組み込み・ファームウェア",
           "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:github-tavern|repository:spike-rt-web-project",
+      "source": "repository:github-tavern",
+      "target": "repository:spike-rt-web-project",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "JavaScript",
+          "GitHub Actions",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
         ]
       }
     },
@@ -10424,8 +10418,8 @@
       "shared": {
         "technology": [
           "JavaScript",
-          "GitHub Pages",
-          "GitHub Actions"
+          "GitHub Actions",
+          "GitHub Pages"
         ],
         "hardware": [],
         "theme": [
@@ -10508,24 +10502,8 @@
       }
     },
     {
-      "id": "related_to|repository:pcb-workbench|repository:rl-pendulum-ppo",
-      "source": "repository:pcb-workbench",
-      "target": "repository:rl-pendulum-ppo",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:layer-workbench|repository:rl-pendulum-ppo",
-      "source": "repository:layer-workbench",
+      "id": "related_to|repository:2026_10_24|repository:rl-pendulum-ppo",
+      "source": "repository:2026_10_24",
       "target": "repository:rl-pendulum-ppo",
       "type": "related_to",
       "weight": 2.6,
@@ -10542,6 +10520,22 @@
     {
       "id": "related_to|repository:rl-pendulum-ppo|repository:spike-rt-web-toolkit",
       "source": "repository:spike-rt-web-toolkit",
+      "target": "repository:rl-pendulum-ppo",
+      "type": "related_to",
+      "weight": 2.6,
+      "shared": {
+        "technology": [
+          "GitHub Actions"
+        ],
+        "hardware": [],
+        "theme": [
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:rl-pendulum-ppo",
+      "source": "repository:mast3r-photo-to-3d",
       "target": "repository:rl-pendulum-ppo",
       "type": "related_to",
       "weight": 2.6,
@@ -10681,25 +10675,6 @@
       }
     },
     {
-      "id": "related_to|repository:marker-angle-recorder|repository:mediapipe-hand-demo",
-      "source": "repository:marker-angle-recorder",
-      "target": "repository:mediapipe-hand-demo",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "JavaScript",
-          "GitHub Pages",
-          "GitHub Actions"
-        ],
-        "hardware": [],
-        "theme": [
-          "画像処理・コンピュータビジョン",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:pico-uf2-web-builder|repository:spike-rt-web-toolkit",
       "source": "repository:spike-rt-web-toolkit",
       "target": "repository:pico-uf2-web-builder",
@@ -10753,24 +10728,8 @@
       }
     },
     {
-      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:github-tavern",
-      "source": "repository:github-tavern",
-      "target": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
-      "type": "related_to",
-      "weight": 2.6,
-      "shared": {
-        "technology": [
-          "JSON"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:pcb-workbench",
-      "source": "repository:pcb-workbench",
+      "id": "related_to|repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor|repository:2026_10_24",
+      "source": "repository:2026_10_24",
       "target": "repository:2026_05_21_flutter_gsi_gnss_offline_map_monitor",
       "type": "related_to",
       "weight": 2.6,
@@ -10880,6 +10839,226 @@
       }
     },
     {
+      "id": "related_to|repository:reaction-wheel-v58-experiment-firmware|repository:strata",
+      "source": "repository:strata",
+      "target": "repository:reaction-wheel-v58-experiment-firmware",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "C++",
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mast3r-photo-to-3d|repository:strata",
+      "source": "repository:strata",
+      "target": "repository:mast3r-photo-to-3d",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "Python"
+        ],
+        "hardware": [],
+        "theme": [
+          "画像処理・コンピュータビジョン",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:atoms3r-foot-angle-tracker|repository:strata",
+      "source": "repository:strata",
+      "target": "repository:atoms3r-foot-angle-tracker",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "C++"
+        ],
+        "hardware": [],
+        "theme": [
+          "画像処理・コンピュータビジョン",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24_2|repository:mast3r-photo-to-3d",
+      "source": "repository:mast3r-photo-to-3d",
+      "target": "repository:2026_10_24_2",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "WebGL",
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24_2|repository:pcb-workbench",
+      "source": "repository:pcb-workbench",
+      "target": "repository:2026_10_24_2",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "TypeScript"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "電子回路・モーター"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24_2|repository:triple-formation-battle",
+      "source": "repository:triple-formation-battle",
+      "target": "repository:2026_10_24_2",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_24_2|repository:controller-web-demo",
+      "source": "repository:2026_10_24_2",
+      "target": "repository:controller-web-demo",
+      "type": "related_to",
+      "weight": 3.2,
+      "shared": {
+        "technology": [
+          "GitHub Pages"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:atoms3r-amplitude-control-v46al-r2-stable|repository:reaction-wheel-v58-experiment-firmware",
+      "source": "repository:atoms3r-amplitude-control-v46al-r2-stable",
+      "target": "repository:reaction-wheel-v58-experiment-firmware",
+      "type": "related_to",
+      "weight": 9.8,
+      "shared": {
+        "technology": [
+          "C++",
+          "Arduino",
+          "M5Unified",
+          "PlatformIO"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "ロボティクス・制御",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:atoms3r-amplitude-control-development|repository:reaction-wheel-v58-experiment-firmware",
+      "source": "repository:atoms3r-amplitude-control-development",
+      "target": "repository:reaction-wheel-v58-experiment-firmware",
+      "type": "related_to",
+      "weight": 9.8,
+      "shared": {
+        "technology": [
+          "C++",
+          "Arduino",
+          "M5Unified",
+          "PlatformIO"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "ロボティクス・制御",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:m5stack-mobile-robot|repository:reaction-wheel-v58-experiment-firmware",
+      "source": "repository:m5stack-mobile-robot",
+      "target": "repository:reaction-wheel-v58-experiment-firmware",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "C++",
+          "Arduino",
+          "PlatformIO",
+          "M5Unified"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "ロボティクス・制御"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:atoms3r-camera-webui-oneshot-stable|repository:reaction-wheel-v58-experiment-firmware",
+      "source": "repository:atoms3r-camera-webui-oneshot-stable",
+      "target": "repository:reaction-wheel-v58-experiment-firmware",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "C++",
+          "Arduino",
+          "M5Unified"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア",
+          "ロボティクス・制御"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:atoms3r-cam-state-estimation|repository:atoms3r-visual-pose-tracker",
+      "source": "repository:atoms3r-cam-state-estimation",
+      "target": "repository:atoms3r-visual-pose-tracker",
+      "type": "related_to",
+      "weight": 7.2,
+      "shared": {
+        "technology": [
+          "C++",
+          "ESP32-S3"
+        ],
+        "hardware": [
+          "M5Stack AtomS3R-CAM"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:atoms3r-cam-state-estimation|repository:proglam",
       "source": "repository:atoms3r-cam-state-estimation",
       "target": "repository:proglam",
@@ -10894,24 +11073,6 @@
         "theme": [
           "組み込み・ファームウェア",
           "航法・位置推定",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:atoms3r-cam-state-estimation|repository:atoms3r-visual-pose-tracker",
-      "source": "repository:atoms3r-cam-state-estimation",
-      "target": "repository:atoms3r-visual-pose-tracker",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "ESP32-S3"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
           "データ解析・計測"
         ]
       }
@@ -11025,74 +11186,6 @@
       }
     },
     {
-      "id": "related_to|repository:pcb-workbench|repository:strata",
-      "source": "repository:pcb-workbench",
-      "target": "repository:strata",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "TypeScript",
-          "Python"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:reaction-wheel-v58-experiment-firmware|repository:strata",
-      "source": "repository:strata",
-      "target": "repository:reaction-wheel-v58-experiment-firmware",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "C++",
-          "Python"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:mast3r-photo-to-3d|repository:strata",
-      "source": "repository:strata",
-      "target": "repository:mast3r-photo-to-3d",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "Python"
-        ],
-        "hardware": [],
-        "theme": [
-          "画像処理・コンピュータビジョン",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:atoms3r-foot-angle-tracker|repository:strata",
-      "source": "repository:strata",
-      "target": "repository:atoms3r-foot-angle-tracker",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "C++"
-        ],
-        "hardware": [],
-        "theme": [
-          "画像処理・コンピュータビジョン",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:cores3-lite-goplus2-touchless|repository:m5stack-mobile-robot",
       "source": "repository:m5stack-mobile-robot",
       "target": "repository:cores3-lite-goplus2-touchless",
@@ -11140,26 +11233,6 @@
       "id": "related_to|repository:atoms3r-amplitude-control-development|repository:m5stack-mobile-robot",
       "source": "repository:m5stack-mobile-robot",
       "target": "repository:atoms3r-amplitude-control-development",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "Arduino",
-          "PlatformIO",
-          "M5Unified"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "ロボティクス・制御"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:m5stack-mobile-robot|repository:reaction-wheel-v58-experiment-firmware",
-      "source": "repository:m5stack-mobile-robot",
-      "target": "repository:reaction-wheel-v58-experiment-firmware",
       "type": "related_to",
       "weight": 9.2,
       "shared": {
@@ -12064,26 +12137,6 @@
       }
     },
     {
-      "id": "related_to|repository:atoms3r-camera-webui-oneshot-stable|repository:atoms3r-visual-pose-tracker",
-      "source": "repository:atoms3r-camera-webui-oneshot-stable",
-      "target": "repository:atoms3r-visual-pose-tracker",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "FreeRTOS"
-        ],
-        "hardware": [
-          "BMI270 IMU"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "画像処理・コンピュータビジョン"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:atoms3r-amplitude-control-v46ak-stable|repository:atoms3r-camera-webui-oneshot-stable",
       "source": "repository:atoms3r-camera-webui-oneshot-stable",
       "target": "repository:atoms3r-amplitude-control-v46ak-stable",
@@ -12143,67 +12196,6 @@
         "theme": [
           "組み込み・ファームウェア",
           "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:atoms3r-amplitude-control-v46al-r2-stable|repository:reaction-wheel-v58-experiment-firmware",
-      "source": "repository:atoms3r-amplitude-control-v46al-r2-stable",
-      "target": "repository:reaction-wheel-v58-experiment-firmware",
-      "type": "related_to",
-      "weight": 9.8,
-      "shared": {
-        "technology": [
-          "C++",
-          "Arduino",
-          "M5Unified",
-          "PlatformIO"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "ロボティクス・制御",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:atoms3r-amplitude-control-development|repository:reaction-wheel-v58-experiment-firmware",
-      "source": "repository:atoms3r-amplitude-control-development",
-      "target": "repository:reaction-wheel-v58-experiment-firmware",
-      "type": "related_to",
-      "weight": 9.8,
-      "shared": {
-        "technology": [
-          "C++",
-          "Arduino",
-          "M5Unified",
-          "PlatformIO"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "ロボティクス・制御",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:atoms3r-camera-webui-oneshot-stable|repository:reaction-wheel-v58-experiment-firmware",
-      "source": "repository:atoms3r-camera-webui-oneshot-stable",
-      "target": "repository:reaction-wheel-v58-experiment-firmware",
-      "type": "related_to",
-      "weight": 7.2,
-      "shared": {
-        "technology": [
-          "C++",
-          "Arduino",
-          "M5Unified"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア",
-          "ロボティクス・制御"
         ]
       }
     },
@@ -12800,6 +12792,207 @@
       }
     },
     {
+      "id": "related_to|repository:github-tavern|repository:video-rwlog-angle-analyzer",
+      "source": "repository:github-tavern",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_10_22|repository:video-rwlog-angle-analyzer",
+      "source": "repository:2026_10_22",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 5.2,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール",
+          "データ解析・計測"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:research-break-arcade|repository:video-rwlog-angle-analyzer",
+      "source": "repository:research-break-arcade",
+      "target": "repository:video-rwlog-angle-analyzer",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:mediapipe-hand-demo|repository:video-rwlog-angle-analyzer",
+      "source": "repository:video-rwlog-angle-analyzer",
+      "target": "repository:mediapipe-hand-demo",
+      "type": "related_to",
+      "weight": 4.6,
+      "shared": {
+        "technology": [
+          "HTML",
+          "CSS"
+        ],
+        "hardware": [],
+        "theme": [
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-android-dualsense-bridge-web",
+      "source": "repository:cores3-android-dualsense-bridge-web",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 23.8,
+      "shared": {
+        "technology": [
+          "HTML",
+          "WebSocket",
+          "Wi-Fiアクセスポイント",
+          "I2C",
+          "UART",
+          "NVS",
+          "PlatformIO"
+        ],
+        "hardware": [
+          "M5Stack CoreS3",
+          "PS5 DualSense",
+          "サーボ3個",
+          "VESC"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール",
+          "ゲーム・インタラクティブ"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:m5stackcores3i2cdemouwb",
+      "source": "repository:m5stackcores3i2cdemouwb",
+      "target": "repository:cores3-android-dualsense-bridge-web",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_8_6|repository:cores3-android-dualsense-bridge-web",
+      "source": "repository:2026_8_6",
+      "target": "repository:cores3-android-dualsense-bridge-web",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "UART"
+        ],
+        "hardware": [
+          "VESC",
+          "PCA9685"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:m5stackcores3i2cdemouwb",
+      "source": "repository:m5stackcores3i2cdemouwb",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 9.2,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア",
+          "Web・開発ツール"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-lite-goplus2-touchless",
+      "source": "repository:cores3-lite-goplus2-touchless",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "I2C",
+          "UART",
+          "NVS"
+        ],
+        "hardware": [],
+        "theme": [
+          "組み込み・ファームウェア"
+        ]
+      }
+    },
+    {
+      "id": "related_to|repository:2026_8_12|repository:cores3-android-dualsense-bridge",
+      "source": "repository:2026_8_12",
+      "target": "repository:cores3-android-dualsense-bridge",
+      "type": "related_to",
+      "weight": 8.6,
+      "shared": {
+        "technology": [
+          "PlatformIO",
+          "UART",
+          "I2C"
+        ],
+        "hardware": [
+          "M5Stack CoreS3"
+        ],
+        "theme": [
+          "組み込み・ファームウェア"
+        ]
+      }
+    },
+    {
       "id": "related_to|repository:pico-copter-fc|repository:unitcam-programmer",
       "source": "repository:unitcam-programmer",
       "target": "repository:pico-copter-fc",
@@ -13160,137 +13353,6 @@
       }
     },
     {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-android-dualsense-bridge-web",
-      "source": "repository:cores3-android-dualsense-bridge-web",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 23.8,
-      "shared": {
-        "technology": [
-          "HTML",
-          "WebSocket",
-          "Wi-Fiアクセスポイント",
-          "I2C",
-          "UART",
-          "NVS",
-          "PlatformIO"
-        ],
-        "hardware": [
-          "M5Stack CoreS3",
-          "PS5 DualSense",
-          "サーボ3個",
-          "VESC"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール",
-          "ゲーム・インタラクティブ"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:m5stackcores3i2cdemouwb",
-      "source": "repository:m5stackcores3i2cdemouwb",
-      "target": "repository:cores3-android-dualsense-bridge-web",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_6|repository:cores3-android-dualsense-bridge-web",
-      "source": "repository:2026_8_6",
-      "target": "repository:cores3-android-dualsense-bridge-web",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "UART"
-        ],
-        "hardware": [
-          "VESC",
-          "PCA9685"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:m5stackcores3i2cdemouwb",
-      "source": "repository:m5stackcores3i2cdemouwb",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 9.2,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア",
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:cores3-android-dualsense-bridge|repository:cores3-lite-goplus2-touchless",
-      "source": "repository:cores3-lite-goplus2-touchless",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "I2C",
-          "UART",
-          "NVS"
-        ],
-        "hardware": [],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_8_12|repository:cores3-android-dualsense-bridge",
-      "source": "repository:2026_8_12",
-      "target": "repository:cores3-android-dualsense-bridge",
-      "type": "related_to",
-      "weight": 8.6,
-      "shared": {
-        "technology": [
-          "PlatformIO",
-          "UART",
-          "I2C"
-        ],
-        "hardware": [
-          "M5Stack CoreS3"
-        ],
-        "theme": [
-          "組み込み・ファームウェア"
-        ]
-      }
-    },
-    {
       "id": "related_to|repository:cores3-android-dualsense-bridge-web|repository:xiao-cores3-imu-uart-web-bridge",
       "source": "repository:cores3-android-dualsense-bridge-web",
       "target": "repository:xiao-cores3-imu-uart-web-bridge",
@@ -13365,75 +13427,6 @@
         "theme": [
           "組み込み・ファームウェア",
           "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:2026_10_22|repository:video-rwlog-angle-analyzer",
-      "source": "repository:2026_10_22",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 5.2,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:research-break-arcade|repository:video-rwlog-angle-analyzer",
-      "source": "repository:research-break-arcade",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:mediapipe-hand-demo|repository:video-rwlog-angle-analyzer",
-      "source": "repository:video-rwlog-angle-analyzer",
-      "target": "repository:mediapipe-hand-demo",
-      "type": "related_to",
-      "weight": 4.6,
-      "shared": {
-        "technology": [
-          "HTML",
-          "CSS"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール"
-        ]
-      }
-    },
-    {
-      "id": "related_to|repository:video-rwlog-angle-analyzer|repository:yokai2-sinuchi-yuqr",
-      "source": "repository:yokai2-sinuchi-yuqr",
-      "target": "repository:video-rwlog-angle-analyzer",
-      "type": "related_to",
-      "weight": 3.2,
-      "shared": {
-        "technology": [
-          "HTML"
-        ],
-        "hardware": [],
-        "theme": [
-          "Web・開発ツール",
-          "データ解析・計測"
         ]
       }
     },
